@@ -20,7 +20,31 @@
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  margin: 0;
+  padding: 0;
   font-family: Arial, Helvetica, sans-serif;
+
+  /* Establecer la imagen de fondo de manera global y responsiva */
+  background-image: url('/fondo-estrellado.webp');
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+
+  /* Color de texto por defecto encima del fondo oscuro */
+  color: #ededed;
+}
+
+/* Permitir superponer un tinte ligeramente oscuro si la imagen es muy brillante (opcional) */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 15, 30, 0.4);
+  /* Ajustable: Un filtro tipo cristal oscuro */
+  z-index: -1;
+  pointer-events: none;
 }

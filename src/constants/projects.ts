@@ -13,8 +13,8 @@ export const PROJECTS: Project[] = [
   {
     title: "E-Shop Multivendedor",
     description: "Plataforma de e-commerce de alto rendimiento con arquitectura moderna. Permite la gestión de múltiples tiendas, productos destacados y carrito de compras.",
-    problem: "Las microempresas necesitaban una forma sencilla de vender online sin asumir altos costos de infraestructura individual.",
-    solution: "Se desarrolló una plataforma centralizada (Next.js + Strapi) multi-inquilino que permite a múltiples vendedores administrar su catálogo concurrentemente bajo un mismo portal.",
+    problem: "Los pequeños y medianos emprendedores enfrentan altas barreras de entrada para vender en línea: crear una tienda propia requiere inversión en desarrollo, hosting, pasarelas de pago y marketing. Al mismo tiempo, los consumidores deben navegar múltiples sitios para comparar productos y precios, sin garantías de confianza ni un proceso de compra unificado.",
+    solution: "Se desarrolló un marketplace multivendor que conecta múltiples vendedores con compradores en una sola plataforma. Permite a los emprendedores publicar y gestionar sus productos sin necesidad de infraestructura propia, mientras los clientes disfrutan de una experiencia de compra centralizada, segura y con variedad de tiendas.",
     image: "/eshop.png",
     tags: ["Next.js", "Strapi", "Tailwind CSS", "PostgreSQL", "Vercel"],
     demo: "https://e-commerce-multivendor-bcrk.vercel.app/", // Tu link real
