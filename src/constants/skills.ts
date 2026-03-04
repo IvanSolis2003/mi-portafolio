@@ -1,18 +1,18 @@
 export const SKILLS = [
   {
-    category: "Desarrollo Backend",
-    items: ["PHP (Laravel)", "Python (Django)", "Java (POO)", ".NET"]
+    category: "Desarrollo & POO",
+    items: ["Java (Avanzado)", "Python (Django)", "PHP (Laravel)", "C# / .NET", "Componentes Web"]
   },
   {
-    category: "Frontend & Web",
-    items: ["Next.js", "React", "Tailwind CSS", "Componentes Web"]
+    category: "Bases de Datos",
+    items: ["MySQL", "PostgreSQL", "Oracle SQL Developer", "Administración de BD"]
   },
   {
-    category: "Calidad y QA",
-    items: ["Testing Automatizado", "Katalon Studio", "Seguridad de Software"]
+    category: "QA & Ingeniería",
+    items: ["Testing (Katalon)", "Seguridad de Software", "Gestión de Requerimientos", "Ingeniería de Software"]
   },
   {
-    category: "Ingeniería & Datos",
-    items: ["MySQL", "PostgreSQL", "Gestión de Requerimientos", "Modelamiento de Procesos"]
+    category: "Gestión & TI",
+    items: ["Modelamiento de Procesos", "Servicios TI", "Metodologías Ágiles", "n8n (Automatización)"]
   }
 ];

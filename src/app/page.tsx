@@ -6,7 +6,7 @@ import { PROJECTS } from 'src/constants/projects';
 export default function HomePage() {
   return (
     <main className="min-h-screen bg-slate-50 font-sans text-slate-900">
-      
+
       {/* SECCIÓN HERO / PERFIL PROFESIONAL */}
       <header className="bg-white border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-8 py-16 md:py-24">
@@ -18,22 +18,22 @@ export default function HomePage() {
               Analista Programador | Full Stack Developer & QA
             </h2>
             <p className="text-lg md:text-xl text-slate-600 leading-relaxed mb-10">
-              Especializado en el desarrollo de soluciones robustas con <strong>PHP (Laravel)</strong>, 
-              <strong>Python (Django)</strong> y arquitecturas modernas con <strong>Next.js</strong>. 
-              Con una sólida base en ingeniería de software, combino el desarrollo técnico con el aseguramiento 
+              Especializado en el desarrollo de soluciones robustas con <strong>PHP (Laravel)</strong>,
+              <strong>Python (Django)</strong> y arquitecturas modernas con <strong>Next.js</strong>.
+              Con una sólida base en ingeniería de software, combino el desarrollo técnico con el aseguramiento
               de calidad mediante <strong>Testing automatizado</strong>.
             </p>
-            
+
             <div className="flex flex-wrap gap-4">
-              <a 
-                href="/cv-ivan-solis.pdf" 
-                download 
+              <a
+                href="/cv-ivan-solis.pdf"
+                download
                 className="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-700 transition-all shadow-lg shadow-blue-200"
               >
                 Descargar CV (Harvard Style)
               </a>
-              <a 
-                href="https://github.com/ivanSoli" 
+              <a
+                href="https://github.com/IvanSolis2003"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-white border border-slate-300 text-slate-700 px-8 py-4 rounded-xl font-bold hover:bg-slate-50 transition-all"
@@ -46,7 +46,7 @@ export default function HomePage() {
       </header>
 
       <div className="max-w-6xl mx-auto px-8 py-20 space-y-32">
-        
+
         {/* SECCIÓN DE PROYECTOS */}
         <section id="proyectos">
           <div className="flex items-center gap-4 mb-12">
@@ -78,8 +78,8 @@ export default function HomePage() {
               <span className="text-slate-500 font-medium italic">2009 — 2021</span>
             </div>
             <p className="text-slate-600 leading-relaxed text-lg">
-              Liderazgo de equipos multidisciplinarios en sucursales de alta relevancia tecnológica en Santiago. 
-              Esta etapa consolidó mis capacidades de <strong>gestión operativa, resolución de problemas críticos y adaptabilidad</strong>, 
+              Liderazgo de equipos multidisciplinarios en sucursales de alta relevancia tecnológica en Santiago.
+              Esta etapa consolidó mis capacidades de <strong>gestión operativa, resolución de problemas críticos y adaptabilidad</strong>,
               habilidades transversales que hoy aplico en el análisis y desarrollo de software.
             </p>
           </div>
