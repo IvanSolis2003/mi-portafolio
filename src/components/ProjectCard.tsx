@@ -37,6 +37,17 @@ export default function ProjectCard({ project }: { project: Project }) {
           </div>
         )}
 
+        {project.testCredentials && (
+          <div className="mb-6 bg-emerald-500/10 border border-emerald-400/20 rounded-xl p-4">
+            <h4 className="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2">🔑 Credenciales de Prueba</h4>
+            <div className="space-y-1 text-sm">
+              <p className="text-slate-300"><span className="text-slate-400 font-medium">Usuario:</span> <code className="bg-white/10 px-2 py-0.5 rounded text-emerald-300">{project.testCredentials.user}</code></p>
+              <p className="text-slate-300"><span className="text-slate-400 font-medium">Clave:</span> <code className="bg-white/10 px-2 py-0.5 rounded text-emerald-300">{project.testCredentials.password}</code></p>
+              <p className="text-slate-300"><span className="text-slate-400 font-medium">Rol:</span> <span className="text-emerald-300 font-medium">{project.testCredentials.role}</span></p>
+            </div>
+          </div>
+        )}
+
         <div className="flex flex-wrap gap-2 mb-6 mt-auto">
           {project.tags.map((tag) => (
             <span key={tag} className="px-3 py-1 bg-white/10 text-slate-200 text-[10px] font-bold uppercase rounded-md border border-white/10">

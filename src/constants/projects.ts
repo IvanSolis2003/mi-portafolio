@@ -7,6 +7,11 @@ export interface Project {
   tags: string[];
   repo?: string;
   demo?: string;
+  testCredentials?: {
+    user: string;
+    password: string;
+    role: string;
+  };
 }
 
 export const PROJECTS: Project[] = [
@@ -27,5 +32,11 @@ export const PROJECTS: Project[] = [
     image: "/sispre.png",
     tags: ["PHP", "Laravel", "MySQL", "Ingeniería de Software"],
     repo: "https://github.com/IvanSolis2003",
+    demo: "https://sistema-de-prestamos-w51n.onrender.com/",
+    testCredentials: {
+      user: "tester@correo.com",
+      password: "123456",
+      role: "Operador",
+    },
   }
 ];
