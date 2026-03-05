@@ -31,7 +31,6 @@ export const PROJECTS: Project[] = [
     solution: "Plataforma con máquina de estados para activos (Disponible, Prestado, En revisión, Dañado), validación automática por RUT, notificaciones SMTP para confirmaciones y alertas de vencimiento, y registro de auditoría por rol (Administrador/Operador).",
     image: "/sispre.png",
     tags: ["PHP", "Laravel 10", "MySQL", "Blade", "Tailwind CSS", "MVC", "SMTP"],
-    repo: "https://github.com/IvanSolis2003",
     demo: "https://sistema-de-prestamos-w51n.onrender.com/",
     testCredentials: {
       user: "tester@correo.com",
