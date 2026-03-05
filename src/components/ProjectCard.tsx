@@ -2,7 +2,7 @@ import { Project } from "../constants/projects";
 
 export default function ProjectCard({ project }: { project: Project }) {
   return (
-    <div className="border border-white/10 rounded-2xl hover:shadow-2xl transition-all bg-white/5 backdrop-blur-md flex flex-col h-full overflow-hidden">
+    <div className="border border-white/15 rounded-2xl hover:shadow-2xl hover:border-blue-500/30 hover:shadow-blue-900/20 transition-all duration-300 bg-slate-800/80 backdrop-blur-xl flex flex-col h-full overflow-hidden">
       {project.image && (
         <div className="w-full h-48 bg-slate-900 border-b border-white/10 relative group">
           {/* eslint-disable-next-line @next/next/no-img-element */}

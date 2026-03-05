@@ -9,8 +9,7 @@ export default function SkillSection() {
             key={group.category}
             className="bg-slate-800/80 backdrop-blur-xl p-6 rounded-2xl border border-white/15 shadow-xl hover:border-blue-500/30 hover:shadow-blue-900/20 transition-all duration-300 group"
           >
-            <div className="flex items-center gap-3 mb-5">
-              <span className="text-2xl">{group.icon}</span>
+            <div className="mb-5">
               <h3 className="font-bold text-blue-400 text-sm uppercase tracking-wider">
                 {group.category}
               </h3>
