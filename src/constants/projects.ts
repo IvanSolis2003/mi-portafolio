@@ -25,12 +25,12 @@ export const PROJECTS: Project[] = [
     demo: "https://e-commerce-multivendor-bcrk.vercel.app/", // Tu link real
   },
   {
-    title: "Plataforma de Gestión Financiera y Préstamos",
-    description: "Aplicación Full-Stack construida con el ecosistema Laravel, orientada a la administración segura de carteras de préstamos, garantizando la integridad de transacciones mediante POO y bases de datos relacionales.",
-    problem: "El seguimiento manual del proceso de prestamos de activos tecnologicos generaba falta de trazabilidad y perdida de estos activos.",
-    solution: "Implementación de una arquitectura automatizada que centraliza los flujos de prestamos. Integra un motor de cálculo preciso para cuotas y un cron de notificaciones por correo electrónico que alerta proactivamente sobre vencimientos.",
+    title: "INMATEDUC — Gestión de Activos y Préstamos Tecnológicos",
+    description: "Aplicación Full-Stack empresarial que automatiza el control de inventario y la trazabilidad de activos tecnológicos, reemplazando procesos manuales basados en papel y Excel por una plataforma centralizada bajo arquitectura MVC.",
+    problem: "La gestión manual del inventario en la Fundación Educacional José Torres generaba pérdida de trazabilidad, inconsistencias en el estado de los equipos y riesgo de pérdida de activos debido a la dependencia de hojas de cálculo.",
+    solution: "Plataforma con máquina de estados para activos (Disponible, Prestado, En revisión, Dañado), validación automática por RUT, notificaciones SMTP para confirmaciones y alertas de vencimiento, y registro de auditoría por rol (Administrador/Operador).",
     image: "/sispre.png",
-    tags: ["PHP", "Laravel", "MySQL", "Ingeniería de Software"],
+    tags: ["PHP", "Laravel 10", "MySQL", "Blade", "Tailwind CSS", "MVC", "SMTP"],
     repo: "https://github.com/IvanSolis2003",
     demo: "https://sistema-de-prestamos-w51n.onrender.com/",
     testCredentials: {
