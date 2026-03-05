@@ -69,7 +69,7 @@ export default function HomePage() {
                   download
                   className="bg-blue-600/90 backdrop-blur-md text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-500 transition-all shadow-lg shadow-blue-900/50 border border-blue-400/30"
                 >
-                  Descargar CV (Harvard Style)
+                  Descargar CV
                 </a>
               </div>
             </div>
