@@ -25,7 +25,7 @@ export const PROJECTS: Project[] = [
     demo: "https://e-commerce-multivendor-bcrk.vercel.app/", // Tu link real
   },
   {
-    title: "INMATEDUC — Gestión de Activos y Préstamos Tecnológicos",
+    title: "Gestión de Activos y Préstamos Tecnológicos",
     description: "Aplicación Full-Stack empresarial que automatiza el control de inventario y la trazabilidad de activos tecnológicos, reemplazando procesos manuales basados en papel y Excel por una plataforma centralizada bajo arquitectura MVC.",
     problem: "La gestión manual del inventario en la Fundación Educacional José Torres generaba pérdida de trazabilidad, inconsistencias en el estado de los equipos y riesgo de pérdida de activos debido a la dependencia de hojas de cálculo.",
     solution: "Plataforma con máquina de estados para activos (Disponible, Prestado, En revisión, Dañado), validación automática por RUT, notificaciones SMTP para confirmaciones y alertas de vencimiento, y registro de auditoría por rol (Administrador/Operador).",
