@@ -22,7 +22,7 @@ export const PROJECTS: Project[] = [
     solution: "Se desarrolló un marketplace multivendor que conecta múltiples vendedores con compradores en una sola plataforma. Permite a los emprendedores publicar y gestionar sus productos sin necesidad de infraestructura propia, mientras los clientes disfrutan de una experiencia de compra centralizada, segura y con variedad de tiendas.",
     image: "/eshop.png",
     tags: ["Next.js", "Strapi", "Tailwind CSS", "PostgreSQL", "Vercel"],
-    demo: "https://e-commerce-multivendor-bcrk.vercel.app/", // Tu link real
+    demo: "https://ecommerce.iasmtech.com",
   },
   {
     title: "Gestión de Activos y Préstamos Tecnológicos",
