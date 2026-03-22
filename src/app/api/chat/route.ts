@@ -57,28 +57,27 @@ Sistema de gestión de citas para peluquerías y centros de estética chilenos. 
 - Sé amigable y profesional, como si fueras un asistente personal de Iván`;
 
 export async function POST(req: Request) {
+  if (!process.env.ANTHROPIC_API_KEY) {
+    return new Response("API key no configurada", { status: 500 });
+  }
+
   try {
     const { messages } = await req.json();
 
-    const stream = await client.messages.create({
+    const stream = client.messages.stream({
       model: "claude-haiku-4-5",
       max_tokens: 1024,
       system: SYSTEM_PROMPT,
       messages,
-      stream: true,
     });
 
     const encoder = new TextEncoder();
     const readable = new ReadableStream({
       async start(controller) {
-        for await (const event of stream) {
-          if (
-            event.type === "content_block_delta" &&
-            event.delta.type === "text_delta"
-          ) {
-            controller.enqueue(encoder.encode(event.delta.text));
-          }
-        }
+        stream.on("text", (text) => {
+          controller.enqueue(encoder.encode(text));
+        });
+        await stream.finalMessage();
         controller.close();
       },
     });
