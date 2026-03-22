@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTheme } from "next-themes";
 
 const NAV_LINKS = [
     { label: "Proyectos", href: "#proyectos" },
@@ -10,6 +11,30 @@ const NAV_LINKS = [
     { label: "Educación", href: "#educacion" },
     { label: "Contacto", href: "#contacto" },
 ];
+
+function ThemeToggle() {
+    const { theme, setTheme } = useTheme();
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => setMounted(true), []);
+    if (!mounted) return <div className="w-9 h-9" />;
+    return (
+        <button
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            className="p-2 rounded-lg text-slate-300 dark:text-slate-300 hover:text-white dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-all"
+            aria-label="Cambiar tema"
+        >
+            {theme === "dark" ? (
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                </svg>
+            ) : (
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                </svg>
+            )}
+        </button>
+    );
+}
 
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
@@ -24,12 +49,12 @@ export default function Navbar() {
     return (
         <nav
             className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-                    ? "bg-slate-900/90 backdrop-blur-xl border-b border-white/10 shadow-lg"
+                    ? "bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-b border-slate-200 dark:border-white/10 shadow-lg"
                     : "bg-transparent"
                 }`}
         >
             <div className="max-w-6xl mx-auto px-8 flex items-center justify-between h-16">
-                <a href="#" className="text-white font-extrabold text-lg tracking-tight hover:text-blue-400 transition-colors">
+                <a href="#" className="text-slate-900 dark:text-white font-extrabold text-lg tracking-tight hover:text-blue-500 dark:hover:text-blue-400 transition-colors">
                     Iván Solís
                 </a>
 
@@ -39,27 +64,31 @@ export default function Navbar() {
                         <a
                             key={link.href}
                             href={link.href}
-                            className="text-slate-300 hover:text-white px-4 py-2 rounded-lg text-sm font-medium transition-all hover:bg-white/10"
+                            className="text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-4 py-2 rounded-lg text-sm font-medium transition-all hover:bg-slate-100 dark:hover:bg-white/10"
                         >
                             {link.label}
                         </a>
                     ))}
+                    <ThemeToggle />
                 </div>
 
-                {/* Mobile Menu Button */}
-                <button
-                    onClick={() => setMenuOpen(!menuOpen)}
-                    className="md:hidden text-white p-2 rounded-lg hover:bg-white/10 transition-colors"
-                    aria-label="Menu"
-                >
-                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
-                        {menuOpen ? (
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                        ) : (
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                        )}
-                    </svg>
-                </button>
+                <div className="md:hidden flex items-center gap-2">
+                    <ThemeToggle />
+                    {/* Mobile Menu Button */}
+                    <button
+                        onClick={() => setMenuOpen(!menuOpen)}
+                        className="text-slate-700 dark:text-white p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+                        aria-label="Menu"
+                    >
+                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                            {menuOpen ? (
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            ) : (
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                            )}
+                        </svg>
+                    </button>
+                </div>
             </div>
 
             {/* Mobile Menu */}
@@ -69,7 +98,7 @@ export default function Navbar() {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="md:hidden bg-slate-900/95 backdrop-blur-xl border-b border-white/10 overflow-hidden"
+                        className="md:hidden bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-b border-slate-200 dark:border-white/10 overflow-hidden"
                     >
                         <div className="px-8 py-4 space-y-1">
                             {NAV_LINKS.map((link) => (
@@ -77,7 +106,7 @@ export default function Navbar() {
                                     key={link.href}
                                     href={link.href}
                                     onClick={() => setMenuOpen(false)}
-                                    className="block text-slate-300 hover:text-white px-4 py-3 rounded-lg text-sm font-medium transition-all hover:bg-white/10"
+                                    className="block text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-4 py-3 rounded-lg text-sm font-medium transition-all hover:bg-slate-100 dark:hover:bg-white/10"
                                 >
                                     {link.label}
                                 </a>
