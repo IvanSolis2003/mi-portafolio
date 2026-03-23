@@ -1,7 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
 
-const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-
 const SYSTEM_PROMPT = `Eres el asistente virtual del portafolio de Iván Solís. Tu rol es responder preguntas sobre él de forma amigable, profesional y concisa. Responde siempre en español.
 
 ## Quién es Iván Solís
@@ -33,19 +31,18 @@ Iván Solís es un Analista Programador y Full Stack Developer ubicado en Talca,
 ## Proyectos Destacados
 
 ### E-Shop Multivendedor
-Marketplace multivendor que conecta múltiples vendedores con compradores en una sola plataforma. Los emprendedores pueden publicar y gestionar productos sin infraestructura propia.
+Marketplace multivendor que conecta múltiples vendedores con compradores en una sola plataforma.
 - Stack: Next.js, Strapi, Tailwind CSS, PostgreSQL, Vercel
 - Demo: https://ecommerce.iasmtech.com
 
 ### Sistema de Gestión de Activos y Préstamos Tecnológicos
-Aplicación Full-Stack empresarial que automatiza el control de inventario y trazabilidad de activos tecnológicos para la Fundación Educacional José Torres.
-- Características: máquina de estados para activos, validación por RUT, notificaciones SMTP, roles Administrador/Operador
+Aplicación Full-Stack para la Fundación Educacional José Torres. Máquina de estados para activos, validación por RUT, notificaciones SMTP, roles Administrador/Operador.
 - Stack: PHP, Laravel 10, MySQL, Blade, Tailwind CSS, MVC, SMTP
 - Demo: https://sistema-de-prestamos-w51n.onrender.com
 - Credenciales de prueba: usuario tester@correo.com / clave 123456 / rol Operador
 
 ### SalónApp — Gestión de Citas para Peluquerías
-Sistema de gestión de citas para peluquerías y centros de estética chilenos. Incluye landing page pública, reserva online 24/7, confirmación por correo y recordatorios por WhatsApp.
+Sistema de gestión de citas para peluquerías chilenas. Reserva online 24/7, confirmación por correo y recordatorios por WhatsApp.
 - Stack: Next.js 14, TypeScript, PostgreSQL, Prisma ORM, Material UI, NextAuth.js, n8n, Vercel, Railway
 - Demo: https://salonapp-phi.vercel.app
 
@@ -58,35 +55,25 @@ Sistema de gestión de citas para peluquerías y centros de estética chilenos. 
 
 export async function POST(req: Request) {
   if (!process.env.ANTHROPIC_API_KEY) {
-    return new Response("API key no configurada", { status: 500 });
+    return Response.json({ error: "API key no configurada" }, { status: 500 });
   }
 
   try {
     const { messages } = await req.json();
 
-    const stream = client.messages.stream({
+    const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+
+    const response = await client.messages.create({
       model: "claude-haiku-4-5",
       max_tokens: 1024,
       system: SYSTEM_PROMPT,
       messages,
     });
 
-    const encoder = new TextEncoder();
-    const readable = new ReadableStream({
-      async start(controller) {
-        stream.on("text", (text) => {
-          controller.enqueue(encoder.encode(text));
-        });
-        await stream.finalMessage();
-        controller.close();
-      },
-    });
-
-    return new Response(readable, {
-      headers: { "Content-Type": "text/plain; charset=utf-8" },
-    });
+    const text = response.content[0].type === "text" ? response.content[0].text : "";
+    return Response.json({ text });
   } catch (error) {
     console.error("Chat API error:", error);
-    return new Response("Error interno del servidor", { status: 500 });
+    return Response.json({ error: "Error al procesar la solicitud" }, { status: 500 });
   }
 }

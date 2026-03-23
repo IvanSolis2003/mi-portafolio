@@ -49,18 +49,11 @@ export default function ChatBot() {
         }),
       });
 
-      if (!res.body) throw new Error("No response body");
+      const data = await res.json();
 
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      let accumulated = "";
+      if (!res.ok || data.error) throw new Error(data.error || "Error desconocido");
 
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        accumulated += decoder.decode(value, { stream: true });
-        setMessages([...newMessages, { role: "assistant", content: accumulated }]);
-      }
+      setMessages([...newMessages, { role: "assistant", content: data.text }]);
     } catch {
       setMessages([
         ...newMessages,
