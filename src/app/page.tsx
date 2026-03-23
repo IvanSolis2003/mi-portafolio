@@ -4,6 +4,7 @@ import ContactForm from 'src/components/ContactForm';
 import AnimatedSection from 'src/components/AnimatedSection';
 import Navbar from 'src/components/Navbar';
 import TypingEffect from 'src/components/TypingEffect';
+import ParticlesBg from 'src/components/ParticlesBg';
 import { PROJECTS } from 'src/constants/projects';
 
 export default function HomePage() {
@@ -15,6 +16,7 @@ export default function HomePage() {
         {/* SECCIÓN HERO / PERFIL PROFESIONAL */}
         <header className="border-b border-slate-200 dark:border-white/10 relative overflow-hidden pt-16">
           <div className="absolute inset-0 bg-slate-100/60 dark:bg-slate-900/40 backdrop-blur-sm -z-10"></div>
+          <ParticlesBg />
           <div className="max-w-6xl mx-auto px-8 py-16 md:py-24 relative z-10">
             <div className="flex flex-col md:flex-row items-center md:items-start gap-10 md:gap-16">
 
@@ -32,6 +34,15 @@ export default function HomePage() {
 
               {/* Texto */}
               <div className="flex-1">
+                {/* Badge disponible */}
+                <div className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 px-4 py-1.5 rounded-full text-sm font-semibold mb-6">
+                  <span className="relative flex h-2.5 w-2.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                  </span>
+                  Disponible para proyectos
+                </div>
+
                 <h1 className="text-5xl md:text-6xl font-extrabold mb-4 tracking-tight text-slate-900 dark:text-white drop-shadow-lg">
                   Iván Solís
                 </h1>
