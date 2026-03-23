@@ -2,6 +2,8 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import { ThemeProvider } from 'next-themes';
+import CustomCursor from 'src/components/CustomCursor';
+import ScrollProgress from 'src/components/ScrollProgress';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://dev.iasmtech.com'),
@@ -37,6 +39,8 @@ export default function RootLayout({
     <html lang="es" suppressHydrationWarning>
       <body>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+          <ScrollProgress />
+          <CustomCursor />
           {children}
         </ThemeProvider>
       </body>
