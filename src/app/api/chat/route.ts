@@ -73,7 +73,8 @@ export async function POST(req: Request) {
     const text = response.content[0].type === "text" ? response.content[0].text : "";
     return Response.json({ text });
   } catch (error) {
-    console.error("Chat API error:", error);
-    return Response.json({ error: "Error al procesar la solicitud" }, { status: 500 });
+    const msg = error instanceof Error ? error.message : String(error);
+    console.error("Chat API error:", msg);
+    return Response.json({ error: msg }, { status: 500 });
   }
 }

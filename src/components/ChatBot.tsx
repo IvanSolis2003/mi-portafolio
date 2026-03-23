@@ -51,7 +51,10 @@ export default function ChatBot() {
 
       const data = await res.json();
 
-      if (!res.ok || data.error) throw new Error(data.error || "Error desconocido");
+      if (!res.ok || data.error) {
+        setMessages([...newMessages, { role: "assistant", content: `Error: ${data.error}` }]);
+        return;
+      }
 
       setMessages([...newMessages, { role: "assistant", content: data.text }]);
     } catch {
