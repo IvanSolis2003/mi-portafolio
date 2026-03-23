@@ -6,6 +6,7 @@ import Navbar from 'src/components/Navbar';
 import TypingEffect from 'src/components/TypingEffect';
 import ParticlesBg from 'src/components/ParticlesBg';
 import GitHubStats from 'src/components/GitHubStats';
+import CardAnimated from 'src/components/CardAnimated';
 import { PROJECTS } from 'src/constants/projects';
 
 export default function HomePage() {
@@ -149,9 +150,9 @@ export default function HomePage() {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {PROJECTS.map((project, index) => (
-                  <AnimatedSection key={index} delay={index * 0.15}>
+                  <CardAnimated key={index} index={index}>
                     <ProjectCard project={project} />
-                  </AnimatedSection>
+                  </CardAnimated>
                 ))}
               </div>
             </section>
