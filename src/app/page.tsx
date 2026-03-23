@@ -5,7 +5,6 @@ import AnimatedSection from 'src/components/AnimatedSection';
 import Navbar from 'src/components/Navbar';
 import TypingEffect from 'src/components/TypingEffect';
 import ParticlesBg from 'src/components/ParticlesBg';
-import GitHubStats from 'src/components/GitHubStats';
 import CardAnimated from 'src/components/CardAnimated';
 import { PROJECTS } from 'src/constants/projects';
 
@@ -132,10 +131,6 @@ export default function HomePage() {
                       </span>
                     ))}
                   </div>
-                </div>
-                <div>
-                  <p className="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-4">GitHub Activity</p>
-                  <GitHubStats />
                 </div>
               </div>
             </section>
