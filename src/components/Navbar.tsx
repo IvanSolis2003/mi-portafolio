@@ -5,10 +5,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "next-themes";
 
 const NAV_LINKS = [
+    { label: "Sobre mí", href: "#sobre-mi" },
     { label: "Proyectos", href: "#proyectos" },
     { label: "Habilidades", href: "#habilidades" },
     { label: "Experiencia", href: "#experiencia" },
-    { label: "Educación", href: "#educacion" },
     { label: "Contacto", href: "#contacto" },
 ];
 

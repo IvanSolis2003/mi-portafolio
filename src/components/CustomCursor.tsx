@@ -8,7 +8,7 @@ export default function CustomCursor() {
   const [visible, setVisible] = useState(false);
   const pos = useRef({ x: 0, y: 0 });
   const trail = useRef({ x: 0, y: 0 });
-  const animId = useRef<number>();
+  const animId = useRef<number>(0);
 
   useEffect(() => {
     // Solo en desktop
