@@ -91,7 +91,7 @@ export default function HomePage() {
 
                 <div className="flex flex-wrap gap-4">
                   <a
-                    href="/CV_ivan_solis.pdf"
+                    href="/CV_Ivan_Solis.pdf"
                     download
                     className="bg-blue-600/90 backdrop-blur-md text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-500 transition-all shadow-lg shadow-blue-900/50 border border-blue-400/30"
                   >
