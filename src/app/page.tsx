@@ -70,7 +70,7 @@ export default function HomePage() {
                     <span className="text-sm">GitHub</span>
                   </a>
                   <a
-                    href="https://www.linkedin.com/in/iv%C3%A1n-sol%C3%ADs-manqueo-57a00b2b8"
+                    href="https://www.linkedin.com/in/iván-solís-m"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group flex items-center gap-2 bg-slate-100 dark:bg-white/10 backdrop-blur-md border border-slate-300 dark:border-white/20 text-slate-800 dark:text-white px-4 py-2.5 rounded-xl font-medium hover:bg-slate-200 dark:hover:bg-white/20 transition-all hover:border-slate-400 dark:hover:border-white/40 hover:scale-105"
