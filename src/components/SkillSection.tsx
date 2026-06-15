@@ -1,4 +1,7 @@
+"use client";
+
 import { SKILLS } from '@/constants/skills';
+import { TECH_ICONS } from '@/constants/tech-icons';
 
 const CATEGORY_COLORS: Record<string, string> = {
   "Lenguajes": "border-l-blue-500",
@@ -31,14 +34,18 @@ export default function SkillSection() {
               {group.category}
             </h3>
             <div className="flex flex-wrap gap-2">
-              {group.items.map((skill) => (
-                <span
-                  key={skill.name}
-                  className="bg-transparent text-slate-700 dark:text-slate-100 px-2.5 py-0.5 rounded-none text-xs border border-current opacity-40 font-medium cursor-default"
-                >
-                  {skill.name}
-                </span>
-              ))}
+              {group.items.map((skill) => {
+                const Icon = TECH_ICONS[skill.name];
+                return (
+                  <span
+                    key={skill.name}
+                    className="inline-flex items-center gap-1.5 bg-transparent text-slate-700 dark:text-slate-100 px-2.5 py-1 rounded-none text-xs border border-current opacity-50 font-medium cursor-default hover:opacity-80 transition-opacity"
+                  >
+                    {Icon && <Icon className="w-3.5 h-3.5" />}
+                    {skill.name}
+                  </span>
+                );
+              })}
             </div>
           </div>
         ))}

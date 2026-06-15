@@ -1,4 +1,7 @@
+"use client";
+
 import { Project } from "../constants/projects";
+import { TECH_ICONS } from "../constants/tech-icons";
 
 export default function ProjectCard({ project }: { project: Project }) {
   return (
@@ -49,11 +52,15 @@ export default function ProjectCard({ project }: { project: Project }) {
         )}
 
         <div className="flex flex-wrap gap-2 mb-6 mt-auto">
-          {project.tags.map((tag) => (
-            <span key={tag} className="px-2.5 py-0.5 bg-transparent text-slate-700 dark:text-slate-200 text-[10px] font-bold uppercase rounded-none border border-current opacity-40">
-              {tag}
-            </span>
-          ))}
+          {project.tags.map((tag) => {
+            const Icon = TECH_ICONS[tag];
+            return (
+              <span key={tag} className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-transparent text-slate-700 dark:text-slate-200 text-[10px] font-bold uppercase rounded-none border border-current opacity-50 hover:opacity-80 transition-opacity">
+                {Icon && <Icon className="w-3 h-3" />}
+                {tag}
+              </span>
+            );
+          })}
         </div>
 
         <div className="flex gap-3">
