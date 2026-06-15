@@ -20,7 +20,7 @@ function ThemeToggle() {
     return (
         <button
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            className="p-2 rounded-lg text-slate-300 dark:text-slate-300 hover:text-white dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-all"
+            className="p-2 rounded-none text-slate-300 dark:text-slate-300 hover:text-white dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-all"
             aria-label="Cambiar tema"
         >
             {theme === "dark" ? (
@@ -49,7 +49,7 @@ export default function Navbar() {
     return (
         <nav
             className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-                    ? "bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-b border-slate-200 dark:border-white/10 shadow-lg"
+                    ? "bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-b border-slate-200 dark:border-white/10"
                     : "bg-transparent"
                 }`}
         >
@@ -77,7 +77,7 @@ export default function Navbar() {
                     {/* Mobile Menu Button */}
                     <button
                         onClick={() => setMenuOpen(!menuOpen)}
-                        className="text-slate-700 dark:text-white p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+                        className="text-slate-700 dark:text-white p-2 rounded-none hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
                         aria-label="Menu"
                     >
                         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">

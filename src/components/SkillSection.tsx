@@ -1,5 +1,23 @@
 import { SKILLS } from '@/constants/skills';
 
+const CATEGORY_COLORS: Record<string, string> = {
+  "Lenguajes": "border-l-blue-500",
+  "Backend": "border-l-emerald-500",
+  "Frontend": "border-l-violet-500",
+  "Bases de Datos": "border-l-amber-500",
+  "Herramientas & DevOps": "border-l-cyan-500",
+  "Metodologías": "border-l-rose-500",
+};
+
+const CATEGORY_TEXT_COLORS: Record<string, string> = {
+  "Lenguajes": "text-blue-600 dark:text-blue-400",
+  "Backend": "text-emerald-600 dark:text-emerald-400",
+  "Frontend": "text-violet-600 dark:text-violet-400",
+  "Bases de Datos": "text-amber-600 dark:text-amber-400",
+  "Herramientas & DevOps": "text-cyan-600 dark:text-cyan-400",
+  "Metodologías": "text-rose-600 dark:text-rose-400",
+};
+
 export default function SkillSection() {
   return (
     <section className="mt-16">
@@ -7,16 +25,16 @@ export default function SkillSection() {
         {SKILLS.map((group) => (
           <div
             key={group.category}
-            className="bg-white/90 dark:bg-slate-800/80 backdrop-blur-xl p-6 rounded-2xl border border-slate-200 dark:border-white/15 shadow-xl hover:border-blue-500/30 hover:shadow-blue-900/20 transition-all duration-300"
+            className={`bg-white/90 dark:bg-slate-800/80 backdrop-blur-xl p-6 rounded-none rounded-r-xl border border-slate-200 dark:border-white/15 border-l-[3px] ${CATEGORY_COLORS[group.category] || "border-l-blue-500"} hover:border-slate-300 dark:hover:border-white/25 transition-all duration-300`}
           >
-            <h3 className="font-bold text-blue-600 dark:text-blue-400 text-sm uppercase tracking-wider mb-4">
+            <h3 className={`font-bold ${CATEGORY_TEXT_COLORS[group.category] || "text-blue-600 dark:text-blue-400"} text-sm uppercase tracking-wider mb-4`}>
               {group.category}
             </h3>
             <div className="flex flex-wrap gap-2">
               {group.items.map((skill) => (
                 <span
                   key={skill.name}
-                  className="bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-100 px-3 py-1.5 rounded-lg text-xs border border-slate-200 dark:border-white/10 font-medium hover:bg-blue-500/20 hover:border-blue-400/30 hover:text-blue-700 dark:hover:text-white transition-all cursor-default"
+                  className="bg-transparent text-slate-700 dark:text-slate-100 px-2.5 py-0.5 rounded-none text-xs border border-current opacity-40 font-medium cursor-default"
                 >
                   {skill.name}
                 </span>

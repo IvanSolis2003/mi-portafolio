@@ -32,22 +32,22 @@ export default function ContactForm() {
   }
 
   return (
-    <section className="bg-white/80 dark:bg-slate-900/60 backdrop-blur-lg border border-slate-200 dark:border-white/10 rounded-3xl p-8 md:p-12 shadow-2xl transition-all hover:shadow-blue-900/20">
+    <section className="bg-white/80 dark:bg-slate-900/60 backdrop-blur-lg border border-slate-200 dark:border-white/10 border-l-[3px] border-l-blue-500 rounded-none rounded-r-xl p-8 md:p-12 transition-all hover:border-slate-300 dark:hover:border-white/20 hover:border-l-blue-500">
       <div className="max-w-2xl mx-auto">
-        <h2 className="text-3xl font-bold mb-4 text-center text-slate-900 dark:text-white drop-shadow-md">¿Tienes un proyecto en mente?</h2>
+        <h2 className="text-3xl font-bold mb-4 text-center text-slate-900 dark:text-white">¿Tienes un proyecto en mente?</h2>
         <p className="text-slate-600 dark:text-slate-300 text-center mb-10 text-lg">
           Estoy disponible para nuevas oportunidades como Analista Programador o proyectos de automatización.
         </p>
 
         {status === "success" && (
-          <div className="mb-8 bg-emerald-500/15 border border-emerald-400/30 rounded-xl p-4 text-center animate-fade-in">
+          <div className="mb-8 bg-transparent border border-emerald-400/30 rounded-none p-4 text-center animate-fade-in">
             <p className="text-emerald-600 dark:text-emerald-300 font-semibold">✅ ¡Mensaje enviado con éxito!</p>
             <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Gracias por contactarme, te responderé pronto.</p>
           </div>
         )}
 
         {status === "error" && (
-          <div className="mb-8 bg-red-500/15 border border-red-400/30 rounded-xl p-4 text-center">
+          <div className="mb-8 bg-transparent border border-red-400/30 rounded-none p-4 text-center">
             <p className="text-red-600 dark:text-red-300 font-semibold">❌ Hubo un error al enviar el mensaje.</p>
             <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Por favor, intenta nuevamente.</p>
           </div>
@@ -61,7 +61,7 @@ export default function ContactForm() {
                 type="text"
                 name="name"
                 required
-                className="w-full bg-slate-50 dark:bg-white/5 border border-slate-300 dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all outline-none text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500"
+                className="w-full bg-transparent border border-slate-300 dark:border-white/10 rounded-none px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors duration-150 text-slate-900 dark:text-white placeholder:opacity-30"
                 placeholder="Tu nombre"
               />
             </div>
@@ -71,7 +71,7 @@ export default function ContactForm() {
                 type="email"
                 name="email"
                 required
-                className="w-full bg-slate-50 dark:bg-white/5 border border-slate-300 dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all outline-none text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500"
+                className="w-full bg-transparent border border-slate-300 dark:border-white/10 rounded-none px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors duration-150 text-slate-900 dark:text-white placeholder:opacity-30"
                 placeholder="tu@email.com"
               />
             </div>
@@ -82,7 +82,7 @@ export default function ContactForm() {
               name="message"
               required
               rows={4}
-              className="w-full bg-slate-50 dark:bg-white/5 border border-slate-300 dark:border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all outline-none text-slate-900 dark:text-white resize-none placeholder-slate-400 dark:placeholder-slate-500"
+              className="w-full bg-transparent border border-slate-300 dark:border-white/10 rounded-none px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors duration-150 text-slate-900 dark:text-white resize-none placeholder:opacity-30"
               placeholder="Cuéntame sobre tu proyecto o consulta..."
             ></textarea>
           </div>
@@ -92,7 +92,7 @@ export default function ContactForm() {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-xl transition-all transform hover:scale-[1.01] active:scale-95 shadow-lg shadow-blue-600/30 border border-blue-400/30 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
+            className="w-full bg-transparent text-blue-500 font-bold py-4 rounded-none border border-blue-500 shadow-[3px_3px_0px_rgb(59,130,246)] hover:shadow-[4px_4px_0px_rgb(59,130,246)] hover:drop-shadow-[0_0_12px_rgba(59,130,246,0.5)] active:shadow-[1px_1px_0px_rgb(59,130,246)] active:translate-x-px active:translate-y-px transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {status === "sending" ? "Enviando..." : "Enviar Mensaje"}
           </button>
