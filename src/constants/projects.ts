@@ -46,5 +46,37 @@ export const PROJECTS: Project[] = [
     image: "/salonapp.png",
     tags: ["Next.js 14", "TypeScript", "PostgreSQL", "Prisma", "Material UI", "NextAuth.js", "n8n", "Vercel", "Railway"],
     demo: "https://salonapp-phi.vercel.app/",
+  },
+  {
+    title: "Vidriería Demo — Sitio con Cotizador y Panel Autogestionable",
+    description: "Sitio web funcional para una vidriería (aluminio, PVC y vidrios) con catálogo de productos y proyectos, cotizador multi-paso con carga de fotos y un panel de administración totalmente autogestionable.",
+    problem: "Las vidrierías y talleres de aluminio pequeños no tienen presencia digital y gestionan sus cotizaciones por teléfono o WhatsApp, sin registro ni seguimiento de cada solicitud. Además, dependen de un desarrollador cada vez que necesitan cambiar un precio, subir un proyecto o actualizar su información, lo que hace inviable mantener el sitio al día.",
+    solution: "Sitio con catálogo de productos y proyectos, sección Nosotros y contacto con mapa, y un cotizador en 5 pasos que sube fotos, guarda la solicitud en base de datos, notifica por correo y genera un enlace directo a WhatsApp. El panel de administración permite gestión completa y sin código: cotizaciones con estados, productos, categorías, proyectos, testimonios y el contenido de la propia web.",
+    image: "/vidrieria.png",
+    tags: ["Next.js 15", "TypeScript", "Material UI", "Prisma", "PostgreSQL", "Auth.js", "Vercel Blob", "Vercel"],
+    demo: "https://vidrieria-demo-xi.vercel.app/",
+    testCredentials: {
+      user: "admin@vidrieriademo.cl",
+      password: "demo1234",
+      role: "Administrador",
+    },
+  },
+  {
+    title: "Davielle Orfebres — E-commerce de Joyería Artesanal",
+    description: "Sitio de e-commerce para una marca de joyería artesanal, con catálogo filtrable, blog editorial, formulario de contacto y un panel de administración con CRUD completo de productos, categorías y artículos.",
+    problem: "Los emprendimientos de joyería artesanal venden a través de Instagram y WhatsApp de forma manual, sin un catálogo ordenado ni un espacio propio que transmita la identidad de la marca. Esto limita la confianza del cliente, dificulta mostrar el stock actualizado y deja toda la gestión atada a mensajería informal.",
+    solution: "Se desarrolló un sitio con catálogo con búsqueda y filtros por categoría, blog con editor de texto enriquecido, y WhatsApp como canal de venta con mensajes precargados por producto. La dueña administra todo desde un panel propio (productos con múltiples imágenes, categorías y artículos), con SEO, tema claro/oscuro y carga de imágenes a Cloudinary.",
+    image: "/davielle.png",
+    tags: ["Next.js 14", "TypeScript", "Material UI", "Prisma", "PostgreSQL", "NextAuth.js", "Cloudinary", "Vercel"],
+    demo: "https://davielle.iasmtech.com",
+  },
+  {
+    title: "Bóveda Personal — Gestor Seguro de Credenciales",
+    description: "Aplicación web para guardar de forma segura credenciales, enlaces y documentos, con cifrado en base de datos, segundo factor obligatorio (TOTP) y un servidor MCP por usuario para conectar el propio asistente de IA a sus datos.",
+    problem: "La mayoría de las personas reutiliza contraseñas o las guarda en notas y hojas de cálculo sin cifrar, exponiéndose a filtraciones. Las alternativas comerciales son cajas negras: no se sabe cómo se almacena la información ni se puede integrar con las herramientas propias de forma controlada.",
+    solution: "Bóveda cifra las contraseñas y los secretos TOTP con AES-256-GCM a nivel de campo, exige login con segundo factor, organiza los ítems en categorías jerárquicas con drag & drop y almacena documentos en un blob privado de lectura autenticada. Incluye generador de contraseñas, autobloqueo, recordatorios por correo y un servidor MCP aislado por usuario para consultar los datos desde un asistente sin exponer las contraseñas.",
+    image: "/boveda.png",
+    tags: ["Next.js 16", "TypeScript", "Prisma", "PostgreSQL", "Auth.js", "Material UI", "Vercel", "MCP"],
+    demo: "https://bobeda.vercel.app",
   }
 ];

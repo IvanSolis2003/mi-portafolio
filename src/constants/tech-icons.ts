@@ -44,6 +44,8 @@ export const TECH_ICONS: Record<string, IconType> = {
 
   // Frontend
   "Next.js 14": SiNextdotjs,
+  "Next.js 15": SiNextdotjs,
+  "Next.js 16": SiNextdotjs,
   "Next.js": SiNextdotjs,
   "React": SiReact,
   "Tailwind CSS": SiTailwindcss,
