@@ -8,6 +8,7 @@ const NAV_LINKS = [
     { label: "Sobre mí", href: "#sobre-mi" },
     { label: "Proyectos", href: "#proyectos" },
     { label: "Habilidades", href: "#habilidades" },
+    { label: "GitHub", href: "#github" },
     { label: "Experiencia", href: "#experiencia" },
     { label: "Contacto", href: "#contacto" },
 ];

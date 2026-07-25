@@ -1,5 +1,7 @@
 import ProjectCard from 'src/components/ProjectCard';
 import SkillSection from 'src/components/SkillSection';
+import GithubActivity from 'src/components/GithubActivity';
+import GithubStats from 'src/components/GithubStats';
 import ContactForm from 'src/components/ContactForm';
 import AnimatedSection from 'src/components/AnimatedSection';
 import Navbar from 'src/components/Navbar';
@@ -161,6 +163,20 @@ export default function HomePage() {
                 <div className="h-px flex-1 bg-white/20"></div>
               </div>
               <SkillSection />
+            </section>
+          </AnimatedSection>
+
+          {/* SECCIÓN ACTIVIDAD EN GITHUB */}
+          <AnimatedSection>
+            <section id="github">
+              <div className="flex items-center gap-4 mb-12">
+                <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white ">Actividad en GitHub</h2>
+                <div className="h-px flex-1 bg-slate-200 dark:bg-white/20"></div>
+              </div>
+              <div className="space-y-6">
+                <GithubActivity />
+                <GithubStats />
+              </div>
             </section>
           </AnimatedSection>
 
