@@ -91,3 +91,34 @@ export const TECH_ICONS: Record<string, IconType> = {
   "SMTP": MdOutlineMailOutline,
   "Railway": SiRailway,
 };
+
+// Colores oficiales de marca de cada logo.
+// Las tecnologías sin entrada usan un color adaptable al tema (logos monocromáticos
+// o íconos genéricos como Next.js, Vercel, Express, Prisma, REST APIs, metodologías).
+export const BRAND_COLORS: Record<string, string> = {
+  "JavaScript": "#F7DF1E",
+  "TypeScript": "#3178C6",
+  "PHP": "#777BB4",
+  "Python": "#3776AB",
+  "Java (POO)": "#E76F00",
+  "Node.js": "#339933",
+  "Laravel 10": "#FF2D20",
+  "GraphQL": "#E10098",
+  "Strapi": "#4945FF",
+  "Django": "#44B78B",
+  "React": "#61DAFB",
+  "Tailwind CSS": "#06B6D4",
+  "Material UI": "#007FFF",
+  "Bootstrap": "#7952B3",
+  "WordPress": "#21759B",
+  "PostgreSQL": "#4169E1",
+  "MySQL": "#4479A1",
+  "Neon": "#00E599",
+  "Sequelize": "#52B0E7",
+  "Oracle SQL": "#F80000",
+  "Git & GitHub": "#F05032",
+  "n8n (Automatización)": "#EA4B71",
+  "AWS": "#FF9900",
+  "MCP": "#D97757",
+  "Docker": "#2496ED",
+};
