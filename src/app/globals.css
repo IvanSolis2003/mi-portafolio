@@ -20,10 +20,6 @@
   }
 }
 
-@media (pointer: fine) {
-  * { cursor: none !important; }
-}
-
 /* Carrusel de habilidades (marquee) */
 @keyframes marquee-left {
   from { transform: translateX(0); }
