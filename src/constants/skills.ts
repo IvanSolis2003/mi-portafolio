@@ -54,15 +54,4 @@ export const SKILLS: SkillGroup[] = [
       { name: "Oracle SQL", level: 2 },
     ],
   },
-  {
-    category: "Herramientas & DevOps",
-    items: [
-      { name: "Git & GitHub", level: 3 },
-      { name: "Vercel", level: 3 },
-      { name: "n8n (Automatización)", level: 2 },
-      { name: "AWS", level: 1 },
-      { name: "MCP", level: 2 },
-      { name: "Docker", level: 1 },
-    ],
-  },
 ];
