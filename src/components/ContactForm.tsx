@@ -119,7 +119,7 @@ export default function ContactForm() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                 </span>
-                Servicios profesionales
+                Mis Servicios
               </span>
               <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
                 ¿Buscas una solución digital para tu negocio?
