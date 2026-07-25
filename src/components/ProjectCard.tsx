@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Project } from "../constants/projects";
 import { TECH_ICONS } from "../constants/tech-icons";
 
@@ -7,12 +8,13 @@ export default function ProjectCard({ project }: { project: Project }) {
   return (
     <div className="border border-slate-200 dark:border-white/15 border-l-[3px] border-l-blue-500 rounded-none rounded-r-xl hover:border-slate-300 dark:hover:border-white/25 hover:border-l-blue-500 transition-all duration-300 bg-white/90 dark:bg-slate-800/80 backdrop-blur-xl flex flex-col h-full overflow-hidden">
       {project.image && (
-        <div className="w-full h-48 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-white/10 relative group">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+        <div className="w-full h-48 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-white/10 relative group overflow-hidden">
+          <Image
             src={project.image}
             alt={project.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
           />
         </div>
       )}

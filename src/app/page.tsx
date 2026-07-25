@@ -1,4 +1,5 @@
-import ProjectCard from 'src/components/ProjectCard';
+import Image from 'next/image';
+import ProjectsSection from 'src/components/ProjectsSection';
 import SkillSection from 'src/components/SkillSection';
 import GithubActivity from 'src/components/GithubActivity';
 import ContactForm from 'src/components/ContactForm';
@@ -6,8 +7,6 @@ import AnimatedSection from 'src/components/AnimatedSection';
 import Navbar from 'src/components/Navbar';
 import TypingEffect from 'src/components/TypingEffect';
 import ParticlesBg from 'src/components/ParticlesBg';
-import CardAnimated from 'src/components/CardAnimated';
-import { PROJECTS } from 'src/constants/projects';
 
 export default function HomePage() {
   return (
@@ -25,10 +24,12 @@ export default function HomePage() {
               {/* Foto de perfil */}
               <div className="flex-shrink-0 order-first md:order-last md:pt-2">
                 <div className="w-36 h-36 md:w-52 md:h-52 rounded-full overflow-hidden border-4 border-blue-500/50">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src="/avatar.jpg"
                     alt="Iván Solís"
+                    width={208}
+                    height={208}
+                    priority
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -57,6 +58,20 @@ export default function HomePage() {
                   diseño de APIs y bases de datos relacionales, integrando buenas prácticas y <strong>testing automatizado</strong> para
                   garantizar soluciones escalables y mantenibles.
                 </p>
+
+                {/* MÉTRICAS */}
+                <div className="flex flex-wrap gap-x-10 gap-y-6 mb-10">
+                  {[
+                    { num: "8+", label: "Proyectos desplegados" },
+                    { num: "15+", label: "Tecnologías" },
+                    { num: "5+", label: "Años liderando equipos" },
+                  ].map((m) => (
+                    <div key={m.label} className="flex flex-col">
+                      <span className="text-3xl md:text-4xl font-extrabold text-blue-500 leading-none">{m.num}</span>
+                      <span className="mt-1.5 text-[11px] md:text-xs text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider max-w-[7rem]">{m.label}</span>
+                    </div>
+                  ))}
+                </div>
 
                 {/* SOCIAL LINKS */}
                 <div className="flex items-center gap-4 mb-10">
@@ -91,6 +106,13 @@ export default function HomePage() {
                 </div>
 
                 <div className="flex flex-wrap gap-4">
+                  <a
+                    href="#proyectos"
+                    className="inline-flex items-center gap-2 bg-blue-500 text-white px-7 py-3.5 rounded-none font-bold border border-blue-500 shadow-[3px_3px_0px_rgb(29,78,216)] hover:bg-blue-600 hover:shadow-[4px_4px_0px_rgb(29,78,216)] active:shadow-[1px_1px_0px_rgb(29,78,216)] active:translate-x-px active:translate-y-px transition-all duration-200"
+                  >
+                    Ver proyectos
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>
+                  </a>
                   <a
                     href="/CV_Ivan_Solis.pdf"
                     download
@@ -144,13 +166,7 @@ export default function HomePage() {
                 <h2 className="text-3xl font-bold tracking-tight text-white ">Proyectos Destacados</h2>
                 <div className="h-px flex-1 bg-white/20"></div>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {PROJECTS.map((project, index) => (
-                  <CardAnimated key={index} index={index}>
-                    <ProjectCard project={project} />
-                  </CardAnimated>
-                ))}
-              </div>
+              <ProjectsSection />
             </section>
           </AnimatedSection>
 

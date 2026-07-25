@@ -1,5 +1,8 @@
+export type ProjectCategory = "E-commerce" | "Sistemas" | "Web" | "Automatización";
+
 export interface Project {
   title: string;
+  category: ProjectCategory;
   description: string;
   problem?: string;
   solution?: string;
@@ -17,6 +20,7 @@ export interface Project {
 export const PROJECTS: Project[] = [
   {
     title: "E-Shop Multivendedor",
+    category: "E-commerce",
     description: "Plataforma de e-commerce de alto rendimiento con arquitectura moderna. Permite la gestión de múltiples tiendas, productos destacados y carrito de compras.",
     problem: "Los pequeños y medianos emprendedores enfrentan altas barreras de entrada para vender en línea: crear una tienda propia requiere inversión en desarrollo, hosting, pasarelas de pago y marketing. Al mismo tiempo, los consumidores deben navegar múltiples sitios para comparar productos y precios, sin garantías de confianza ni un proceso de compra unificado.",
     solution: "Se desarrolló un marketplace multivendor que conecta múltiples vendedores con compradores en una sola plataforma. Permite a los emprendedores publicar y gestionar sus productos sin necesidad de infraestructura propia, mientras los clientes disfrutan de una experiencia de compra centralizada, segura y con variedad de tiendas.",
@@ -26,6 +30,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "Gestión de Activos y Préstamos Tecnológicos",
+    category: "Sistemas",
     description: "Aplicación Full-Stack empresarial que automatiza el control de inventario y la trazabilidad de activos tecnológicos, reemplazando procesos manuales basados en papel y Excel por una plataforma centralizada bajo arquitectura MVC.",
     problem: "La gestión manual del inventario en la Fundación Educacional José Torres generaba pérdida de trazabilidad, inconsistencias en el estado de los equipos y riesgo de pérdida de activos debido a la dependencia de hojas de cálculo.",
     solution: "Plataforma con máquina de estados para activos (Disponible, Prestado, En revisión, Dañado), validación automática por RUT, notificaciones SMTP para confirmaciones y alertas de vencimiento, y registro de auditoría por rol (Administrador/Operador).",
@@ -40,6 +45,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "SalónApp — Gestión de Citas para Peluquerías",
+    category: "Automatización",
     description: "Sistema de gestión de citas para peluquerías y centros de estética chilenos. Incluye landing page pública con catálogo de servicios, reserva online 24/7, confirmación automática por correo y recordatorios automáticos por WhatsApp antes de cada cita.",
     problem: "Las peluquerías y centros de estética pequeños de la Región del Maule gestionan sus citas a través de WhatsApp y llamadas telefónicas, lo que genera pérdida de tiempo para la dueña, clientes que olvidan sus citas sin previo aviso, y cero registro del historial de cada clienta. No existe una solución tecnológica accesible, en español y con soporte local para este segmento.",
     solution: "Cada salón obtiene una landing page pública con su catálogo de servicios y precios, un formulario de reserva online disponible 24/7, confirmación automática por correo electrónico al momento de agendar, y recordatorios automáticos por WhatsApp 24 horas y 2 horas antes de cada cita. El dueño accede a un panel administrativo para visualizar su agenda del día, gestionar el estado de cada cita y revisar estadísticas básicas del negocio.",
@@ -49,6 +55,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "Vidriería Demo — Sitio con Cotizador y Panel Autogestionable",
+    category: "Web",
     description: "Sitio web funcional para una vidriería (aluminio, PVC y vidrios) con catálogo de productos y proyectos, cotizador multi-paso con carga de fotos y un panel de administración totalmente autogestionable.",
     problem: "Las vidrierías y talleres de aluminio pequeños no tienen presencia digital y gestionan sus cotizaciones por teléfono o WhatsApp, sin registro ni seguimiento de cada solicitud. Además, dependen de un desarrollador cada vez que necesitan cambiar un precio, subir un proyecto o actualizar su información, lo que hace inviable mantener el sitio al día.",
     solution: "Sitio con catálogo de productos y proyectos, sección Nosotros y contacto con mapa, y un cotizador en 5 pasos que sube fotos, guarda la solicitud en base de datos, notifica por correo y genera un enlace directo a WhatsApp. El panel de administración permite gestión completa y sin código: cotizaciones con estados, productos, categorías, proyectos, testimonios y el contenido de la propia web.",
@@ -63,6 +70,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "Davielle Orfebres — E-commerce de Joyería Artesanal",
+    category: "E-commerce",
     description: "Sitio de e-commerce para una marca de joyería artesanal, con catálogo filtrable, blog editorial, formulario de contacto y un panel de administración con CRUD completo de productos, categorías y artículos.",
     problem: "Los emprendimientos de joyería artesanal venden a través de Instagram y WhatsApp de forma manual, sin un catálogo ordenado ni un espacio propio que transmita la identidad de la marca. Esto limita la confianza del cliente, dificulta mostrar el stock actualizado y deja toda la gestión atada a mensajería informal.",
     solution: "Se desarrolló un sitio con catálogo con búsqueda y filtros por categoría, blog con editor de texto enriquecido, y WhatsApp como canal de venta con mensajes precargados por producto. La dueña administra todo desde un panel propio (productos con múltiples imágenes, categorías y artículos), con SEO, tema claro/oscuro y carga de imágenes a Cloudinary.",
@@ -72,6 +80,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "Bóveda Personal — Gestor Seguro de Credenciales",
+    category: "Sistemas",
     description: "Aplicación web para guardar de forma segura credenciales, enlaces y documentos, con cifrado en base de datos, segundo factor obligatorio (TOTP) y un servidor MCP por usuario para conectar el propio asistente de IA a sus datos.",
     problem: "La mayoría de las personas reutiliza contraseñas o las guarda en notas y hojas de cálculo sin cifrar, exponiéndose a filtraciones. Las alternativas comerciales son cajas negras: no se sabe cómo se almacena la información ni se puede integrar con las herramientas propias de forma controlada.",
     solution: "Bóveda cifra las contraseñas y los secretos TOTP con AES-256-GCM a nivel de campo, exige login con segundo factor, organiza los ítems en categorías jerárquicas con drag & drop y almacena documentos en un blob privado de lectura autenticada. Incluye generador de contraseñas, autobloqueo, recordatorios por correo y un servidor MCP aislado por usuario para consultar los datos desde un asistente sin exponer las contraseñas.",
