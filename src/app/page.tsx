@@ -121,7 +121,7 @@ export default function HomePage() {
                     Mi camino hacia el desarrollo de software no fue el tradicional. Pasé más de una década liderando equipos en una tienda Apple Premium Reseller en Santiago, donde aprendí que la tecnología solo tiene valor cuando resuelve problemas reales para personas reales.
                   </p>
                   <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Hoy vivo en <strong className="text-slate-800 dark:text-white">Talca, Región del Maule</strong>, y combino esa experiencia en gestión con formación técnica como <strong className="text-slate-800 dark:text-white">Analista Programador</strong> en el CFT San Agustín. Me especializo en construir aplicaciones web completas — desde el backend hasta la interfaz — con énfasis en código limpio, escalable y orientado al negocio.
+                    Hoy vivo en <strong className="text-slate-800 dark:text-white">Talca, Región del Maule</strong>, titulado como <strong className="text-slate-800 dark:text-white">Técnico de Nivel Superior en Programación y Análisis de Sistemas</strong> (con distinción máxima) y trabajando como <strong className="text-slate-800 dark:text-white">Desarrollador Full Stack en Hazlo Ágil</strong>. Combino esa experiencia en gestión con el desarrollo de aplicaciones web completas — desde el backend hasta la interfaz — con énfasis en código limpio, escalable y orientado al negocio.
                   </p>
                   <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
                     Me apasionan los proyectos con impacto local: automatizaciones para PYMEs, sistemas que reemplazan procesos manuales, y soluciones que funcionan para el Chile real, no solo para Santiago.
@@ -183,17 +183,46 @@ export default function HomePage() {
           {/* TRAYECTORIA Y LIDERAZGO */}
           <AnimatedSection>
             <section id="experiencia" className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl border border-slate-200 dark:border-white/15 border-l-[3px] border-l-blue-500 rounded-none rounded-r-xl p-8 md:p-12 hover:border-slate-300 dark:hover:border-white/25 hover:border-l-blue-500 transition-all duration-300">
-              <h2 className="text-3xl font-bold mb-8 text-slate-900 dark:text-white">Trayectoria y Liderazgo</h2>
-              <div className="border-l-4 border-blue-500 pl-6 space-y-4">
-                <div className="flex flex-wrap justify-between items-center gap-2">
-                  <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100">Jefe de Tienda / Subjefe — Reifschneider (Apple Premium Reseller)</h3>
-                  <span className="text-slate-500 dark:text-slate-400 font-medium italic">2009 — 2021</span>
+              <h2 className="text-3xl font-bold mb-8 text-slate-900 dark:text-white">Experiencia Profesional</h2>
+              <div className="space-y-8">
+
+                <div className="border-l-4 border-blue-500 pl-6 space-y-2">
+                  <div className="flex flex-wrap justify-between items-center gap-2">
+                    <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100">Desarrollador de Software — Hazlo Ágil</h3>
+                    <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium italic">
+                      <span className="relative flex h-2 w-2"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span></span>
+                      may. 2026 — Actualidad
+                    </span>
+                  </div>
+                  <p className="text-sm text-slate-500 dark:text-slate-400 italic">Jornada completa · Remoto</p>
+                  <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg">
+                    Desarrollo Full Stack en proyectos de clientes con <strong className="text-slate-900 dark:text-white">TypeScript, Node.js, Apollo Federation (GraphQL), Serverless Framework</strong> y <strong className="text-slate-900 dark:text-white">PostgreSQL</strong> sobre infraestructura <strong className="text-slate-900 dark:text-white">AWS</strong>. Desarrollo y mantención de sitios <strong className="text-slate-900 dark:text-white">WordPress</strong> en plataforma SaaS multisite (TVV), bajo metodología <strong className="text-slate-900 dark:text-white">Scrum</strong>.
+                  </p>
                 </div>
-                <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg">
-                  Liderazgo de equipos multidisciplinarios en sucursales de alta relevancia tecnológica en Santiago.
-                  Esta etapa consolidó mis capacidades de <strong className="text-slate-900 dark:text-white">gestión operativa, resolución de problemas críticos y adaptabilidad</strong>,
-                  habilidades transversales que hoy aplico en el análisis y desarrollo de software.
-                </p>
+
+                <div className="border-l-4 border-blue-500 pl-6 space-y-2">
+                  <div className="flex flex-wrap justify-between items-center gap-2">
+                    <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100">Practicante Analista Programador Full Stack — Hazlo Ágil</h3>
+                    <span className="text-slate-500 dark:text-slate-400 font-medium italic">mar. 2026 — may. 2026</span>
+                  </div>
+                  <p className="text-sm text-slate-500 dark:text-slate-400 italic">Contrato de formación · Remoto</p>
+                  <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg">
+                    Práctica profesional en proyectos reales: implementación y consumo de APIs <strong className="text-slate-900 dark:text-white">GraphQL</strong> con Apollo Federation, integración con servicios <strong className="text-slate-900 dark:text-white">AWS</strong>, desarrollo <strong className="text-slate-900 dark:text-white">serverless</strong>, gestión de bases de datos <strong className="text-slate-900 dark:text-white">PostgreSQL</strong> con <strong className="text-slate-900 dark:text-white">Sequelize</strong> y trabajo en equipo con <strong className="text-slate-900 dark:text-white">Scrum</strong>.
+                  </p>
+                </div>
+
+                <div className="border-l-4 border-blue-500 pl-6 space-y-2">
+                  <div className="flex flex-wrap justify-between items-center gap-2">
+                    <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100">Jefe de Tienda / Subjefe — Reifschneider (Apple Premium Reseller)</h3>
+                    <span className="text-slate-500 dark:text-slate-400 font-medium italic">2009 — 2021</span>
+                  </div>
+                  <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg">
+                    Liderazgo de equipos multidisciplinarios en sucursales de alta relevancia tecnológica en Santiago.
+                    Esta etapa consolidó mis capacidades de <strong className="text-slate-900 dark:text-white">gestión operativa, resolución de problemas críticos y adaptabilidad</strong>,
+                    habilidades transversales que hoy aplico en el análisis y desarrollo de software.
+                  </p>
+                </div>
+
               </div>
             </section>
           </AnimatedSection>
@@ -205,10 +234,10 @@ export default function HomePage() {
               <div className="space-y-6">
                 <div className="border-l-4 border-blue-500 pl-6">
                   <div className="flex flex-wrap justify-between items-center gap-2">
-                    <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100">Analista Programador (TNS)</h3>
+                    <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100">Técnico de Nivel Superior en Programación y Análisis de Sistemas</h3>
                     <span className="text-slate-500 dark:text-slate-400 font-medium italic">2024 — 2026</span>
                   </div>
-                  <p className="text-slate-600 dark:text-slate-300 text-lg mt-1">CFT San Agustín, Talca • <strong className="text-slate-900 dark:text-white">Egresado</strong></p>
+                  <p className="text-slate-600 dark:text-slate-300 text-lg mt-1">CFT San Agustín, Talca • <strong className="text-emerald-600 dark:text-emerald-400">Titulado con distinción máxima (6,2)</strong></p>
                 </div>
                 <div className="border-l-4 border-blue-500 pl-6">
                   <div className="flex flex-wrap justify-between items-center gap-2">
