@@ -97,6 +97,43 @@ export default function ContactForm() {
             {status === "sending" ? "Enviando..." : "Enviar Mensaje"}
           </button>
         </form>
+
+        {/* Separador */}
+        <div className="flex items-center gap-4 my-10" aria-hidden="true">
+          <div className="h-px flex-1 bg-slate-200 dark:bg-white/10"></div>
+          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">o</span>
+          <div className="h-px flex-1 bg-slate-200 dark:bg-white/10"></div>
+        </div>
+
+        {/* Invitación a iasmtech.com */}
+        <a
+          href="https://iasmtech.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group block relative overflow-hidden border border-slate-200 dark:border-white/10 border-l-[3px] border-l-emerald-500 rounded-none rounded-r-xl bg-gradient-to-br from-emerald-50/60 to-white dark:from-emerald-500/10 dark:to-slate-900/40 backdrop-blur-lg p-8 transition-all duration-300 hover:border-emerald-400/50 hover:border-l-emerald-500 hover:drop-shadow-[0_0_16px_rgba(16,185,129,0.15)]"
+        >
+          <div className="flex flex-col md:flex-row md:items-center gap-6 md:justify-between">
+            <div className="flex-1">
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-3">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                Servicios profesionales
+              </span>
+              <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
+                ¿Buscas una solución digital para tu negocio?
+              </h3>
+              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                En <strong className="text-slate-900 dark:text-white">iasmtech</strong> desarrollo sitios web, tiendas online, aplicaciones y automatizaciones a medida para PYMES y emprendedores del Maule.
+              </p>
+            </div>
+            <span className="flex-shrink-0 inline-flex items-center gap-2 self-start md:self-center bg-transparent text-emerald-600 dark:text-emerald-400 font-bold px-6 py-3.5 rounded-none border border-emerald-500 shadow-[3px_3px_0px_rgb(16,185,129)] group-hover:shadow-[4px_4px_0px_rgb(16,185,129)] group-active:shadow-[1px_1px_0px_rgb(16,185,129)] transition-all duration-200 whitespace-nowrap">
+              Visitar iasmtech.com
+              <svg className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+            </span>
+          </div>
+        </a>
       </div>
     </section>
   );
