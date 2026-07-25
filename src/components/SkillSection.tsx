@@ -26,7 +26,7 @@ function CategoryMarquee({ items, direction }: { items: Item[]; direction: "left
   const reps = Math.max(2, Math.ceil(12 / items.length));
   const half = Array.from({ length: reps }, () => items).flat();
   const halfCount = half.length;
-  const duration = Math.max(22, halfCount * 2.2);
+  const duration = Math.max(45, halfCount * 4.5);
   const animation = direction === "left" ? "marquee-left" : "marquee-right";
 
   return (
