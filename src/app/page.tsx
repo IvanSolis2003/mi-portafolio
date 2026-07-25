@@ -1,7 +1,6 @@
 import ProjectCard from 'src/components/ProjectCard';
 import SkillSection from 'src/components/SkillSection';
 import GithubActivity from 'src/components/GithubActivity';
-import GithubStats from 'src/components/GithubStats';
 import ContactForm from 'src/components/ContactForm';
 import AnimatedSection from 'src/components/AnimatedSection';
 import Navbar from 'src/components/Navbar';
@@ -175,7 +174,6 @@ export default function HomePage() {
               </div>
               <div className="space-y-6">
                 <GithubActivity />
-                <GithubStats />
               </div>
             </section>
           </AnimatedSection>
