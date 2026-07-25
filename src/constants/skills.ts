@@ -65,13 +65,4 @@ export const SKILLS: SkillGroup[] = [
       { name: "Docker", level: 1 },
     ],
   },
-  {
-    category: "Metodologías",
-    items: [
-      { name: "Scrum", level: 2 },
-      { name: "Ingeniería de Software", level: 3 },
-      { name: "Testing Automatizado", level: 2 },
-      { name: "MVC", level: 3 },
-    ],
-  },
 ];
