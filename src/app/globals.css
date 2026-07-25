@@ -24,6 +24,19 @@
   * { cursor: none !important; }
 }
 
+/* Carrusel de habilidades (marquee) */
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-marquee-track { animation: none !important; }
+}
+
 body {
   margin: 0;
   padding: 0;

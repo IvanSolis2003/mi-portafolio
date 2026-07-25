@@ -24,8 +24,12 @@ export const SKILLS: SkillGroup[] = [
     items: [
       { name: "Node.js", level: 3 },
       { name: "Laravel 10", level: 3 },
-      { name: "Django", level: 1 },
+      { name: "Express", level: 2 },
       { name: "REST APIs", level: 3 },
+      { name: "GraphQL", level: 2 },
+      { name: "Auth.js / NextAuth", level: 3 },
+      { name: "Strapi", level: 2 },
+      { name: "Django", level: 1 },
     ],
   },
   {
@@ -34,8 +38,9 @@ export const SKILLS: SkillGroup[] = [
       { name: "Next.js 14", level: 3 },
       { name: "React", level: 3 },
       { name: "Tailwind CSS", level: 3 },
-      { name: "Bootstrap", level: 2 },
       { name: "Material UI", level: 2 },
+      { name: "Bootstrap", level: 2 },
+      { name: "WordPress", level: 2 },
     ],
   },
   {
@@ -43,7 +48,9 @@ export const SKILLS: SkillGroup[] = [
     items: [
       { name: "PostgreSQL", level: 3 },
       { name: "MySQL", level: 3 },
+      { name: "Neon", level: 3 },
       { name: "Prisma ORM", level: 2 },
+      { name: "Sequelize", level: 2 },
       { name: "Oracle SQL", level: 2 },
     ],
   },
@@ -53,6 +60,8 @@ export const SKILLS: SkillGroup[] = [
       { name: "Git & GitHub", level: 3 },
       { name: "Vercel", level: 3 },
       { name: "n8n (Automatización)", level: 2 },
+      { name: "AWS", level: 1 },
+      { name: "MCP", level: 2 },
       { name: "Docker", level: 1 },
     ],
   },

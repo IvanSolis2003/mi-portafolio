@@ -21,9 +21,14 @@ import {
   SiDocker,
   SiStrapi,
   SiRailway,
+  SiGraphql,
+  SiExpress,
+  SiSequelize,
+  SiWordpress,
+  SiAnthropic,
 } from "react-icons/si";
-import { FaJava } from "react-icons/fa";
-import { TbApi, TbTestPipe } from "react-icons/tb";
+import { FaJava, FaAws } from "react-icons/fa";
+import { TbApi, TbTestPipe, TbShieldLock, TbDatabase } from "react-icons/tb";
 import { VscServerProcess } from "react-icons/vsc";
 import { GoIterations } from "react-icons/go";
 import { MdOutlineMailOutline, MdArchitecture } from "react-icons/md";
@@ -41,6 +46,9 @@ export const TECH_ICONS: Record<string, IconType> = {
   "Laravel 10": SiLaravel,
   "Django": SiDjango,
   "REST APIs": TbApi,
+  "Express": SiExpress,
+  "GraphQL": SiGraphql,
+  "Auth.js / NextAuth": TbShieldLock,
 
   // Frontend
   "Next.js 14": SiNextdotjs,
@@ -51,12 +59,16 @@ export const TECH_ICONS: Record<string, IconType> = {
   "Tailwind CSS": SiTailwindcss,
   "Bootstrap": SiBootstrap,
   "Material UI": SiMui,
+  "WordPress": SiWordpress,
 
   // Bases de Datos
   "PostgreSQL": SiPostgresql,
   "MySQL": SiMysql,
   "Prisma ORM": SiPrisma,
   "Prisma": SiPrisma,
+  "Oracle SQL": TbDatabase,
+  "Neon": TbDatabase,
+  "Sequelize": SiSequelize,
 
   // Herramientas & DevOps
   "Git & GitHub": SiGit,
@@ -64,6 +76,8 @@ export const TECH_ICONS: Record<string, IconType> = {
   "n8n (Automatización)": SiN8N,
   "n8n": SiN8N,
   "Docker": SiDocker,
+  "AWS": FaAws,
+  "MCP": SiAnthropic,
 
   // Metodologías
   "Scrum": GoIterations,
