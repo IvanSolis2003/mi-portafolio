@@ -21,6 +21,9 @@ import {
   SiDocker,
   SiStrapi,
   SiRailway,
+  SiCloudinary,
+  SiGithubactions,
+  SiServerless,
   SiGraphql,
   SiExpress,
   SiSequelize,
@@ -44,6 +47,7 @@ export const TECH_ICONS: Record<string, IconType> = {
   // Backend
   "Node.js": SiNodedotjs,
   "Laravel 10": SiLaravel,
+  "Laravel 12": SiLaravel,
   "Django": SiDjango,
   "REST APIs": TbApi,
   "Express": SiExpress,
@@ -77,6 +81,10 @@ export const TECH_ICONS: Record<string, IconType> = {
   "n8n": SiN8N,
   "Docker": SiDocker,
   "AWS": FaAws,
+  "AWS EC2": FaAws,
+  "AWS Lambda": FaAws,
+  "GitHub Actions": SiGithubactions,
+  "Serverless Framework": SiServerless,
   "MCP": SiAnthropic,
 
   // Metodologías
@@ -87,6 +95,8 @@ export const TECH_ICONS: Record<string, IconType> = {
 
   // Project-specific tags
   "Strapi": SiStrapi,
+  "Strapi 5": SiStrapi,
+  "Cloudinary": SiCloudinary,
   "Blade": SiLaravel,
   "SMTP": MdOutlineMailOutline,
   "Railway": SiRailway,
@@ -103,8 +113,11 @@ export const BRAND_COLORS: Record<string, string> = {
   "Java (POO)": "#E76F00",
   "Node.js": "#339933",
   "Laravel 10": "#FF2D20",
+  "Laravel 12": "#FF2D20",
   "GraphQL": "#E10098",
   "Strapi": "#4945FF",
+  "Strapi 5": "#4945FF",
+  "Cloudinary": "#3448C5",
   "Django": "#44B78B",
   "React": "#61DAFB",
   "Tailwind CSS": "#06B6D4",
@@ -119,6 +132,10 @@ export const BRAND_COLORS: Record<string, string> = {
   "Git & GitHub": "#F05032",
   "n8n (Automatización)": "#EA4B71",
   "AWS": "#FF9900",
+  "AWS EC2": "#FF9900",
+  "AWS Lambda": "#FF9900",
+  "GitHub Actions": "#2088FF",
+  "Serverless Framework": "#FD5750",
   "MCP": "#D97757",
   "Docker": "#2496ED",
 };
