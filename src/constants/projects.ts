@@ -50,7 +50,7 @@ export const PROJECTS: Project[] = [
     problem: "Las peluquerías y centros de estética pequeños de la Región del Maule gestionan sus citas a través de WhatsApp y llamadas telefónicas, lo que genera pérdida de tiempo para la dueña, clientes que olvidan sus citas sin previo aviso, y cero registro del historial de cada clienta. No existe una solución tecnológica accesible, en español y con soporte local para este segmento.",
     solution: "Cada salón obtiene una landing page pública con su catálogo de servicios y precios, un formulario de reserva online disponible 24/7, confirmación automática por correo electrónico al momento de agendar, y recordatorios automáticos por WhatsApp 24 horas y 2 horas antes de cada cita. El dueño accede a un panel administrativo para visualizar su agenda del día, gestionar el estado de cada cita y revisar estadísticas básicas del negocio.",
     image: "/salonapp.png",
-    tags: ["Next.js 14", "TypeScript", "PostgreSQL", "Prisma", "Material UI", "NextAuth.js", "n8n", "Vercel", "Railway"],
+    tags: ["Next.js 16", "TypeScript", "PostgreSQL", "Prisma", "Material UI", "NextAuth.js", "Vercel Blob", "n8n", "Vercel", "Railway"],
     demo: "https://salonapp-phi.vercel.app/",
   },
   {
