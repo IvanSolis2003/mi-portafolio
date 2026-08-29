@@ -29,9 +29,12 @@ import {
   SiSequelize,
   SiWordpress,
   SiAnthropic,
+  SiGooglegemini,
+  SiPwa,
+  SiResend,
 } from "react-icons/si";
 import { FaJava, FaAws } from "react-icons/fa";
-import { TbApi, TbTestPipe, TbShieldLock, TbDatabase } from "react-icons/tb";
+import { TbApi, TbTestPipe, TbShieldLock, TbDatabase, TbScan } from "react-icons/tb";
 import { VscServerProcess } from "react-icons/vsc";
 import { GoIterations } from "react-icons/go";
 import { MdOutlineMailOutline, MdArchitecture } from "react-icons/md";
@@ -100,6 +103,10 @@ export const TECH_ICONS: Record<string, IconType> = {
   "Blade": SiLaravel,
   "SMTP": MdOutlineMailOutline,
   "Railway": SiRailway,
+  "Gemini API": SiGooglegemini,
+  "MediaPipe Pose": TbScan,
+  "PWA": SiPwa,
+  "Resend": SiResend,
 };
 
 // Colores oficiales de marca de cada logo.
@@ -138,4 +145,7 @@ export const BRAND_COLORS: Record<string, string> = {
   "Serverless Framework": "#FD5750",
   "MCP": "#D97757",
   "Docker": "#2496ED",
+  "Gemini API": "#8E75FF",
+  "MediaPipe Pose": "#00E5FF",
+  "PWA": "#5A0FC8",
 };

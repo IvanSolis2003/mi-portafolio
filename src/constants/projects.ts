@@ -44,6 +44,22 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    title: "RutinIA — App de Entrenamiento Inteligente",
+    category: "Sistemas",
+    description: "App mobile-first de entrenamiento que genera rutinas personalizadas según objetivo y equipamiento, con asistente conversacional IA y registro fotográfico de postura y progreso.",
+    problem: "Las personas que entrenan en casa o con equipamiento limitado suelen abandonar por falta de orientación o por el alto costo de un entrenador personalizado. Las apps comerciales imponen suscripciones costosas, no se adaptan al contexto real del usuario y no ofrecen herramientas visuales para contrastar la postura o la evolución física.",
+    solution: "PWA mobile-first que calcula rutinas semanales adaptadas al equipamiento exacto del usuario mediante un motor propio de sobrecarga progresiva. Integra un asistente conversacional potenciado por Gemini API con respuestas estructuradas y fallback inteligente ante límites de cuota, análisis y comparación de posturas con MediaPipe Pose en cliente sin costo de servidor, subida de fotos firmada a Cloudinary, recordatorios con Resend y soporte PWA para instalación móvil y uso offline.",
+    image: "/rutinia.png",
+    tags: ["Next.js 16", "TypeScript", "PostgreSQL", "Prisma", "Gemini API", "MediaPipe Pose", "PWA", "Material UI", "Cloudinary", "Resend", "Vercel"],
+    demo: "https://rutinia-ten.vercel.app",
+    repo: "https://github.com/IvanSolis2003/RutinIA",
+    testCredentials: {
+      user: "demo@iasmtech.com",
+      password: "RutinIA-Demo-2026",
+      role: "Usuario Demo",
+    },
+  },
+  {
     title: "SalónApp — Gestión de Citas para Peluquerías",
     category: "Automatización",
     description: "Sistema de gestión de citas para peluquerías y centros de estética chilenos. Incluye landing page pública con catálogo de servicios, reserva online 24/7, confirmación automática por correo y recordatorios automáticos por WhatsApp antes de cada cita.",
