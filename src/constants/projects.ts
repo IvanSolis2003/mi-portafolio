@@ -121,6 +121,7 @@ export const PROJECTS: Project[] = [
     category: "Web",
     description: "Plataforma web para identificar plantas con IA a partir de una foto y armar un álbum personal de plantas encontradas, con galería pública de la comunidad y catálogo de flora chilena.",
     problem: "Identificar la flora local exige conocimientos botánicos o guías dispersas, y hay pocos recursos centrados en las especies de Chile.",
+    solution: "PWA mobile-first e instalable que identifica la especie a partir de una foto con la API de PlantNet y la contrasta con una lista curada de flora nativa de Chile para indicar si es nativa. Cada hallazgo se guarda en un álbum personal con hasta 3 fotos y una nota, se ubica en un mapa con coordenadas aproximadas y puede compartirse en la galería pública de la comunidad, con control de privacidad. Incluye un catálogo buscable de especies, alertas de riego según el clima, logros y desafíos por temporada, y exportación del álbum a CSV Darwin Core (GBIF e iNaturalist). Las cuentas se verifican por correo y las aprueba un administrador, la sesión viaja en una cookie httpOnly y las fotos se suben a Cloudinary.",
     image: "/plantfolio.png",
     tags: ["Next.js 16", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "Cloudinary", "PWA", "Vercel"],
     demo: "https://plantfolio-web.vercel.app",
