@@ -77,7 +77,7 @@ export const PROJECTS: Project[] = [
     description: "Plataforma que genera y publica carruseles para redes sociales de forma automática, con n8n como motor de generación y publicación. Incluye una demo pública para prospectos, un portal donde el cliente revisa y aprueba cada publicación y un panel de administración.",
     problem: "Las PYMEs necesitan publicar contenido de forma constante en redes sociales, pero no tienen tiempo ni un diseñador, y una agencia les resulta costosa. Terminan publicando de forma irregular y gestionan ideas, aprobaciones y fechas por WhatsApp o planillas, sin trazabilidad ni control de lo que se publica.",
     solution: "La app concentra clientes, estados, versiones y cuotas por plan, y n8n hace el trabajo pesado: un webhook avisa a n8n cuando hay trabajo, un flujo genera el carrusel con Gemini y renderiza cada slide como imagen con Gotenberg, y otros flujos lo publican en Instagram y Facebook, lo dejan como borrador en TikTok y marcan LinkedIn como tarea manual. El cliente aprueba o pide cambios desde un enlace, sin contraseñas, y los tokens de redes se guardan cifrados con AES-256-GCM. Los 5 flujos de n8n se probaron en una instancia real con 36 casos borde (36 de 36 en la versión 2), y cada merge a main corre ESLint, tsc y pruebas, aplica migraciones a Neon y despliega en Cloud Run con GitHub Actions.",
-    image: "/iasocial.webp",
+    image: "/n8n.png",
     tags: ["Next.js 15", "TypeScript", "n8n", "Gemini API", "Gotenberg", "Tailwind CSS", "PostgreSQL", "Neon", "Drizzle ORM", "Docker", "Cloud Run", "GitHub Actions"],
     demo: "https://iasocial.iasmtech.com",
   },
