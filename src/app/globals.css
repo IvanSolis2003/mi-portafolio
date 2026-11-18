@@ -20,17 +20,56 @@
   }
 }
 
-/* Carrusel de habilidades (marquee) */
-@keyframes marquee-left {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+.orbit-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 400 / 320;
+  container-type: inline-size;
+  overflow: hidden;
 }
-@keyframes marquee-right {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
+.orbit-stage {
+  --s: tan(atan2(100cqw, 400px));
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 400px;
+  height: 400px;
+  transform-origin: 0 0;
+  scale: var(--s);
+  translate: 0 calc(-40px * var(--s));
+}
+.orbit-tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  offset-rotate: 0deg;
+  offset-distance: var(--o, 0%);
+  animation: orbit-mover 40s linear infinite;
+}
+.orbit-a {
+  offset-path: path("M351.9 119.2A172 108 -28 0 1 48.1 280.8A172 108 -28 0 1 351.9 119.2Z");
+}
+.orbit-b {
+  offset-path: path("M339.5 274.2A158 100 28 0 1 60.5 125.8A158 100 28 0 1 339.5 274.2Z");
+  animation-direction: reverse;
+  animation-duration: 46s;
+}
+@keyframes orbit-mover {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+.orbit-wrap:hover .orbit-tile {
+  animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {
-  .skill-marquee-track { animation: none !important; }
+  .orbit-tile { animation: none; }
 }
 
 body {
@@ -47,7 +86,7 @@ body::before {
 
 /* Dark mode body */
 html.dark body {
-  background-image: url('/bg-space.png');
+  background-image: url('/bg-space.webp');
   background-size: cover;
   background-position: center center;
   background-attachment: fixed;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { GitHubCalendar } from "react-github-calendar";
 import { useTheme } from "next-themes";
 
@@ -11,9 +11,7 @@ const calendarTheme = {
 
 export default function GithubActivity({ username = "IvanSolis2003" }: { username?: string }) {
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
 
   const colorScheme = mounted && resolvedTheme === "light" ? "light" : "dark";
 
@@ -27,7 +25,7 @@ export default function GithubActivity({ username = "IvanSolis2003" }: { usernam
           href={`https://github.com/${username}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:drop-shadow-[0_0_6px_rgba(59,130,246,0.5)] transition-all"
+          className="inline-flex items-center min-h-10 text-xs font-medium text-blue-600 dark:text-blue-400 hover:drop-shadow-[0_0_6px_rgba(59,130,246,0.5)] transition-all"
         >
           Ver perfil →
         </a>

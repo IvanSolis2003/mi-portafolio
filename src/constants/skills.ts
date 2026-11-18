@@ -1,57 +1,103 @@
+import { PROJECTS } from "./projects";
+import { TECH, TechId, techDeEtiqueta } from "./tech";
+
 export interface SkillItem {
-  name: string;
-  level: 1 | 2 | 3; // 1=Básico, 2=Intermedio, 3=Avanzado
+  id: TechId;
+  etiqueta?: string;
+  nota?: string;
+  contarProyectos?: boolean;
 }
 
 export interface SkillGroup {
   category: string;
-  items: SkillItem[];
+  principal: SkillItem[];
+  secundario: SkillItem[];
 }
 
 export const SKILLS: SkillGroup[] = [
   {
     category: "Lenguajes",
-    items: [
-      { name: "JavaScript", level: 3 },
-      { name: "TypeScript", level: 3 },
-      { name: "PHP", level: 3 },
-      { name: "Python", level: 2 },
-      { name: "Java (POO)", level: 2 },
+    principal: [
+      { id: "typescript", contarProyectos: true, nota: "HazloÁgil" },
+      { id: "javascript" },
     ],
-  },
-  {
-    category: "Backend",
-    items: [
-      { name: "Node.js", level: 3 },
-      { name: "Laravel 10", level: 3 },
-      { name: "Express", level: 2 },
-      { name: "REST APIs", level: 3 },
-      { name: "GraphQL", level: 2 },
-      { name: "Auth.js / NextAuth", level: 3 },
-      { name: "Strapi", level: 2 },
-      { name: "Django", level: 1 },
-    ],
+    secundario: [{ id: "php" }, { id: "python" }, { id: "java" }],
   },
   {
     category: "Frontend",
-    items: [
-      { name: "Next.js 14", level: 3 },
-      { name: "React", level: 3 },
-      { name: "Tailwind CSS", level: 3 },
-      { name: "Material UI", level: 2 },
-      { name: "Bootstrap", level: 2 },
-      { name: "WordPress", level: 2 },
+    principal: [
+      { id: "react" },
+      { id: "next", contarProyectos: true, nota: "v16" },
+      { id: "tailwind" },
+      { id: "wordpress", nota: "TVV multisite" },
+    ],
+    secundario: [{ id: "mui" }, { id: "bootstrap" }],
+  },
+  {
+    category: "Backend y APIs",
+    principal: [
+      { id: "nodejs", nota: "HazloÁgil" },
+      { id: "graphql", nota: "HazloÁgil" },
+      { id: "apollo" },
+    ],
+    secundario: [
+      { id: "express" },
+      { id: "laravel", etiqueta: "Laravel 12" },
+      { id: "strapi" },
+      { id: "django" },
+      { id: "restapis" },
+      { id: "authjs" },
     ],
   },
   {
-    category: "Bases de Datos",
-    items: [
-      { name: "PostgreSQL", level: 3 },
-      { name: "MySQL", level: 3 },
-      { name: "Neon", level: 3 },
-      { name: "Prisma ORM", level: 2 },
-      { name: "Sequelize", level: 2 },
-      { name: "Oracle SQL", level: 2 },
+    category: "Bases de datos",
+    principal: [
+      { id: "postgresql", contarProyectos: true, nota: "HazloÁgil" },
+      { id: "prisma", contarProyectos: true },
+      { id: "sequelize", nota: "HazloÁgil" },
+    ],
+    secundario: [{ id: "mysql" }, { id: "oracle" }, { id: "neon" }],
+  },
+  {
+    category: "Cloud y DevOps",
+    principal: [
+      { id: "aws", nota: "Lambda · EC2" },
+      { id: "serverless", nota: "HazloÁgil" },
+    ],
+    secundario: [
+      { id: "docker" },
+      { id: "githubactions" },
+      { id: "vercel" },
+      { id: "railway" },
+      { id: "cloudinary" },
     ],
   },
+  {
+    category: "Automatización e IA",
+    principal: [{ id: "n8n", nota: "SalónApp · flujos de contenido" }],
+    secundario: [{ id: "gemini" }, { id: "mcp" }],
+  },
+  {
+    category: "Herramientas",
+    principal: [{ id: "git" }],
+    secundario: [{ id: "jira" }],
+  },
 ];
+
+export function contarProyectos(id: TechId): number {
+  return PROJECTS.filter((p) => p.tags.some((tag) => techDeEtiqueta(tag) === id)).length;
+}
+
+export function contextoDe(item: SkillItem): string {
+  const partes: string[] = [];
+  if (item.contarProyectos) {
+    const n = contarProyectos(item.id);
+    if (n > 0) partes.push(`${n} ${n === 1 ? "proyecto" : "proyectos"}`);
+  }
+  if (item.nota) partes.push(item.nota);
+  return partes.join(" · ");
+}
+
+export function nombreDe(item: SkillItem): string {
+  return item.etiqueta ?? TECH[item.id].label;
+}

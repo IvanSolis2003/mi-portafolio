@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "next-themes";
 
@@ -15,13 +15,12 @@ const NAV_LINKS = [
 
 function ThemeToggle() {
     const { theme, setTheme } = useTheme();
-    const [mounted, setMounted] = useState(false);
-    useEffect(() => setMounted(true), []);
-    if (!mounted) return <div className="w-9 h-9" />;
+    const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
+    if (!mounted) return <div className="w-10 h-10" />;
     return (
         <button
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            className="p-2 rounded-none text-slate-300 dark:text-slate-300 hover:text-white dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-all"
+            className="w-10 h-10 inline-flex items-center justify-center rounded-none text-slate-300 dark:text-slate-300 hover:text-white dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-all"
             aria-label="Cambiar tema"
         >
             {theme === "dark" ? (
@@ -55,7 +54,7 @@ export default function Navbar() {
                 }`}
         >
             <div className="max-w-6xl mx-auto px-8 flex items-center justify-between h-16">
-                <a href="#" className="text-slate-900 dark:text-white font-extrabold text-lg tracking-tight hover:text-blue-500 dark:hover:text-blue-400 transition-colors">
+                <a href="#" className="inline-flex items-center min-h-10 text-slate-900 dark:text-white font-extrabold text-lg tracking-tight hover:text-blue-500 dark:hover:text-blue-400 transition-colors">
                     Iván Solís
                 </a>
 
@@ -65,7 +64,7 @@ export default function Navbar() {
                         <a
                             key={link.href}
                             href={link.href}
-                            className="text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-4 py-2 rounded-lg text-sm font-medium transition-all hover:bg-slate-100 dark:hover:bg-white/10"
+                            className="inline-flex items-center min-h-10 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-4 py-2 rounded-lg text-sm font-medium transition-all hover:bg-slate-100 dark:hover:bg-white/10"
                         >
                             {link.label}
                         </a>
@@ -78,7 +77,7 @@ export default function Navbar() {
                     {/* Mobile Menu Button */}
                     <button
                         onClick={() => setMenuOpen(!menuOpen)}
-                        className="text-slate-700 dark:text-white p-2 rounded-none hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+                        className="min-w-10 min-h-10 inline-flex items-center justify-center text-slate-700 dark:text-white p-2 rounded-none hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
                         aria-label="Menu"
                     >
                         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
