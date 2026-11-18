@@ -86,7 +86,7 @@ body::before {
 
 /* Dark mode body */
 html.dark body {
-  background-image: url('/bg-space.png');
+  background-image: url('/bg-space.webp');
   background-size: cover;
   background-position: center center;
   background-attachment: fixed;
