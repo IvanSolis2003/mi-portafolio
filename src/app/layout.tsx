@@ -30,6 +30,24 @@ export const metadata: Metadata = {
   },
 }
 
+const personaJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Iván Solís',
+  jobTitle: 'Desarrollador de Software Full Stack',
+  url: 'https://dev.iasmtech.com',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Talca',
+    addressRegion: 'Región del Maule',
+    addressCountry: 'CL',
+  },
+  sameAs: [
+    'https://github.com/IvanSolis2003',
+    'https://www.linkedin.com/in/iván-solís-m',
+  ],
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -38,6 +56,10 @@ export default function RootLayout({
   return (
     <html lang="es" suppressHydrationWarning>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personaJsonLd) }}
+        />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <ScrollProgress />
           {children}
