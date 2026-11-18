@@ -44,7 +44,7 @@ export interface Tecnologia {
   color?: string;
 }
 
-export const TECH = {
+const CATALOGO = {
   javascript: { label: "JavaScript", Icon: SiJavascript, color: "#F7DF1E" },
   typescript: { label: "TypeScript", Icon: SiTypescript, color: "#3178C6" },
   php: { label: "PHP", Icon: SiPhp, color: "#777BB4" },
@@ -87,7 +87,9 @@ export const TECH = {
   jira: { label: "Jira", Icon: SiJira, color: "#0052CC" },
 } satisfies Record<string, Tecnologia>;
 
-export type TechId = keyof typeof TECH;
+export type TechId = keyof typeof CATALOGO;
+
+export const TECH: Record<TechId, Tecnologia> = CATALOGO;
 
 const ETIQUETA_A_TECH: Record<string, TechId> = {
   "JavaScript": "javascript",
