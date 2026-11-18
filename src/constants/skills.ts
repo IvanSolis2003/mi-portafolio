@@ -56,7 +56,7 @@ export const SKILLS: SkillGroup[] = [
       { id: "prisma", contarProyectos: true },
       { id: "sequelize", nota: "HazloÁgil" },
     ],
-    secundario: [{ id: "mysql" }, { id: "oracle" }, { id: "neon" }],
+    secundario: [{ id: "mysql" }, { id: "oracle" }, { id: "neon" }, { id: "drizzle" }],
   },
   {
     category: "Cloud y DevOps",
@@ -70,16 +70,17 @@ export const SKILLS: SkillGroup[] = [
       { id: "vercel" },
       { id: "railway" },
       { id: "cloudinary" },
+      { id: "googlecloud" },
     ],
   },
   {
     category: "Automatización e IA",
-    principal: [{ id: "n8n", nota: "SalónApp · flujos de contenido" }],
+    principal: [{ id: "n8n", nota: "IAsocial · SalónApp" }],
     secundario: [{ id: "gemini" }, { id: "mcp" }],
   },
   {
     category: "Herramientas",
-    principal: [{ id: "git" }],
+    principal: [{ id: "git" }, { id: "claude", nota: "Claude Code" }],
     secundario: [{ id: "jira" }],
   },
 ];

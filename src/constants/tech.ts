@@ -34,6 +34,9 @@ import {
   SiResend,
   SiApollographql,
   SiJira,
+  SiClaude,
+  SiDrizzle,
+  SiGooglecloud,
 } from "react-icons/si";
 import { FaJava, FaAws } from "react-icons/fa";
 import { TbApi, TbShieldLock, TbDatabase } from "react-icons/tb";
@@ -70,10 +73,12 @@ const CATALOGO = {
   mysql: { label: "MySQL", Icon: SiMysql, color: "#4479A1" },
   prisma: { label: "Prisma", Icon: SiPrisma },
   sequelize: { label: "Sequelize", Icon: SiSequelize, color: "#52B0E7" },
+  drizzle: { label: "Drizzle ORM", Icon: SiDrizzle, color: "#C5F74F" },
   oracle: { label: "Oracle SQL", Icon: TbDatabase, color: "#F80000" },
   neon: { label: "Neon", Icon: TbDatabase, color: "#00E599" },
   aws: { label: "AWS", Icon: FaAws, color: "#FF9900" },
   serverless: { label: "Serverless Framework", Icon: SiServerless, color: "#FD5750" },
+  googlecloud: { label: "Google Cloud", Icon: SiGooglecloud, color: "#4285F4" },
   docker: { label: "Docker", Icon: SiDocker, color: "#2496ED" },
   githubactions: { label: "GitHub Actions", Icon: SiGithubactions, color: "#2088FF" },
   vercel: { label: "Vercel", Icon: SiVercel },
@@ -83,6 +88,7 @@ const CATALOGO = {
   n8n: { label: "n8n", Icon: SiN8N, color: "#EA4B71" },
   gemini: { label: "Gemini API", Icon: SiGooglegemini, color: "#8E75FF" },
   mcp: { label: "MCP", Icon: SiAnthropic, color: "#D97757" },
+  claude: { label: "Claude", Icon: SiClaude, color: "#D97757" },
   git: { label: "Git", Icon: SiGit, color: "#F05032" },
   jira: { label: "Jira", Icon: SiJira, color: "#0052CC" },
 } satisfies Record<string, Tecnologia>;
@@ -104,6 +110,9 @@ const ETIQUETA_A_TECH: Record<string, TechId> = {
   "PWA": "pwa",
   "PostgreSQL": "postgresql",
   "Prisma": "prisma",
+  "Drizzle ORM": "drizzle",
+  "Neon": "neon",
+  "Cloud Run": "googlecloud",
   "Strapi 5": "strapi",
   "Auth.js": "authjs",
   "NextAuth.js": "authjs",
