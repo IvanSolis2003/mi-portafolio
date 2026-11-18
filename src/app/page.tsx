@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import ProjectsSection from 'src/components/ProjectsSection';
 import SkillSection from 'src/components/SkillSection';
 import GithubActivity from 'src/components/GithubActivity';
@@ -8,6 +7,7 @@ import Navbar from 'src/components/Navbar';
 import TypingEffect from 'src/components/TypingEffect';
 import ParticlesBg from 'src/components/ParticlesBg';
 import HeroStats from 'src/components/HeroStats';
+import HeroOrbit from 'src/components/HeroOrbit';
 import EmailCopy from 'src/components/EmailCopy';
 
 export default function HomePage() {
@@ -24,17 +24,8 @@ export default function HomePage() {
             <div className="flex flex-col md:flex-row items-center md:items-start gap-10 md:gap-16">
 
               {/* Foto de perfil */}
-              <div className="flex-shrink-0 order-first md:order-last md:pt-2">
-                <div className="w-36 h-36 md:w-52 md:h-52 rounded-full overflow-hidden border-4 border-blue-500/50">
-                  <Image
-                    src="/avatar.jpg"
-                    alt="Iván Solís"
-                    width={208}
-                    height={208}
-                    priority
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+              <div className="w-full max-w-[400px] flex-shrink-0 order-first md:order-last md:w-[400px]">
+                <HeroOrbit />
               </div>
 
               {/* Texto */}
