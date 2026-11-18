@@ -130,14 +130,33 @@ export default function HomePage() {
                   <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
                     Me apasionan los proyectos con impacto local: automatizaciones para PYMEs, sistemas que reemplazan procesos manuales, y soluciones que funcionan para el Chile real, no solo para Santiago.
                   </p>
-                  <div className="flex flex-wrap gap-3 pt-2">
-                    {["Resolución de problemas", "Trabajo en equipo", "Gestión de proyectos", "Adaptabilidad"].map((trait) => (
-                      <span key={trait} className="px-4 py-1.5 bg-transparent border border-blue-500/40 text-blue-600 dark:text-blue-400 rounded-none text-sm font-medium">
-                        {trait}
-                      </span>
-                    ))}
-                  </div>
                 </div>
+
+                <aside className="border border-slate-200 dark:border-white/15 border-l-[3px] border-l-blue-500 rounded-none rounded-r-xl bg-white/90 dark:bg-slate-800/80 backdrop-blur-xl p-6 md:p-8">
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-6">Datos rápidos</h3>
+                  <dl className="space-y-5">
+                    <div>
+                      <dt className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Ubicación</dt>
+                      <dd className="mt-1 text-slate-800 dark:text-slate-100">Talca, Región del Maule · remoto</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Hoy</dt>
+                      <dd className="mt-1 text-slate-800 dark:text-slate-100">Desarrollador de Software en HazloÁgil</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Stack actual</dt>
+                      <dd className="mt-1 text-slate-800 dark:text-slate-100">TypeScript · Node.js · GraphQL · AWS · n8n</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Trayectoria</dt>
+                      <dd className="mt-2 space-y-2 text-slate-800 dark:text-slate-100">
+                        <p><span className="font-semibold text-blue-600 dark:text-blue-400">2009–21</span> · Jefe de tienda (Apple Premium Reseller, Santiago)</p>
+                        <p><span className="font-semibold text-blue-600 dark:text-blue-400">2024–26</span> · Programación y Análisis de Sistemas (CFT San Agustín, distinción máxima)</p>
+                        <p><span className="font-semibold text-blue-600 dark:text-blue-400">2026</span> · Desarrollador Full Stack (HazloÁgil, remoto)</p>
+                      </dd>
+                    </div>
+                  </dl>
+                </aside>
               </div>
             </section>
           </AnimatedSection>
@@ -192,9 +211,11 @@ export default function HomePage() {
                     </span>
                   </div>
                   <p className="text-sm text-slate-500 dark:text-slate-400 italic">Jornada completa · Remoto</p>
-                  <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg">
-                    Desarrollo Full Stack en proyectos de clientes con <strong className="text-slate-900 dark:text-white">TypeScript, Node.js, Apollo Federation (GraphQL), Serverless Framework</strong> y <strong className="text-slate-900 dark:text-white">PostgreSQL</strong> sobre infraestructura <strong className="text-slate-900 dark:text-white">AWS</strong>. Desarrollo y mantención de sitios <strong className="text-slate-900 dark:text-white">WordPress</strong> en plataforma SaaS multisite (TVV), bajo metodología <strong className="text-slate-900 dark:text-white">Scrum</strong>.
-                  </p>
+                  <ul className="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-300 leading-relaxed text-lg marker:text-blue-500">
+                    <li>Desarrollo Full Stack en proyectos de clientes con <strong className="text-slate-900 dark:text-white">TypeScript, Node.js, Apollo Federation (GraphQL)</strong> y <strong className="text-slate-900 dark:text-white">PostgreSQL</strong>.</li>
+                    <li>Infraestructura en <strong className="text-slate-900 dark:text-white">AWS</strong> con <strong className="text-slate-900 dark:text-white">Serverless Framework</strong>.</li>
+                    <li>Sitios <strong className="text-slate-900 dark:text-white">WordPress</strong> en la plataforma SaaS multisite TVV, con metodología <strong className="text-slate-900 dark:text-white">Scrum</strong>.</li>
+                  </ul>
                 </div>
 
                 <div className="border-l-4 border-blue-500 pl-6 space-y-2">
@@ -203,9 +224,11 @@ export default function HomePage() {
                     <span className="text-slate-500 dark:text-slate-400 font-medium italic">mar. 2026 — may. 2026</span>
                   </div>
                   <p className="text-sm text-slate-500 dark:text-slate-400 italic">Contrato de formación · Remoto</p>
-                  <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg">
-                    Práctica profesional en proyectos reales: implementación y consumo de APIs <strong className="text-slate-900 dark:text-white">GraphQL</strong> con Apollo Federation, integración con servicios <strong className="text-slate-900 dark:text-white">AWS</strong>, desarrollo <strong className="text-slate-900 dark:text-white">serverless</strong>, gestión de bases de datos <strong className="text-slate-900 dark:text-white">PostgreSQL</strong> con <strong className="text-slate-900 dark:text-white">Sequelize</strong> y trabajo en equipo con <strong className="text-slate-900 dark:text-white">Scrum</strong>.
-                  </p>
+                  <ul className="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-300 leading-relaxed text-lg marker:text-blue-500">
+                    <li>Implementación y consumo de APIs <strong className="text-slate-900 dark:text-white">GraphQL</strong> con Apollo Federation.</li>
+                    <li>Integración con servicios <strong className="text-slate-900 dark:text-white">AWS</strong> y desarrollo <strong className="text-slate-900 dark:text-white">serverless</strong>.</li>
+                    <li><strong className="text-slate-900 dark:text-white">PostgreSQL</strong> con <strong className="text-slate-900 dark:text-white">Sequelize</strong> y trabajo en equipo con <strong className="text-slate-900 dark:text-white">Scrum</strong>.</li>
+                  </ul>
                 </div>
 
                 <div className="border-l-4 border-blue-500 pl-6 space-y-2">
@@ -213,11 +236,10 @@ export default function HomePage() {
                     <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100">Jefe de Tienda / Subjefe — Reifschneider (Apple Premium Reseller)</h3>
                     <span className="text-slate-500 dark:text-slate-400 font-medium italic">2009 — 2021</span>
                   </div>
-                  <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-lg">
-                    Liderazgo de equipos multidisciplinarios en sucursales de alta relevancia tecnológica en Santiago.
-                    Esta etapa consolidó mis capacidades de <strong className="text-slate-900 dark:text-white">gestión operativa, resolución de problemas críticos y adaptabilidad</strong>,
-                    habilidades transversales que hoy aplico en el análisis y desarrollo de software.
-                  </p>
+                  <ul className="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-300 leading-relaxed text-lg marker:text-blue-500">
+                    <li>Liderazgo de equipos multidisciplinarios en sucursales de alta relevancia tecnológica en Santiago.</li>
+                    <li>Gestión operativa y resolución de problemas críticos, habilidades que hoy aplico en el análisis y desarrollo de software.</li>
+                  </ul>
                 </div>
 
               </div>
