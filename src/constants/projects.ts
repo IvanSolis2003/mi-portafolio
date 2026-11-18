@@ -103,5 +103,14 @@ export const PROJECTS: Project[] = [
     image: "/boveda.png",
     tags: ["Next.js 16", "TypeScript", "Prisma", "PostgreSQL", "Auth.js", "Material UI", "Vercel", "MCP"],
     demo: "https://bobeda.vercel.app",
+  },
+  {
+    title: "Plantfolio — Identifica y Colecciona la Flora Chilena",
+    category: "Web",
+    description: "Plataforma web para identificar plantas con IA a partir de una foto y armar un álbum personal de plantas encontradas, con galería pública de la comunidad y catálogo de flora chilena.",
+    problem: "Identificar la flora local exige conocimientos botánicos o guías dispersas, y hay pocos recursos centrados en las especies de Chile.",
+    image: "/plantfolio.png",
+    tags: ["Next.js 16", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "Cloudinary", "PWA", "Vercel"],
+    demo: "https://plantfolio-web.vercel.app",
   }
 ];
