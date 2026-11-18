@@ -7,6 +7,8 @@ import AnimatedSection from 'src/components/AnimatedSection';
 import Navbar from 'src/components/Navbar';
 import TypingEffect from 'src/components/TypingEffect';
 import ParticlesBg from 'src/components/ParticlesBg';
+import HeroStats from 'src/components/HeroStats';
+import EmailCopy from 'src/components/EmailCopy';
 
 export default function HomePage() {
   return (
@@ -53,25 +55,13 @@ export default function HomePage() {
                   <TypingEffect />
                 </h2>
                 <p className="text-lg md:text-xl text-slate-600 dark:text-slate-200 leading-relaxed mb-10">
-                  Especializado en el desarrollo de aplicaciones backend con <strong>Node.js</strong> y <strong>PHP (Laravel)</strong>,
-                  y frontend moderno con <strong>Next.js</strong> y <strong>React</strong>. Cuento con sólida formación en ingeniería de software,
-                  diseño de APIs y bases de datos relacionales, integrando buenas prácticas y <strong>testing automatizado</strong> para
-                  garantizar soluciones escalables y mantenibles.
+                  Desarrollo aplicaciones web de punta a punta con <strong>TypeScript, Node.js, GraphQL y Next.js</strong> sobre{" "}
+                  <strong>AWS serverless</strong>, y automatizo procesos de PYMEs con <strong>n8n</strong>. Vengo de más de una década
+                  liderando equipos en retail tecnológico, por eso diseño pensando en el negocio.
                 </p>
 
                 {/* MÉTRICAS */}
-                <div className="flex flex-wrap gap-x-10 gap-y-6 mb-10">
-                  {[
-                    { num: "8+", label: "Proyectos desplegados" },
-                    { num: "15+", label: "Tecnologías" },
-                    { num: "5+", label: "Años liderando equipos" },
-                  ].map((m) => (
-                    <div key={m.label} className="flex flex-col">
-                      <span className="text-3xl md:text-4xl font-extrabold text-blue-500 leading-none">{m.num}</span>
-                      <span className="mt-1.5 text-[11px] md:text-xs text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider max-w-[7rem]">{m.label}</span>
-                    </div>
-                  ))}
-                </div>
+                <HeroStats />
 
                 {/* SOCIAL LINKS */}
                 <div className="flex items-center gap-4 mb-10">
@@ -121,6 +111,8 @@ export default function HomePage() {
                     Descargar CV
                   </a>
                 </div>
+
+                <EmailCopy />
               </div>
 
             </div>
