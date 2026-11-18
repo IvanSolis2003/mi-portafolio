@@ -59,7 +59,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             const id = techDeEtiqueta(tag);
             if (id) return <TechIcon key={tag} id={id} etiqueta={tag} />;
             return (
-              <span key={tag} className="inline-flex h-[38px] items-center px-2.5 border border-slate-200 dark:border-white/15 rounded-md text-[11px] font-bold uppercase text-slate-600 dark:text-slate-300">
+              <span key={tag} className="inline-flex h-10 items-center px-2.5 border border-slate-200 dark:border-white/15 rounded-md text-[11px] font-bold uppercase text-slate-600 dark:text-slate-300">
                 {tag}
               </span>
             );
@@ -71,7 +71,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             <a
               href={project.demo}
               target="_blank"
-              className="inline-flex items-center gap-1.5 text-xs bg-transparent text-blue-500 px-3 py-1.5 rounded-none font-bold border border-blue-500 shadow-[2px_2px_0px_rgb(59,130,246)] hover:shadow-[3px_3px_0px_rgb(59,130,246)] hover:drop-shadow-[0_0_6px_rgba(59,130,246,0.5)] active:shadow-[1px_1px_0px_rgb(59,130,246)] active:translate-x-px active:translate-y-px transition-all duration-200"
+              className="inline-flex items-center gap-1.5 min-h-10 text-xs bg-transparent text-blue-500 px-4 py-1.5 rounded-none font-bold border border-blue-500 shadow-[2px_2px_0px_rgb(59,130,246)] hover:shadow-[3px_3px_0px_rgb(59,130,246)] hover:drop-shadow-[0_0_6px_rgba(59,130,246,0.5)] active:shadow-[1px_1px_0px_rgb(59,130,246)] active:translate-x-px active:translate-y-px transition-all duration-200"
             >
               Ver Proyecto
             </a>

@@ -293,7 +293,7 @@ export default function HomePage() {
                 href="https://iasmtech.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-blue-500 hover:text-blue-400 hover:underline transition-colors"
+                className="inline-flex items-center min-h-10 font-semibold text-blue-500 hover:text-blue-400 hover:underline transition-colors"
               >
                 iasmtech.com
               </a>

@@ -27,7 +27,7 @@ export default function GithubActivity({ username = "IvanSolis2003" }: { usernam
           href={`https://github.com/${username}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:drop-shadow-[0_0_6px_rgba(59,130,246,0.5)] transition-all"
+          className="inline-flex items-center min-h-10 text-xs font-medium text-blue-600 dark:text-blue-400 hover:drop-shadow-[0_0_6px_rgba(59,130,246,0.5)] transition-all"
         >
           Ver perfil →
         </a>

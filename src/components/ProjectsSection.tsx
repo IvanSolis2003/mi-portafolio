@@ -26,7 +26,7 @@ export default function ProjectsSection() {
             <button
               key={filter}
               onClick={() => setActive(filter)}
-              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-none text-sm font-bold border transition-all duration-200 ${
+              className={`inline-flex items-center gap-1.5 min-h-10 px-4 py-2 rounded-none text-sm font-bold border transition-all duration-200 ${
                 isActive
                   ? "bg-blue-500 text-white border-blue-500 shadow-[2px_2px_0px_rgb(29,78,216)]"
                   : "bg-transparent text-slate-600 dark:text-slate-300 border-slate-300 dark:border-white/20 hover:border-blue-500 hover:text-blue-500 dark:hover:text-blue-400"
