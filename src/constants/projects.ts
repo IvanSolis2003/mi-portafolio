@@ -1,6 +1,7 @@
 export type ProjectCategory = "E-commerce" | "Sistemas" | "Web" | "Automatización";
 
 export interface Project {
+  slug: string;
   title: string;
   category: ProjectCategory;
   description: string;
@@ -21,6 +22,7 @@ export const PROYECTOS_DESPLEGADOS = 14;
 
 export const PROJECTS: Project[] = [
   {
+    slug: "e-shop-multivendedor",
     title: "E-Shop Multivendedor",
     category: "E-commerce",
     description: "Plataforma de e-commerce de alto rendimiento con arquitectura moderna. Permite la gestión de múltiples tiendas, productos destacados y carrito de compras.",
@@ -31,6 +33,7 @@ export const PROJECTS: Project[] = [
     demo: "https://ecommerce.iasmtech.com",
   },
   {
+    slug: "gestion-activos-prestamos",
     title: "Gestión de Activos y Préstamos Tecnológicos",
     category: "Sistemas",
     description: "Aplicación Full-Stack empresarial que automatiza el control de inventario y la trazabilidad de activos tecnológicos, reemplazando procesos manuales basados en papel y Excel por una plataforma centralizada bajo arquitectura MVC.",
@@ -46,6 +49,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    slug: "rutinia",
     title: "RutinIA — App de Entrenamiento Inteligente",
     category: "Sistemas",
     description: "App mobile-first de entrenamiento que genera rutinas personalizadas según objetivo y equipamiento, con asistente conversacional IA y registro fotográfico de postura y progreso.",
@@ -62,6 +66,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    slug: "salonapp",
     title: "SalónApp — Gestión de Citas para Peluquerías",
     category: "Automatización",
     description: "Sistema de gestión de citas para peluquerías y centros de estética chilenos. Incluye landing page pública con catálogo de servicios, reserva online 24/7, confirmación automática por correo y recordatorios automáticos por WhatsApp antes de cada cita.",
@@ -72,6 +77,7 @@ export const PROJECTS: Project[] = [
     demo: "https://salonapp-phi.vercel.app/",
   },
   {
+    slug: "iasocial",
     title: "IAsocial — Contenido para Redes Sociales con IA y n8n",
     category: "Automatización",
     description: "Plataforma que genera y publica carruseles para redes sociales de forma automática, con n8n como motor de generación y publicación. Incluye una demo pública para prospectos, un portal donde el cliente revisa y aprueba cada publicación y un panel de administración.",
@@ -82,6 +88,7 @@ export const PROJECTS: Project[] = [
     demo: "https://iasocial.iasmtech.com",
   },
   {
+    slug: "vidrieria-demo",
     title: "Vidriería Demo — Sitio con Cotizador y Panel Autogestionable",
     category: "Web",
     description: "Sitio web funcional para una vidriería (aluminio, PVC y vidrios) con catálogo de productos y proyectos, cotizador multi-paso con carga de fotos y un panel de administración totalmente autogestionable.",
@@ -97,6 +104,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    slug: "davielle-orfebres",
     title: "Davielle Orfebres — E-commerce de Joyería Artesanal",
     category: "E-commerce",
     description: "Sitio de e-commerce para una marca de joyería artesanal, con catálogo filtrable, blog editorial, formulario de contacto y un panel de administración con CRUD completo de productos, categorías y artículos.",
@@ -107,6 +115,7 @@ export const PROJECTS: Project[] = [
     demo: "https://davielle.iasmtech.com",
   },
   {
+    slug: "boveda-personal",
     title: "Bóveda Personal — Gestor Seguro de Credenciales",
     category: "Sistemas",
     description: "Aplicación web para guardar de forma segura credenciales, enlaces y documentos, con cifrado en base de datos, segundo factor obligatorio (TOTP) y un servidor MCP por usuario para conectar el propio asistente de IA a sus datos.",
@@ -117,6 +126,7 @@ export const PROJECTS: Project[] = [
     demo: "https://bobeda.vercel.app",
   },
   {
+    slug: "plantfolio",
     title: "Plantfolio — Identifica y Colecciona la Flora Chilena",
     category: "Web",
     description: "Plataforma web para identificar plantas con IA a partir de una foto y armar un álbum personal de plantas encontradas, con galería pública de la comunidad y catálogo de flora chilena.",
