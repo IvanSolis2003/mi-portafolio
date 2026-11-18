@@ -1,6 +1,6 @@
 "use client";
 
-import { PROJECTS } from "@/constants/projects";
+import { PROYECTOS_DESPLEGADOS } from "@/constants/projects";
 import { TOTAL_TECNOLOGIAS } from "@/constants/tech";
 import { useContribucionesUltimoAno } from "@/lib/githubContributions";
 
@@ -12,7 +12,7 @@ export default function HeroStats() {
   const tecnologias = Math.floor((TOTAL_TECNOLOGIAS - 1) / 5) * 5;
 
   const metricas = [
-    { num: `${PROJECTS.length}`, label: "Proyectos desplegados" },
+    { num: `+${PROYECTOS_DESPLEGADOS}`, label: "Proyectos desplegados" },
     { num: `${tecnologias}+`, label: "Tecnologías" },
     { num: `${AÑOS_LIDERANDO_EQUIPOS}`, label: "Años liderando equipos" },
     {

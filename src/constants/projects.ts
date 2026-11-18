@@ -17,6 +17,8 @@ export interface Project {
   };
 }
 
+export const PROYECTOS_DESPLEGADOS = 14;
+
 export const PROJECTS: Project[] = [
   {
     title: "E-Shop Multivendedor",
