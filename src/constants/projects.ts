@@ -17,6 +17,8 @@ export interface Project {
   };
 }
 
+export const PROYECTOS_DESPLEGADOS = 14;
+
 export const PROJECTS: Project[] = [
   {
     title: "E-Shop Multivendedor",
@@ -70,6 +72,16 @@ export const PROJECTS: Project[] = [
     demo: "https://salonapp-phi.vercel.app/",
   },
   {
+    title: "IAsocial — Contenido para Redes Sociales con IA y n8n",
+    category: "Automatización",
+    description: "Plataforma que genera y publica carruseles para redes sociales de forma automática, con n8n como motor de generación y publicación. Incluye una demo pública para prospectos, un portal donde el cliente revisa y aprueba cada publicación y un panel de administración.",
+    problem: "Las PYMEs necesitan publicar contenido de forma constante en redes sociales, pero no tienen tiempo ni un diseñador, y una agencia les resulta costosa. Terminan publicando de forma irregular y gestionan ideas, aprobaciones y fechas por WhatsApp o planillas, sin trazabilidad ni control de lo que se publica.",
+    solution: "La app concentra clientes, estados, versiones y cuotas por plan, y n8n hace el trabajo pesado: un webhook avisa a n8n cuando hay trabajo, un flujo genera el carrusel con Gemini y renderiza cada slide como imagen con Gotenberg, y otros flujos lo publican en Instagram y Facebook, lo dejan como borrador en TikTok y marcan LinkedIn como tarea manual. El cliente aprueba o pide cambios desde un enlace, sin contraseñas, y los tokens de redes se guardan cifrados con AES-256-GCM. Los 5 flujos de n8n se probaron en una instancia real con 36 casos borde (36 de 36 en la versión 2), y cada merge a main corre ESLint, tsc y pruebas, aplica migraciones a Neon y despliega en Cloud Run con GitHub Actions.",
+    image: "/n8n.png",
+    tags: ["Next.js 15", "TypeScript", "n8n", "Gemini API", "Gotenberg", "Tailwind CSS", "PostgreSQL", "Neon", "Drizzle ORM", "Docker", "Cloud Run", "GitHub Actions"],
+    demo: "https://iasocial.iasmtech.com",
+  },
+  {
     title: "Vidriería Demo — Sitio con Cotizador y Panel Autogestionable",
     category: "Web",
     description: "Sitio web funcional para una vidriería (aluminio, PVC y vidrios) con catálogo de productos y proyectos, cotizador multi-paso con carga de fotos y un panel de administración totalmente autogestionable.",
@@ -109,6 +121,7 @@ export const PROJECTS: Project[] = [
     category: "Web",
     description: "Plataforma web para identificar plantas con IA a partir de una foto y armar un álbum personal de plantas encontradas, con galería pública de la comunidad y catálogo de flora chilena.",
     problem: "Identificar la flora local exige conocimientos botánicos o guías dispersas, y hay pocos recursos centrados en las especies de Chile.",
+    solution: "PWA mobile-first e instalable que identifica la especie a partir de una foto con la API de PlantNet y la contrasta con una lista curada de flora nativa de Chile para indicar si es nativa. Cada hallazgo se guarda en un álbum personal con hasta 3 fotos y una nota, se ubica en un mapa con coordenadas aproximadas y puede compartirse en la galería pública de la comunidad, con control de privacidad. Incluye un catálogo buscable de especies, alertas de riego según el clima, logros y desafíos por temporada, y exportación del álbum a CSV Darwin Core (GBIF e iNaturalist). Las cuentas se verifican por correo y las aprueba un administrador, la sesión viaja en una cookie httpOnly y las fotos se suben a Cloudinary.",
     image: "/plantfolio.png",
     tags: ["Next.js 16", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "Cloudinary", "PWA", "Vercel"],
     demo: "https://plantfolio-web.vercel.app",
