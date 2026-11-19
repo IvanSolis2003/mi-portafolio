@@ -67,7 +67,7 @@ export default async function ProyectoPage({ params }: { params: Promise<{ slug:
           <ParticlesBg />
           <div className="max-w-6xl mx-auto px-8 py-16 md:py-24 relative z-10">
             <Link
-              href="/#proyectos"
+              href="/proyectos"
               className="inline-flex items-center gap-2 min-h-10 mb-6 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline"
             >
               <span aria-hidden="true">←</span> Volver a proyectos

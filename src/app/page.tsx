@@ -1,4 +1,5 @@
-import ProjectsSection from 'src/components/ProjectsSection';
+import Link from 'next/link';
+import ProjectsList from 'src/components/ProjectsList';
 import SkillSection from 'src/components/SkillSection';
 import GithubActivity from 'src/components/GithubActivity';
 import ContactForm from 'src/components/ContactForm';
@@ -88,13 +89,13 @@ export default function HomePage() {
                 </div>
 
                 <div className="flex flex-wrap gap-4">
-                  <a
-                    href="#proyectos"
+                  <Link
+                    href="/proyectos"
                     className="inline-flex items-center gap-2 bg-blue-500 text-white px-7 py-3.5 rounded-none font-bold border border-blue-500 shadow-[3px_3px_0px_rgb(29,78,216)] hover:bg-blue-600 hover:shadow-[4px_4px_0px_rgb(29,78,216)] active:shadow-[1px_1px_0px_rgb(29,78,216)] active:translate-x-px active:translate-y-px transition-all duration-200"
                   >
                     Ver proyectos
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>
-                  </a>
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                  </Link>
                   <a
                     href="/CV_Ivan_Solis.pdf"
                     download
@@ -169,7 +170,7 @@ export default function HomePage() {
                 <h2 className="text-3xl font-bold tracking-tight text-white ">Proyectos Destacados</h2>
                 <div className="h-px flex-1 bg-white/20"></div>
               </div>
-              <ProjectsSection />
+              <ProjectsList />
             </section>
           </AnimatedSection>
 
