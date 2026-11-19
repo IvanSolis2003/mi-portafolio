@@ -7,7 +7,7 @@ import { useTheme } from "next-themes";
 
 const NAV_LINKS = [
     { label: "Sobre mí", href: "/#sobre-mi" },
-    { label: "Proyectos", href: "/#proyectos" },
+    { label: "Proyectos", href: "/proyectos" },
     { label: "Habilidades", href: "/#habilidades" },
     { label: "GitHub", href: "/#github" },
     { label: "Experiencia", href: "/#experiencia" },
