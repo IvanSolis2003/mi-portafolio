@@ -42,9 +42,11 @@ export default function ProjectsSection() {
       {/* Grid de proyectos */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {filtered.map((project, index) => (
-          <CardAnimated key={project.title} index={index}>
-            <ProjectCard project={project} />
-          </CardAnimated>
+          <div key={project.slug} id={project.slug} className="scroll-mt-24">
+            <CardAnimated index={index}>
+              <ProjectCard project={project} />
+            </CardAnimated>
+          </div>
         ))}
       </div>
     </div>
