@@ -8,6 +8,7 @@ import TypingEffect from 'src/components/TypingEffect';
 import ParticlesBg from 'src/components/ParticlesBg';
 import HeroStats from 'src/components/HeroStats';
 import HeroOrbit from 'src/components/HeroOrbit';
+import Footer from 'src/components/Footer';
 import EmailCopy from 'src/components/EmailCopy';
 
 export default function HomePage() {
@@ -279,27 +280,7 @@ export default function HomePage() {
         </div>
 
         {/* FOOTER */}
-        <footer className="bg-slate-100 dark:bg-slate-900 text-slate-500 dark:text-slate-400 py-12">
-          <div className="max-w-6xl mx-auto px-8 text-center">
-            <p className="text-sm">
-              © {new Date().getFullYear()} — Iván Solís. Construido con Next.js, TypeScript y Tailwind CSS.
-            </p>
-            <p className="text-xs mt-2 text-slate-500">
-              Talca, Región del Maule, Chile.
-            </p>
-            <p className="text-xs mt-4 text-slate-500 dark:text-slate-400">
-              Desarrollado con <span className="text-red-500" aria-label="amor" role="img">❤️</span> por{" "}
-              <a
-                href="https://iasmtech.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center min-h-10 font-semibold text-blue-500 hover:text-blue-400 hover:underline transition-colors"
-              >
-                iasmtech.com
-              </a>
-            </p>
-          </div>
-        </footer>
+        <Footer />
 
       </main>
     </>
