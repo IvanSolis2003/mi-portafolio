@@ -1,16 +1,17 @@
 "use client";
 
 import { useState, useEffect, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "next-themes";
 
 const NAV_LINKS = [
-    { label: "Sobre mí", href: "#sobre-mi" },
-    { label: "Proyectos", href: "#proyectos" },
-    { label: "Habilidades", href: "#habilidades" },
-    { label: "GitHub", href: "#github" },
-    { label: "Experiencia", href: "#experiencia" },
-    { label: "Contacto", href: "#contacto" },
+    { label: "Sobre mí", href: "/#sobre-mi" },
+    { label: "Proyectos", href: "/#proyectos" },
+    { label: "Habilidades", href: "/#habilidades" },
+    { label: "GitHub", href: "/#github" },
+    { label: "Experiencia", href: "/#experiencia" },
+    { label: "Contacto", href: "/#contacto" },
 ];
 
 function ThemeToggle() {
@@ -54,9 +55,9 @@ export default function Navbar() {
                 }`}
         >
             <div className="max-w-6xl mx-auto px-8 flex items-center justify-between h-16">
-                <a href="#" className="inline-flex items-center min-h-10 text-slate-900 dark:text-white font-extrabold text-lg tracking-tight hover:text-blue-500 dark:hover:text-blue-400 transition-colors">
+                <Link href="/" className="inline-flex items-center min-h-10 text-slate-900 dark:text-white font-extrabold text-lg tracking-tight hover:text-blue-500 dark:hover:text-blue-400 transition-colors">
                     Iván Solís
-                </a>
+                </Link>
 
                 {/* Desktop Links */}
                 <div className="hidden md:flex items-center gap-1">
