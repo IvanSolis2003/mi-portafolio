@@ -1,12 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { TITULARES } from "@/constants/portfolio";
 
-const TITLES = [
-    "Analista Programador",
-    "Full Stack Developer",
-    "Backend Developer",
-];
+const TITLES = TITULARES;
 
 export default function TypingEffect() {
     const [titleIndex, setTitleIndex] = useState(0);

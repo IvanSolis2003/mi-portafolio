@@ -11,6 +11,8 @@ import HeroStats from 'src/components/HeroStats';
 import HeroOrbit from 'src/components/HeroOrbit';
 import Footer from 'src/components/Footer';
 import EmailCopy from 'src/components/EmailCopy';
+import TextoConNegritas from 'src/components/TextoConNegritas';
+import { CONTACTO, DATOS_RAPIDOS, DISPONIBILIDAD, EDUCACION, EXPERIENCIA, NOMBRE, PRESENTACION, SOBRE_MI } from 'src/constants/portfolio';
 
 export default function HomePage() {
   return (
@@ -38,19 +40,17 @@ export default function HomePage() {
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
                   </span>
-                  Disponible para proyectos
+                  {DISPONIBILIDAD}
                 </div>
 
                 <h1 className="text-5xl md:text-6xl font-extrabold mb-4 tracking-tight text-slate-900 dark:text-white">
-                  Iván Solís
+                  {NOMBRE}
                 </h1>
                 <h2 className="text-2xl md:text-3xl font-semibold mb-6 h-10 text-slate-700 dark:text-slate-100">
                   <TypingEffect />
                 </h2>
                 <p className="text-lg md:text-xl text-slate-600 dark:text-slate-200 leading-relaxed mb-10">
-                  Desarrollo aplicaciones web de punta a punta con <strong>TypeScript, Node.js, GraphQL y Next.js</strong> sobre{" "}
-                  <strong>AWS serverless</strong>, y automatizo procesos de PYMEs con <strong>n8n</strong>. Vengo de más de una década
-                  liderando equipos en retail tecnológico, por eso diseño pensando en el negocio.
+                  <TextoConNegritas texto={PRESENTACION} />
                 </p>
 
                 {/* MÉTRICAS */}
@@ -59,7 +59,7 @@ export default function HomePage() {
                 {/* SOCIAL LINKS */}
                 <div className="flex items-center gap-4 mb-10">
                   <a
-                    href="https://github.com/IvanSolis2003"
+                    href={CONTACTO.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group inline-flex items-center gap-2 bg-transparent border border-slate-300 dark:border-white/20 text-slate-800 dark:text-white px-4 py-2.5 rounded-none font-medium shadow-[2px_2px_0px_rgba(148,163,184,0.5)] dark:shadow-[2px_2px_0px_rgba(255,255,255,0.2)] hover:shadow-[3px_3px_0px_rgba(148,163,184,0.5)] dark:hover:shadow-[3px_3px_0px_rgba(255,255,255,0.2)] hover:drop-shadow-[0_0_6px_rgba(59,130,246,0.5)] active:shadow-[1px_1px_0px_rgba(148,163,184,0.5)] dark:active:shadow-[1px_1px_0px_rgba(255,255,255,0.2)] active:translate-x-px active:translate-y-px transition-all duration-200"
@@ -69,7 +69,7 @@ export default function HomePage() {
                     <span className="text-sm">GitHub</span>
                   </a>
                   <a
-                    href="https://www.linkedin.com/in/iván-solís-m"
+                    href={CONTACTO.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group inline-flex items-center gap-2 bg-transparent border border-slate-300 dark:border-white/20 text-slate-800 dark:text-white px-4 py-2.5 rounded-none font-medium shadow-[2px_2px_0px_rgba(148,163,184,0.5)] dark:shadow-[2px_2px_0px_rgba(255,255,255,0.2)] hover:shadow-[3px_3px_0px_rgba(148,163,184,0.5)] dark:hover:shadow-[3px_3px_0px_rgba(255,255,255,0.2)] hover:drop-shadow-[0_0_6px_rgba(59,130,246,0.5)] active:shadow-[1px_1px_0px_rgba(148,163,184,0.5)] dark:active:shadow-[1px_1px_0px_rgba(255,255,255,0.2)] active:translate-x-px active:translate-y-px transition-all duration-200"
@@ -79,7 +79,7 @@ export default function HomePage() {
                     <span className="text-sm">LinkedIn</span>
                   </a>
                   <a
-                    href="mailto:Ivan.solis20.m@gmail.com"
+                    href={`mailto:${CONTACTO.email}`}
                     className="group inline-flex items-center gap-2 bg-transparent border border-slate-300 dark:border-white/20 text-slate-800 dark:text-white px-4 py-2.5 rounded-none font-medium shadow-[2px_2px_0px_rgba(148,163,184,0.5)] dark:shadow-[2px_2px_0px_rgba(255,255,255,0.2)] hover:shadow-[3px_3px_0px_rgba(148,163,184,0.5)] dark:hover:shadow-[3px_3px_0px_rgba(255,255,255,0.2)] hover:drop-shadow-[0_0_6px_rgba(59,130,246,0.5)] active:shadow-[1px_1px_0px_rgba(148,163,184,0.5)] dark:active:shadow-[1px_1px_0px_rgba(255,255,255,0.2)] active:translate-x-px active:translate-y-px transition-all duration-200"
                     aria-label="Email"
                   >
@@ -123,15 +123,11 @@ export default function HomePage() {
               </div>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
                 <div className="space-y-6">
-                  <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Mi camino hacia el desarrollo de software no fue el tradicional. Pasé más de una década liderando equipos en una tienda Apple Premium Reseller en Santiago, donde aprendí que la tecnología solo tiene valor cuando resuelve problemas reales para personas reales.
-                  </p>
-                  <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Hoy vivo en <strong className="text-slate-800 dark:text-white">Talca, Región del Maule</strong>, titulado como <strong className="text-slate-800 dark:text-white">Técnico de Nivel Superior en Programación y Análisis de Sistemas</strong> (con distinción máxima) y trabajando como <strong className="text-slate-800 dark:text-white">Desarrollador Full Stack en Hazlo Ágil</strong>. Combino esa experiencia en gestión con el desarrollo de aplicaciones web completas — desde el backend hasta la interfaz — con énfasis en código limpio, escalable y orientado al negocio.
-                  </p>
-                  <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Me apasionan los proyectos con impacto local: automatizaciones para PYMEs, sistemas que reemplazan procesos manuales, y soluciones que funcionan para el Chile real, no solo para Santiago.
-                  </p>
+                  {SOBRE_MI.map((parrafo) => (
+                    <p key={parrafo} className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+                      <TextoConNegritas texto={parrafo} className="text-slate-800 dark:text-white" />
+                    </p>
+                  ))}
                 </div>
 
                 <aside className="border border-slate-200 dark:border-white/15 border-l-[3px] border-l-blue-500 rounded-none rounded-r-xl bg-white/90 dark:bg-slate-800/80 backdrop-blur-xl p-6 md:p-8">
@@ -139,22 +135,22 @@ export default function HomePage() {
                   <dl className="space-y-5">
                     <div>
                       <dt className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Ubicación</dt>
-                      <dd className="mt-1 text-slate-800 dark:text-slate-100">Talca, Región del Maule · remoto</dd>
+                      <dd className="mt-1 text-slate-800 dark:text-slate-100">{DATOS_RAPIDOS.ubicacion}</dd>
                     </div>
                     <div>
                       <dt className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Hoy</dt>
-                      <dd className="mt-1 text-slate-800 dark:text-slate-100">Desarrollador de Software en HazloÁgil</dd>
+                      <dd className="mt-1 text-slate-800 dark:text-slate-100">{DATOS_RAPIDOS.hoy}</dd>
                     </div>
                     <div>
                       <dt className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Stack actual</dt>
-                      <dd className="mt-1 text-slate-800 dark:text-slate-100">TypeScript · Node.js · GraphQL · AWS · n8n</dd>
+                      <dd className="mt-1 text-slate-800 dark:text-slate-100">{DATOS_RAPIDOS.stack}</dd>
                     </div>
                     <div>
                       <dt className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Trayectoria</dt>
                       <dd className="mt-2 space-y-2 text-slate-800 dark:text-slate-100">
-                        <p><span className="font-semibold text-blue-600 dark:text-blue-400">2009–21</span> · Jefe de tienda (Apple Premium Reseller, Santiago)</p>
-                        <p><span className="font-semibold text-blue-600 dark:text-blue-400">2024–26</span> · Programación y Análisis de Sistemas (CFT San Agustín, distinción máxima)</p>
-                        <p><span className="font-semibold text-blue-600 dark:text-blue-400">2026</span> · Desarrollador Full Stack (HazloÁgil, remoto)</p>
+                        {DATOS_RAPIDOS.trayectoria.map((hito) => (
+                          <p key={hito.periodo}><span className="font-semibold text-blue-600 dark:text-blue-400">{hito.periodo}</span> · {hito.detalle}</p>
+                        ))}
                       </dd>
                     </div>
                   </dl>
@@ -204,45 +200,27 @@ export default function HomePage() {
               <h2 className="text-3xl font-bold mb-8 text-slate-900 dark:text-white">Experiencia Profesional</h2>
               <div className="space-y-8">
 
-                <div className="border-l-4 border-blue-500 pl-6 space-y-2">
-                  <div className="flex flex-wrap justify-between items-center gap-2">
-                    <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100">Desarrollador de Software — Hazlo Ágil</h3>
-                    <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium italic">
-                      <span className="relative flex h-2 w-2"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span></span>
-                      may. 2026 — Actualidad
-                    </span>
+                {EXPERIENCIA.map((item) => (
+                  <div key={item.cargo} className="border-l-4 border-blue-500 pl-6 space-y-2">
+                    <div className="flex flex-wrap justify-between items-center gap-2">
+                      <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100">{item.cargo}</h3>
+                      {item.actual ? (
+                        <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium italic">
+                          <span className="relative flex h-2 w-2"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span></span>
+                          {item.periodo}
+                        </span>
+                      ) : (
+                        <span className="text-slate-500 dark:text-slate-400 font-medium italic">{item.periodo}</span>
+                      )}
+                    </div>
+                    {item.modalidad && <p className="text-sm text-slate-500 dark:text-slate-400 italic">{item.modalidad}</p>}
+                    <ul className="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-300 leading-relaxed text-lg marker:text-blue-500">
+                      {item.logros.map((logro) => (
+                        <li key={logro}><TextoConNegritas texto={logro} className="text-slate-900 dark:text-white" /></li>
+                      ))}
+                    </ul>
                   </div>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 italic">Jornada completa · Remoto</p>
-                  <ul className="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-300 leading-relaxed text-lg marker:text-blue-500">
-                    <li>Desarrollo Full Stack en proyectos de clientes con <strong className="text-slate-900 dark:text-white">TypeScript, Node.js, Apollo Federation (GraphQL)</strong> y <strong className="text-slate-900 dark:text-white">PostgreSQL</strong>.</li>
-                    <li>Infraestructura en <strong className="text-slate-900 dark:text-white">AWS</strong> con <strong className="text-slate-900 dark:text-white">Serverless Framework</strong>.</li>
-                    <li>Sitios <strong className="text-slate-900 dark:text-white">WordPress</strong> en la plataforma SaaS multisite TVV, con metodología <strong className="text-slate-900 dark:text-white">Scrum</strong>.</li>
-                  </ul>
-                </div>
-
-                <div className="border-l-4 border-blue-500 pl-6 space-y-2">
-                  <div className="flex flex-wrap justify-between items-center gap-2">
-                    <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100">Practicante Analista Programador Full Stack — Hazlo Ágil</h3>
-                    <span className="text-slate-500 dark:text-slate-400 font-medium italic">mar. 2026 — may. 2026</span>
-                  </div>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 italic">Contrato de formación · Remoto</p>
-                  <ul className="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-300 leading-relaxed text-lg marker:text-blue-500">
-                    <li>Implementación y consumo de APIs <strong className="text-slate-900 dark:text-white">GraphQL</strong> con Apollo Federation.</li>
-                    <li>Integración con servicios <strong className="text-slate-900 dark:text-white">AWS</strong> y desarrollo <strong className="text-slate-900 dark:text-white">serverless</strong>.</li>
-                    <li><strong className="text-slate-900 dark:text-white">PostgreSQL</strong> con <strong className="text-slate-900 dark:text-white">Sequelize</strong> y trabajo en equipo con <strong className="text-slate-900 dark:text-white">Scrum</strong>.</li>
-                  </ul>
-                </div>
-
-                <div className="border-l-4 border-blue-500 pl-6 space-y-2">
-                  <div className="flex flex-wrap justify-between items-center gap-2">
-                    <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100">Jefe de Tienda / Subjefe — Reifschneider (Apple Premium Reseller)</h3>
-                    <span className="text-slate-500 dark:text-slate-400 font-medium italic">2009 — 2021</span>
-                  </div>
-                  <ul className="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-300 leading-relaxed text-lg marker:text-blue-500">
-                    <li>Liderazgo de equipos multidisciplinarios en sucursales de alta relevancia tecnológica en Santiago.</li>
-                    <li>Gestión operativa y resolución de problemas críticos, habilidades que hoy aplico en el análisis y desarrollo de software.</li>
-                  </ul>
-                </div>
+                ))}
 
               </div>
             </section>
@@ -253,20 +231,17 @@ export default function HomePage() {
             <section id="educacion" className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl border border-slate-200 dark:border-white/15 border-l-[3px] border-l-emerald-500 rounded-none rounded-r-xl p-8 md:p-12 hover:border-slate-300 dark:hover:border-white/25 hover:border-l-emerald-500 transition-all duration-300">
               <h2 className="text-3xl font-bold mb-8 text-slate-900 dark:text-white">Educación</h2>
               <div className="space-y-6">
-                <div className="border-l-4 border-blue-500 pl-6">
-                  <div className="flex flex-wrap justify-between items-center gap-2">
-                    <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100">Técnico de Nivel Superior en Programación y Análisis de Sistemas</h3>
-                    <span className="text-slate-500 dark:text-slate-400 font-medium italic">2024 — 2026</span>
+                {EDUCACION.map((estudio) => (
+                  <div key={estudio.titulo} className="border-l-4 border-blue-500 pl-6">
+                    <div className="flex flex-wrap justify-between items-center gap-2">
+                      <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100">{estudio.titulo}</h3>
+                      <span className="text-slate-500 dark:text-slate-400 font-medium italic">{estudio.periodo}</span>
+                    </div>
+                    <p className="text-slate-600 dark:text-slate-300 text-lg mt-1">
+                      <TextoConNegritas texto={estudio.detalle} className="text-emerald-600 dark:text-emerald-400" />
+                    </p>
                   </div>
-                  <p className="text-slate-600 dark:text-slate-300 text-lg mt-1">CFT San Agustín, Talca • <strong className="text-emerald-600 dark:text-emerald-400">Titulado con distinción máxima (6,2)</strong></p>
-                </div>
-                <div className="border-l-4 border-blue-500 pl-6">
-                  <div className="flex flex-wrap justify-between items-center gap-2">
-                    <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100">Ingeniería en Administración Agroindustrial</h3>
-                    <span className="text-slate-500 dark:text-slate-400 font-medium italic">2003 — 2006</span>
-                  </div>
-                  <p className="text-slate-600 dark:text-slate-300 text-lg mt-1">UTEM, Santiago • 5 Semestres</p>
-                </div>
+                ))}
               </div>
             </section>
           </AnimatedSection>
