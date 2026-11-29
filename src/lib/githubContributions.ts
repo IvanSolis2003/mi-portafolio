@@ -1,24 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
-const API = "https://github-contributions-api.jogruber.de/v4/";
-
-interface Respuesta {
-  contributions: { count: number }[];
-}
+import { obtenerTotalContribuciones } from "./githubTotal";
 
 const cache = new Map<string, Promise<number>>();
 
 function cargarTotal(username: string): Promise<number> {
   let promesa = cache.get(username);
   if (!promesa) {
-    promesa = fetch(`${API}${username}?y=last`)
-      .then((res) => {
-        if (!res.ok) throw new Error("No se pudo cargar la actividad de GitHub");
-        return res.json() as Promise<Respuesta>;
-      })
-      .then((data) => data.contributions.reduce((total, dia) => total + dia.count, 0))
+    promesa = obtenerTotalContribuciones(username)
       .catch((error) => {
         cache.delete(username);
         throw error;
