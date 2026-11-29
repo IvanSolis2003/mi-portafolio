@@ -156,7 +156,7 @@ export default function ChatPanel({ abierto, onCerrar }: { abierto: boolean; onC
       aria-label={textos.titulo}
       lang={textos.idioma}
       tabIndex={-1}
-      className={`${abierto ? "flex" : "hidden"} chat-panel fixed inset-x-0 top-[var(--chat-arriba,0px)] z-[70] h-[var(--chat-alto,100dvh)] flex-col font-sans text-slate-800 outline-none dark:text-slate-100 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:top-auto sm:h-[580px] sm:max-h-[calc(100dvh-3rem)] sm:w-[384px] sm:rounded-r-[18px] sm:p-[2px]`}
+      className={`${abierto ? "flex" : "hidden"} chat-panel fixed inset-x-0 top-[var(--chat-arriba,0px)] z-[70] h-[var(--chat-alto,100dvh)] flex-col font-sans text-slate-800 outline-none dark:text-slate-100 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:top-auto sm:h-[630px] sm:max-h-[calc(100dvh-3rem)] sm:w-[384px] sm:rounded-r-[18px] sm:p-[2px]`}
     >
       <div className="chat-fondo flex min-h-0 flex-1 flex-col overflow-hidden sm:rounded-r-2xl">
         <header className="flex items-center gap-3 px-3.5 pb-3 pt-[max(0.875rem,env(safe-area-inset-top))]">

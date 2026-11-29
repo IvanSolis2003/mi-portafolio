@@ -19,7 +19,11 @@ export function useDesplazamiento() {
 
   const ajustar = useCallback(() => {
     const elemento = lista.current;
-    if (!elemento || modo.current === "libre") return;
+    if (!elemento) return;
+    if (modo.current === "libre") {
+      if (!elemento.scrollTop) elemento.scrollTop = esperado.current;
+      return;
+    }
     const enfocado = document.activeElement;
     if (enfocado && elemento.contains(enfocado) && enfocado.matches("input, textarea")) {
       enfocado.scrollIntoView({ block: "nearest" });

@@ -43,7 +43,7 @@ export default function MensajeAsistente({
       ? textos.errores[mensaje.error]
       : mensaje.texto;
   const visible = useEscritura(completo, animar, onTerminarEscritura);
-  const proyectos = PROJECTS.filter((proyecto) => mensaje.proyectos?.includes(proyecto.slug));
+  const proyectos = (mensaje.proyectos ?? []).flatMap((slug) => PROJECTS.find((proyecto) => proyecto.slug === slug) ?? []);
   const ofreceContacto = mensaje.accion === "contact" || Boolean(mensaje.error);
   const sugerencias = esUltimo ? (mensaje.sugerencias ?? []) : [];
   const { messageId } = mensaje;
