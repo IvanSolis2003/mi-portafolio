@@ -19,6 +19,7 @@ export default function ChatWidget() {
 
   useEffect(() => {
     if (!abierto && seCerro.current) boton.current?.focus();
+    document.documentElement.toggleAttribute("data-chat-abierto", abierto);
   }, [abierto]);
 
   function abrir() {

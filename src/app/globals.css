@@ -76,6 +76,9 @@
   0%, 100% { box-shadow: 0 0 18px rgba(99, 102, 241, 0.45); }
   50% { box-shadow: 0 0 40px rgba(34, 211, 238, 0.75); }
 }
+html[data-chat-abierto] .boton-whatsapp {
+  visibility: hidden;
+}
 .chat-panel {
   animation: chat-entrar 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
