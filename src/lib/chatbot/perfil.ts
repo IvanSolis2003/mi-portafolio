@@ -51,11 +51,11 @@ async function seccionPortafolio(): Promise<string> {
   const proyectos = PROJECTS.map((proyecto) =>
     [
       `#### ${proyecto.title}`,
+      `slug: ${proyecto.slug}`,
       `Categoría: ${proyecto.category}`,
       proyecto.description,
       `Stack: ${proyecto.tags.join(", ")}`,
       ...(proyecto.demo ? [`Demo: ${proyecto.demo}`] : []),
-      `Detalle: ${SITIO}/proyectos/${proyecto.slug}`,
     ].join("\n")
   );
 
@@ -109,7 +109,6 @@ async function seccionPortafolio(): Promise<string> {
       `- GitHub: ${CONTACTO.github}`,
       `- LinkedIn: ${CONTACTO.linkedin}`,
       `- Sitio: ${SITIO}`,
-      `- Formulario de contacto: ${SITIO}/#contacto`,
     ].join("\n"),
   ].join("\n\n");
 }
