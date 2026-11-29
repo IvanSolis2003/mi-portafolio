@@ -1,0 +1,39 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { PROJECTS } from "@/constants/projects";
+import { buildPerfil } from "@/lib/chatbot/perfil";
+
+test("arma el perfil con el sitio, LinkedIn y la información adicional", async (t) => {
+  t.mock.method(globalThis, "fetch", async () => Response.json({ contributions: [{ count: 1000 }, { count: 234 }] }));
+  const perfil = await buildPerfil(new Date("2026-11-29T00:00:00Z"));
+
+  assert.ok(perfil.startsWith("Perfil de Iván Solís Manqueo — actualizado 2026-11-29"));
+  for (const esperado of ["Hazlo Ágil", "Reifschneider", "Contribuciones en GitHub en el último año: 1234"]) {
+    assert.ok(perfil.includes(esperado), esperado);
+  }
+  for (const proyecto of PROJECTS) assert.ok(perfil.includes(proyecto.title), proyecto.title);
+  assert.ok(!perfil.includes("TODO"));
+  assert.ok(perfil.indexOf("## Portafolio") < perfil.indexOf("# LinkedIn de"));
+  assert.ok(perfil.indexOf("# LinkedIn de") < perfil.indexOf("# Información adicional"));
+  assert.ok(perfil.length > 8000 && perfil.length < 25000, `largo ${perfil.length}`);
+});
+
+test("no publica las credenciales de prueba", async (t) => {
+  t.mock.method(globalThis, "fetch", async () => Response.json({ contributions: [] }));
+  const perfil = await buildPerfil();
+
+  for (const proyecto of PROJECTS) {
+    if (proyecto.testCredentials) assert.ok(!perfil.includes(proyecto.testCredentials.password), proyecto.title);
+  }
+});
+
+test("omite las contribuciones si GitHub no responde", async (t) => {
+  t.mock.method(console, "error", () => {});
+  t.mock.method(globalThis, "fetch", async () => {
+    throw new Error("sin red");
+  });
+  const perfil = await buildPerfil();
+
+  assert.ok(!perfil.includes("Contribuciones en GitHub"));
+  assert.ok(perfil.includes("Hazlo Ágil"));
+});
