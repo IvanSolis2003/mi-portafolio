@@ -7,6 +7,7 @@ import { MAX_CARACTERES } from "@/lib/chatbot/validacion";
 import AvatarAsistente from "./AvatarAsistente";
 import IconoChat from "./IconoChat";
 import TextoSeguro from "./TextoSeguro";
+import { useVentanaMovil } from "./useVentanaMovil";
 
 const BIENVENIDA = "¡Hola! Pregúntame sobre la experiencia, proyectos o stack de Iván.";
 
@@ -49,16 +50,31 @@ export default function ChatPanel({ abierto, onCerrar }: { abierto: boolean; onC
   const peticion = useRef<AbortController | null>(null);
   const entrada = useRef<HTMLTextAreaElement>(null);
   const lista = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
 
   useEffect(() => guardarMensajes(mensajes), [mensajes]);
 
+  useVentanaMovil(panel, abierto);
+
   useEffect(() => {
-    if (abierto && !esperando) entrada.current?.focus();
+    if (!abierto || esperando) return;
+    const tactil = window.matchMedia("(pointer: coarse)").matches;
+    (tactil ? panel.current : entrada.current)?.focus();
   }, [abierto, esperando]);
 
   useEffect(() => {
     if (lista.current) lista.current.scrollTop = lista.current.scrollHeight;
   }, [mensajes, esperando, abierto]);
+
+  useEffect(() => {
+    const elemento = lista.current;
+    if (!elemento) return;
+    const observador = new ResizeObserver(() => {
+      elemento.scrollTop = elemento.scrollHeight;
+    });
+    observador.observe(elemento);
+    return () => observador.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!abierto) return;
@@ -124,9 +140,11 @@ export default function ChatPanel({ abierto, onCerrar }: { abierto: boolean; onC
 
   return (
     <div
+      ref={panel}
       role="dialog"
       aria-label="Asistente de Iván"
-      className={`${abierto ? "flex" : "hidden"} chat-panel fixed inset-0 z-[70] h-[100dvh] flex-col font-sans text-slate-800 dark:text-slate-100 sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[580px] sm:max-h-[calc(100dvh-3rem)] sm:w-[384px] sm:rounded-r-[18px] sm:p-[2px]`}
+      tabIndex={-1}
+      className={`${abierto ? "flex" : "hidden"} chat-panel fixed inset-x-0 top-[var(--chat-arriba,0px)] z-[70] h-[var(--chat-alto,100dvh)] flex-col font-sans text-slate-800 outline-none dark:text-slate-100 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:top-auto sm:h-[580px] sm:max-h-[calc(100dvh-3rem)] sm:w-[384px] sm:rounded-r-[18px] sm:p-[2px]`}
     >
       <div className="chat-fondo flex min-h-0 flex-1 flex-col overflow-hidden sm:rounded-r-2xl">
         <header className="flex items-center gap-3 px-3.5 pb-3 pt-[max(0.875rem,env(safe-area-inset-top))]">
