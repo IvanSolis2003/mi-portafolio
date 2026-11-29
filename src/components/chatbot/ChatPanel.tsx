@@ -176,6 +176,9 @@ export default function ChatPanel({ abierto, onCerrar }: { abierto: boolean; onC
           className="w-full resize-none rounded-none border border-slate-300 bg-transparent px-3 py-2 text-base text-slate-900 placeholder:text-slate-500 focus:border-blue-500 focus:outline-none disabled:opacity-60 dark:border-white/20 dark:text-white dark:placeholder:text-slate-400 sm:text-sm"
         />
         <div className="mt-2 flex items-center justify-between gap-3">
+          <span className="text-[11px] leading-tight text-slate-600 dark:text-slate-400">
+            Responde con Gemini. No escribas datos personales.
+          </span>
           <span className="ml-auto text-xs text-slate-600 dark:text-slate-400">
             {texto.length > UMBRAL_CONTADOR ? `${texto.length}/${MAX_CARACTERES}` : ""}
           </span>
