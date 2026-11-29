@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { CONTACTO } from "@/constants/portfolio";
 
-const CORREO = "Ivan.solis20.m@gmail.com";
+const CORREO = CONTACTO.email;
 
 export default function EmailCopy() {
   const [estado, setEstado] = useState<"idle" | "copiado" | "error">("idle");

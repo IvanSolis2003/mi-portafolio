@@ -1,20 +1,16 @@
 "use client";
 
 import { PROYECTOS_DESPLEGADOS } from "@/constants/projects";
-import { TOTAL_TECNOLOGIAS } from "@/constants/tech";
+import { ANIOS_LIDERANDO_EQUIPOS, CONTACTO, TECNOLOGIAS_DESTACADAS } from "@/constants/portfolio";
 import { useContribucionesUltimoAno } from "@/lib/githubContributions";
 
-const AÑOS_LIDERANDO_EQUIPOS = 12;
-const USUARIO_GITHUB = "IvanSolis2003";
-
 export default function HeroStats() {
-  const contribuciones = useContribucionesUltimoAno(USUARIO_GITHUB);
-  const tecnologias = Math.floor((TOTAL_TECNOLOGIAS - 1) / 5) * 5;
+  const contribuciones = useContribucionesUltimoAno(CONTACTO.usuarioGithub);
 
   const metricas = [
     { num: `+${PROYECTOS_DESPLEGADOS}`, label: "Proyectos desplegados" },
-    { num: `${tecnologias}+`, label: "Tecnologías" },
-    { num: `${AÑOS_LIDERANDO_EQUIPOS}`, label: "Años liderando equipos" },
+    { num: `${TECNOLOGIAS_DESTACADAS}+`, label: "Tecnologías" },
+    { num: `${ANIOS_LIDERANDO_EQUIPOS}`, label: "Años liderando equipos" },
     {
       num: contribuciones === null ? "—" : contribuciones.toLocaleString("es-CL"),
       label: "Contribuciones en GitHub (último año)",
