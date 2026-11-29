@@ -70,11 +70,34 @@
 
 .chat-lanzador {
   background-image: linear-gradient(120deg, #0e7490, #4f46e5 55%, #9333ea);
-  animation: chat-pulso 3s ease-in-out infinite;
+}
+.chat-etiqueta {
+  display: none;
+}
+@media (min-width: 768px) and (min-height: 601px) {
+  .chat-etiqueta {
+    display: inline;
+    padding-right: 1rem;
+  }
+}
+.chat-llamado {
+  animation: chat-pulso 2.4s ease-out infinite;
 }
 @keyframes chat-pulso {
-  0%, 100% { box-shadow: 0 0 18px rgba(99, 102, 241, 0.45); }
-  50% { box-shadow: 0 0 40px rgba(34, 211, 238, 0.75); }
+  0% { box-shadow: 0 0 0 0 rgba(103, 232, 249, 0.85); }
+  70%, 100% { box-shadow: 0 0 0 9px rgba(103, 232, 249, 0); }
+}
+.chat-burbuja {
+  animation: chat-aparecer 0.35s ease-out;
+}
+.chat-panel :is(a, button):focus-visible,
+.chat-flotante :is(a, button):focus-visible {
+  outline: 2px solid #0e7490;
+  outline-offset: 2px;
+}
+.dark .chat-panel :is(a, button):focus-visible,
+.dark .chat-flotante :is(a, button):focus-visible {
+  outline-color: #67e8f9;
 }
 .vidrio {
   display: none;
@@ -113,9 +136,6 @@ html[data-vidrio] .vidrio {
   outline-offset: -4px;
 }
 
-html[data-chat-abierto] .boton-whatsapp {
-  visibility: hidden;
-}
 .chat-panel {
   animation: chat-entrar 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -159,10 +179,8 @@ html[data-chat-abierto] .boton-whatsapp {
   40% { opacity: 1; transform: translateY(-4px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .chat-lanzador {
-    animation: none;
-    box-shadow: 0 0 26px rgba(99, 102, 241, 0.6);
-  }
+  .chat-llamado,
+  .chat-burbuja,
   .chat-panel,
   .chat-mensaje,
   .chat-punto {

@@ -4,12 +4,7 @@ export const NOMBRE = "Iván Solís";
 
 export const SITIO = "https://dev.iasmtech.com";
 
-export const CONTACTO = {
-  email: "Ivan.solis20.m@gmail.com",
-  usuarioGithub: "IvanSolis2003",
-  github: "https://github.com/IvanSolis2003",
-  linkedin: "https://www.linkedin.com/in/iván-solís-m",
-};
+export { CONTACTO } from "./contacto";
 
 export const DISPONIBILIDAD = "Disponible para proyectos";
 

@@ -1,6 +1,6 @@
 import { RefObject, useEffect } from "react";
 
-const CONSULTA_MOVIL = "(max-width: 639px)";
+export const CONSULTA_MOVIL = "(max-width: 639px)";
 
 export function useVentanaMovil(panel: RefObject<HTMLDivElement | null>, abierto: boolean) {
   useEffect(() => {

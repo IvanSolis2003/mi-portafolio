@@ -4,4 +4,3 @@
 - Tipo de proyectos que acepta: TODO
 - Idiomas: TODO
 - Tarifas: no se informan por chat; se conversan directamente con Iván.
-- Mejor forma de contacto: email ivan.solis20.m@gmail.com o el formulario/contacto del sitio.

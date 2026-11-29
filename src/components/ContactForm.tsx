@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import { CONTACTO } from "@/constants/contacto";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
@@ -13,7 +14,7 @@ export default function ContactForm() {
     const data = new FormData(form);
 
     try {
-      const res = await fetch("https://formspree.io/f/mbdanobk", {
+      const res = await fetch(CONTACTO.formulario, {
         method: "POST",
         body: data,
         headers: { Accept: "application/json" },

@@ -1,0 +1,482 @@
+{
+  "name": "Portafolio - Eventos del chatbot (contacto, feedback, limpieza)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "portfolio-contact",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "b2c3d4e5-0101-4000-8000-000000000101",
+      "name": "Webhook contacto",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "5d2e8b0f-3c4a-4f7b-9b2c-3d4e5f6a7b82",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REEMPLAZAR",
+          "name": "Portafolio chat - header secreto"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Valida el formulario de contacto del chatbot\nconst b = $input.first().json.body ?? {};\nconst s = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');\nconst nombre = s(b.nombre, 80);\nconst email = s(b.email, 120);\nconst motivo = s(b.motivo, 500);\nconst sessionId = s(b.sessionId, 64);\nconst emailOk = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email);\nif (b.website || nombre.length < 2 || !emailOk || motivo.length < 10) {\n  return [{ json: { valid: false, error: 'Datos de contacto inválidos' } }];\n}\nreturn [{ json: { valid: true, nombre, email, motivo, sessionId } }];"
+      },
+      "id": "b2c3d4e5-0102-4000-8000-000000000102",
+      "name": "Validar contacto",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "b2c3d4e5-1003-4000-8000-000000001003",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b2c3d4e5-0103-4000-8000-000000000103",
+      "name": "¿Contacto válido?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "webhook",
+        "content": "={{ '📩 **Nuevo contacto desde el chatbot del portafolio**\\n' + [['Nombre', $('Validar contacto').item.json.nombre], ['Email', $('Validar contacto').item.json.email], ['Motivo', $('Validar contacto').item.json.motivo]].map((par) => '**' + par[0] + ':** ' + String(par[1]).replace(/@(everyone|here)/gi, '@\\u200b$1').replace(/<([@#])/g, '<\\u200b$1').replace(/\\]\\(/g, ']\\u200b(')).join('\\n') }}",
+        "options": {
+          "flags": [
+            "SUPPRESS_EMBEDS"
+          ]
+        }
+      },
+      "id": "b2c3d4e5-0104-4000-8000-000000000104",
+      "name": "Avisar en Discord",
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        880,
+        -100
+      ],
+      "credentials": {
+        "discordWebhookApi": {
+          "id": "REEMPLAZAR",
+          "name": "Discord webhook - contactos portafolio"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO chatbot_contactos (session_id, nombre, email, motivo)\nVALUES ($1, $2, $3, $4);",
+        "options": {
+          "queryReplacement": "={{ [ $('Validar contacto').item.json.sessionId, $('Validar contacto').item.json.nombre, $('Validar contacto').item.json.email, $('Validar contacto').item.json.motivo ] }}"
+        }
+      },
+      "id": "b2c3d4e5-0105-4000-8000-000000000105",
+      "name": "Guardar contacto",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        660,
+        -100
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "REEMPLAZAR",
+          "name": "Neon - portafolio chatbot"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"ok\": true}",
+        "options": {}
+      },
+      "id": "b2c3d4e5-0106-4000-8000-000000000106",
+      "name": "Contacto OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"error\": \"unavailable\"}",
+        "options": {
+          "responseCode": 503
+        }
+      },
+      "id": "b2c3d4e5-0107-4000-8000-000000000107",
+      "name": "Contacto error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: $json.error }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "b2c3d4e5-0108-4000-8000-000000000108",
+      "name": "Contacto 400",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "portfolio-feedback",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "b2c3d4e5-0111-4000-8000-000000000111",
+      "name": "Webhook feedback",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        400
+      ],
+      "webhookId": "7e4a0c2b-5d6e-4a8b-8c3d-4e5f6a7b8c93",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REEMPLAZAR",
+          "name": "Portafolio chat - header secreto"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Valida el voto 👍/👎 de una respuesta\nconst b = $input.first().json.body ?? {};\nconst messageId = typeof b.messageId === 'string' ? b.messageId.trim() : '';\nconst rating = Number(b.rating);\nif (!/^[0-9a-f-]{36}$/i.test(messageId) || ![1, -1].includes(rating)) {\n  return [{ json: { valid: false, error: 'Feedback inválido' } }];\n}\nreturn [{ json: { valid: true, messageId, rating } }];"
+      },
+      "id": "b2c3d4e5-0112-4000-8000-000000000112",
+      "name": "Validar feedback",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "b2c3d4e5-1013-4000-8000-000000001013",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b2c3d4e5-0113-4000-8000-000000000113",
+      "name": "¿Feedback válido?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        440,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE chatbot_mensajes SET rating = $1 WHERE id = $2::uuid;",
+        "options": {
+          "queryReplacement": "={{ [ $json.rating, $json.messageId ] }}"
+        }
+      },
+      "id": "b2c3d4e5-0114-4000-8000-000000000114",
+      "name": "Guardar feedback",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        660,
+        320
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "REEMPLAZAR",
+          "name": "Neon - portafolio chatbot"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"ok\": true}",
+        "options": {}
+      },
+      "id": "b2c3d4e5-0115-4000-8000-000000000115",
+      "name": "Feedback OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: $json.error }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "b2c3d4e5-0116-4000-8000-000000000116",
+      "name": "Feedback 400",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 4
+            }
+          ]
+        }
+      },
+      "id": "b2c3d4e5-0121-4000-8000-000000000121",
+      "name": "Cada día 04:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "DELETE FROM chatbot_mensajes WHERE created_at < now() - interval '90 days';\nDELETE FROM chatbot_contactos WHERE created_at < now() - interval '365 days';"
+      },
+      "id": "b2c3d4e5-0122-4000-8000-000000000122",
+      "name": "Borrar datos antiguos",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        220,
+        760
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "REEMPLAZAR",
+          "name": "Neon - portafolio chatbot"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook contacto": {
+      "main": [
+        [
+          {
+            "node": "Validar contacto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar contacto": {
+      "main": [
+        [
+          {
+            "node": "¿Contacto válido?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Contacto válido?": {
+      "main": [
+        [
+          {
+            "node": "Guardar contacto",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Contacto 400",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avisar en Discord": {
+      "main": [
+        [
+          {
+            "node": "Contacto OK",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Contacto error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar contacto": {
+      "main": [
+        [
+          {
+            "node": "Avisar en Discord",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook feedback": {
+      "main": [
+        [
+          {
+            "node": "Validar feedback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar feedback": {
+      "main": [
+        [
+          {
+            "node": "¿Feedback válido?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Feedback válido?": {
+      "main": [
+        [
+          {
+            "node": "Guardar feedback",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Feedback 400",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar feedback": {
+      "main": [
+        [
+          {
+            "node": "Feedback OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cada día 04:00": {
+      "main": [
+        [
+          {
+            "node": "Borrar datos antiguos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Santiago",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "executionTimeout": 60
+  },
+  "pinData": {},
+  "active": false
+}
