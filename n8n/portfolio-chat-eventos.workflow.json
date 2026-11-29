@@ -74,15 +74,19 @@
     {
       "parameters": {
         "authentication": "webhook",
-        "content": "={{ '📩 **Nuevo contacto desde el chatbot del portafolio**\\n**Nombre:** ' + $json.nombre + '\\n**Email:** ' + $json.email + '\\n**Motivo:** ' + $json.motivo }}",
-        "options": {}
+        "content": "={{ '📩 **Nuevo contacto desde el chatbot del portafolio**\\n' + [['Nombre', $('Validar contacto').item.json.nombre], ['Email', $('Validar contacto').item.json.email], ['Motivo', $('Validar contacto').item.json.motivo]].map((par) => '**' + par[0] + ':** ' + String(par[1]).replace(/@(everyone|here)/gi, '@\\u200b$1').replace(/<([@#])/g, '<\\u200b$1').replace(/\\]\\(/g, ']\\u200b(')).join('\\n') }}",
+        "options": {
+          "flags": [
+            "SUPPRESS_EMBEDS"
+          ]
+        }
       },
       "id": "b2c3d4e5-0104-4000-8000-000000000104",
       "name": "Avisar en Discord",
       "type": "n8n-nodes-base.discord",
       "typeVersion": 2,
       "position": [
-        660,
+        880,
         -100
       ],
       "credentials": {
@@ -106,7 +110,7 @@
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.5,
       "position": [
-        880,
+        660,
         -100
       ],
       "credentials": {
@@ -360,7 +364,7 @@
       "main": [
         [
           {
-            "node": "Avisar en Discord",
+            "node": "Guardar contacto",
             "type": "main",
             "index": 0
           }
@@ -378,7 +382,7 @@
       "main": [
         [
           {
-            "node": "Guardar contacto",
+            "node": "Contacto OK",
             "type": "main",
             "index": 0
           }
@@ -396,7 +400,7 @@
       "main": [
         [
           {
-            "node": "Contacto OK",
+            "node": "Avisar en Discord",
             "type": "main",
             "index": 0
           }
@@ -467,7 +471,11 @@
     }
   },
   "settings": {
-    "executionOrder": "v1"
+    "executionOrder": "v1",
+    "timezone": "America/Santiago",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "executionTimeout": 60
   },
   "pinData": {},
   "active": false
