@@ -4,6 +4,8 @@ import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
 import { ERROR_NO_DISPONIBLE } from "@/lib/chatbot/mensajes";
 import { Mensaje, crearSesion, guardarMensajes, leerMensajes, obtenerSesion } from "@/lib/chatbot/sesion";
 import { MAX_CARACTERES } from "@/lib/chatbot/validacion";
+import AvatarAsistente from "./AvatarAsistente";
+import IconoChat from "./IconoChat";
 import TextoSeguro from "./TextoSeguro";
 
 const BIENVENIDA = "¡Hola! Pregúntame sobre la experiencia, proyectos o stack de Iván.";
@@ -17,19 +19,22 @@ const SUGERENCIAS = [
 
 const UMBRAL_CONTADOR = 500;
 
-const ESTILO_BOTON =
-  "min-h-10 border border-blue-600 bg-transparent px-3 py-1.5 text-xs font-bold text-blue-700 shadow-[2px_2px_0px_rgb(59,130,246)] transition-all duration-200 hover:shadow-[3px_3px_0px_rgb(59,130,246)] hover:drop-shadow-[0_0_6px_rgba(59,130,246,0.5)] active:translate-x-px active:translate-y-px active:shadow-[1px_1px_0px_rgb(59,130,246)] disabled:cursor-not-allowed disabled:opacity-50 dark:border-blue-400 dark:text-blue-300";
+const ESTILO_ICONO =
+  "flex h-11 w-11 flex-shrink-0 items-center justify-center border border-slate-300 text-slate-700 transition-colors hover:border-cyan-500 hover:text-cyan-700 dark:border-white/20 dark:text-slate-100 dark:hover:text-cyan-300";
+
+const ESTILO_SUGERENCIA =
+  "group flex min-h-[52px] items-center justify-between gap-2 border border-indigo-300 bg-indigo-50/70 px-3.5 py-2 text-left text-sm font-bold text-indigo-900 transition-[border-color,background-color,translate] duration-200 hover:border-cyan-600 hover:bg-cyan-50 active:translate-x-px active:translate-y-px dark:border-cyan-300/35 dark:bg-white/5 dark:text-sky-100 dark:hover:border-cyan-300 dark:hover:bg-cyan-300/10 sm:min-h-12 sm:text-xs";
 
 function Burbuja({ mensaje }: { mensaje: Mensaje }) {
   const delVisitante = mensaje.rol === "visitante";
   const estilo = delVisitante
-    ? "ml-8 self-end border-blue-600 dark:border-blue-400"
+    ? "ml-8 self-end rounded-l-[14px] bg-gradient-to-r from-blue-600 to-violet-600 font-semibold text-white [&_a]:!text-white"
     : mensaje.aviso
-      ? "mr-8 self-start rounded-r-xl border-amber-600 border-l-[3px] bg-amber-50 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200"
-      : "mr-8 self-start rounded-r-xl border-slate-200 border-l-[3px] border-l-blue-500 bg-slate-50 dark:border-white/15 dark:border-l-blue-500 dark:bg-slate-800";
+      ? "mr-6 self-start rounded-r-[14px] border-l-[3px] border-amber-600 bg-amber-50 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200"
+      : "mr-6 self-start rounded-r-[14px] border-l-[3px] border-cyan-600 bg-slate-100 dark:border-cyan-400 dark:bg-white/[0.07]";
 
   return (
-    <div className={`whitespace-pre-wrap break-words border px-3 py-2 text-sm leading-relaxed ${estilo}`}>
+    <div className={`chat-mensaje whitespace-pre-wrap break-words px-3.5 py-2.5 text-[15px] leading-relaxed sm:text-sm ${estilo}`}>
       <span className="sr-only">{delVisitante ? "Tú: " : "Asistente: "}</span>
       <TextoSeguro texto={mensaje.texto} />
     </div>
@@ -121,72 +126,94 @@ export default function ChatPanel({ abierto, onCerrar }: { abierto: boolean; onC
     <div
       role="dialog"
       aria-label="Asistente de Iván"
-      className={`${abierto ? "flex" : "hidden"} fixed inset-0 z-[70] h-[100dvh] flex-col bg-white font-sans text-slate-800 dark:bg-slate-900 dark:text-slate-100 sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[560px] sm:max-h-[calc(100dvh-3rem)] sm:w-[380px] sm:rounded-r-xl sm:border sm:border-l-[3px] sm:border-slate-200 sm:border-l-blue-500 sm:shadow-[4px_4px_0px_rgb(29,78,216)] sm:dark:border-white/15 sm:dark:border-l-blue-500`}
+      className={`${abierto ? "flex" : "hidden"} chat-panel fixed inset-0 z-[70] h-[100dvh] flex-col font-sans text-slate-800 dark:text-slate-100 sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[580px] sm:max-h-[calc(100dvh-3rem)] sm:w-[384px] sm:rounded-r-[18px] sm:p-[2px]`}
     >
-      <div className="flex items-start justify-between gap-3 border-b border-slate-200 p-4 dark:border-white/15">
-        <div>
-          <h2 className="text-base font-bold text-slate-900 dark:text-white">Asistente de Iván</h2>
-          <p className="text-xs text-slate-600 dark:text-slate-400">Respondo con lo que hay en su portafolio y LinkedIn</p>
-          <button type="button" onClick={reiniciar} className={`${ESTILO_BOTON} mt-3`}>
-            Nueva conversación
-          </button>
-        </div>
-        <button
-          type="button"
-          onClick={onCerrar}
-          aria-label="Cerrar chat"
-          className="h-10 w-10 flex-shrink-0 border border-slate-300 text-slate-700 transition-colors hover:border-blue-500 dark:border-white/20 dark:text-slate-200"
-        >
-          ✕
-        </button>
-      </div>
-
-      <div ref={lista} role="log" aria-live="polite" className="flex flex-1 flex-col gap-3 overflow-y-auto overscroll-contain p-4">
-        <Burbuja mensaje={{ rol: "asistente", texto: BIENVENIDA }} />
-        {mensajes.map((mensaje, indice) => (
-          <Burbuja key={indice} mensaje={mensaje} />
-        ))}
-        {esperando && (
-          <p className="mr-8 animate-pulse self-start text-sm text-slate-600 motion-reduce:animate-none dark:text-slate-400">
-            Escribiendo…
-          </p>
-        )}
-        {mensajes.length === 0 && (
-          <div className="mt-auto flex flex-wrap gap-2.5 pt-2">
-            {SUGERENCIAS.map((sugerencia) => (
-              <button key={sugerencia} type="button" onClick={() => enviar(sugerencia)} className={ESTILO_BOTON}>
-                {sugerencia}
-              </button>
-            ))}
+      <div className="chat-fondo flex min-h-0 flex-1 flex-col overflow-hidden sm:rounded-r-2xl">
+        <header className="flex items-center gap-3 px-3.5 pb-3 pt-[max(0.875rem,env(safe-area-inset-top))]">
+          <AvatarAsistente className="h-12 w-12" />
+          <div className="min-w-0">
+            <h2 className="text-[17px] font-extrabold leading-tight text-slate-900 dark:text-white">Asistente de Iván</h2>
+            <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">En línea · Portafolio y LinkedIn</p>
           </div>
-        )}
-      </div>
+          <div className="ml-auto flex gap-2">
+            <button type="button" onClick={reiniciar} aria-label="Nueva conversación" title="Nueva conversación" className={ESTILO_ICONO}>
+              <IconoChat nombre="reiniciar" />
+            </button>
+            <button type="button" onClick={onCerrar} aria-label="Cerrar chat" title="Cerrar" className={ESTILO_ICONO}>
+              <IconoChat nombre="cerrar" />
+            </button>
+          </div>
+        </header>
+        <div className="chat-linea h-0.5 flex-shrink-0" aria-hidden="true" />
 
-      <form onSubmit={alEnviar} className="border-t border-slate-200 p-4 dark:border-white/15">
-        <textarea
-          ref={entrada}
-          value={texto}
-          onChange={(evento) => setTexto(evento.target.value)}
-          onKeyDown={alEscribir}
-          disabled={esperando}
-          maxLength={MAX_CARACTERES}
-          rows={2}
-          aria-label="Escribe tu pregunta"
-          placeholder="Escribe tu pregunta..."
-          className="w-full resize-none rounded-none border border-slate-300 bg-transparent px-3 py-2 text-base text-slate-900 placeholder:text-slate-500 focus:border-blue-500 focus:outline-none disabled:opacity-60 dark:border-white/20 dark:text-white dark:placeholder:text-slate-400 sm:text-sm"
-        />
-        <div className="mt-2 flex items-center justify-between gap-3">
-          <span className="text-[11px] leading-tight text-slate-600 dark:text-slate-400">
-            Responde con Gemini. No escribas datos personales.
-          </span>
-          <span className="ml-auto text-xs text-slate-600 dark:text-slate-400">
-            {texto.length > UMBRAL_CONTADOR ? `${texto.length}/${MAX_CARACTERES}` : ""}
-          </span>
-          <button type="submit" disabled={esperando || !texto.trim()} className={ESTILO_BOTON}>
-            Enviar
-          </button>
+        <div
+          ref={lista}
+          role="log"
+          aria-live="polite"
+          className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-3.5 py-4 [scrollbar-color:rgba(100,116,139,0.45)_transparent] [scrollbar-width:thin]"
+        >
+          <Burbuja mensaje={{ rol: "asistente", texto: BIENVENIDA }} />
+          {mensajes.map((mensaje, indice) => (
+            <Burbuja key={indice} mensaje={mensaje} />
+          ))}
+          {esperando && (
+            <p className="chat-mensaje flex items-center gap-1.5 self-start rounded-r-[14px] border-l-[3px] border-cyan-600 bg-slate-100 px-3.5 py-3.5 dark:border-cyan-400 dark:bg-white/[0.07]">
+              <span className="sr-only">Escribiendo…</span>
+              {[0, 1, 2].map((punto) => (
+                <span
+                  key={punto}
+                  aria-hidden="true"
+                  className="chat-punto h-2 w-2 rounded-full bg-cyan-600 dark:bg-cyan-300"
+                  style={{ animationDelay: `${punto * 0.15}s` }}
+                />
+              ))}
+            </p>
+          )}
+          {mensajes.length === 0 && (
+            <div className="mt-auto grid grid-cols-1 gap-2.5 pt-2 sm:grid-cols-2">
+              {SUGERENCIAS.map((sugerencia) => (
+                <button key={sugerencia} type="button" onClick={() => enviar(sugerencia)} className={ESTILO_SUGERENCIA}>
+                  {sugerencia}
+                  <IconoChat nombre="flecha" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
-      </form>
+
+        <form
+          onSubmit={alEnviar}
+          className="flex-shrink-0 border-t border-slate-200 px-3.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 dark:border-white/10"
+        >
+          <div className="flex items-end gap-2.5">
+            <textarea
+              ref={entrada}
+              value={texto}
+              onChange={(evento) => setTexto(evento.target.value)}
+              onKeyDown={alEscribir}
+              disabled={esperando}
+              maxLength={MAX_CARACTERES}
+              rows={1}
+              aria-label="Escribe tu pregunta"
+              placeholder="Escribe tu pregunta..."
+              className="max-h-28 min-h-[50px] min-w-0 flex-1 resize-none rounded-none border border-cyan-600/70 bg-white px-3 py-[13px] text-base leading-snug text-slate-900 [field-sizing:content] placeholder:text-slate-500 focus:border-cyan-600 focus:outline-none focus:ring-[3px] focus:ring-cyan-500/20 disabled:opacity-60 dark:border-cyan-300/60 dark:bg-white/5 dark:text-white dark:placeholder:text-slate-400 dark:focus:border-cyan-300 sm:text-sm"
+            />
+            <button
+              type="submit"
+              disabled={esperando || !texto.trim()}
+              aria-label="Enviar"
+              title="Enviar"
+              className="flex h-[50px] w-[50px] flex-shrink-0 items-center justify-center bg-gradient-to-br from-cyan-600 to-indigo-500 text-white transition-[filter,opacity,translate] duration-200 hover:brightness-110 active:translate-x-px active:translate-y-px disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              <IconoChat nombre="flecha" />
+            </button>
+          </div>
+          <div className="mt-2 flex items-center justify-between gap-3 text-[11px] leading-tight text-slate-600 dark:text-slate-400">
+            <span>Responde con Gemini. No escribas datos personales.</span>
+            <span className="flex-shrink-0">{texto.length > UMBRAL_CONTADOR ? `${texto.length}/${MAX_CARACTERES}` : ""}</span>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }
