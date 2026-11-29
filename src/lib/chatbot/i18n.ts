@@ -1,6 +1,15 @@
+import { useSyncExternalStore } from "react";
+
+export type Idioma = "es" | "en";
+
 const ES = {
+  idioma: "es" as Idioma,
   titulo: "Asistente de Iván",
-  subtitulo: "En línea · Portafolio y LinkedIn",
+  subtitulo: "Asistente IA · responde al instante",
+  lanzador: "Pregúntale a Iván",
+  whatsappFlotante: "Contactar por WhatsApp",
+  burbuja: "¿Buscas a alguien con Next.js + n8n? Pregúntame 👋",
+  cerrarBurbuja: "Cerrar aviso",
   nuevaConversacion: "Nueva conversación",
   cerrarChat: "Cerrar chat",
   cerrar: "Cerrar",
@@ -19,7 +28,7 @@ const ES = {
   etiquetaEntrada: "Escribe tu pregunta",
   marcador: "Escribe tu pregunta...",
   enviar: "Enviar",
-  pie: "Responde con Gemini. No escribas datos personales.",
+  pie: "Asistente con IA · puede equivocarse · Las conversaciones se guardan 90 días para mejorarlo",
   verProyecto: "Ver proyecto",
   demo: "Demo",
   whatsapp: "WhatsApp",
@@ -54,6 +63,76 @@ const ES = {
 
 export type Textos = typeof ES;
 
+const EN: Textos = {
+  idioma: "en",
+  titulo: "Iván's assistant",
+  subtitulo: "AI assistant · replies instantly",
+  lanzador: "Ask about Iván",
+  whatsappFlotante: "Contact on WhatsApp",
+  burbuja: "Looking for someone with Next.js + n8n? Ask me 👋",
+  cerrarBurbuja: "Dismiss",
+  nuevaConversacion: "New conversation",
+  cerrarChat: "Close chat",
+  cerrar: "Close",
+  prefijoVisitante: "You: ",
+  prefijoAsistente: "Assistant: ",
+  bienvenida: "Hi! Ask me about Iván's experience, projects or stack.",
+  preguntasIniciales: ["What's his stack?", "Where does he work?", "Tell me about IAsocial", "I want to hire him"],
+  preguntasSugeridas: "Suggested questions",
+  escribiendo: "Typing…",
+  nuevoMensaje: "New message",
+  etiquetaEntrada: "Type your question",
+  marcador: "Type your question...",
+  enviar: "Send",
+  pie: "AI assistant · it can be wrong · Conversations are stored for 90 days to improve it",
+  verProyecto: "View project",
+  demo: "Demo",
+  whatsapp: "WhatsApp",
+  email: "Email",
+  descargarCv: "Download CV",
+  dejarDatos: "Leave my details",
+  datosEnviados: "✓ Details sent",
+  contactoListo: (email: string) => `Done! Iván will write to you soon at ${email}`,
+  formulario: {
+    campos: { nombre: "Name", email: "Email", motivo: "How can Iván help you?" },
+    errores: {
+      nombre: "Enter your name (2 to 80 characters).",
+      email: "Enter a valid email.",
+      motivo: "Tell a bit more: between 10 and 500 characters.",
+    },
+    enviar: "Send my details",
+    enviando: "Sending…",
+    cancelar: "Cancel",
+    privacidad: "Your details are only used so Iván can reply to you.",
+    fallo: "Your details could not be sent. You can contact him directly:",
+  },
+  copiar: "Copy answer",
+  copiado: "Copied",
+  votoPositivo: "Helpful answer",
+  votoNegativo: "Unhelpful answer",
+  errores: {
+    limite: "Too many messages. Please try again in a few minutes.",
+    region: "The assistant isn't available in your region. You can contact Iván directly.",
+    noDisponible: "The assistant is unavailable right now.",
+  },
+};
+
+export const TEXTOS: Record<Idioma, Textos> = { es: ES, en: EN };
+
+export function idiomaDe(lenguaje: string | undefined): Idioma {
+  return lenguaje?.toLowerCase().startsWith("en") ? "en" : "es";
+}
+
+function suscribir(avisar: () => void) {
+  window.addEventListener("languagechange", avisar);
+  return () => window.removeEventListener("languagechange", avisar);
+}
+
 export function useTextos(): Textos {
-  return ES;
+  const idioma = useSyncExternalStore<Idioma>(
+    suscribir,
+    () => idiomaDe(navigator.language),
+    () => "es"
+  );
+  return TEXTOS[idioma];
 }

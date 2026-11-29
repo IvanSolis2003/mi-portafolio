@@ -18,7 +18,8 @@ export type Voto = 1 | -1;
 const CLAVE_SESION = "chat-ivan:sesion";
 const CLAVE_MENSAJES = "chat-ivan:mensajes";
 const CLAVE_VOTOS = "chat-ivan:votos";
-const CLAVE_CONTACTO = "chat-ivan:contacto";
+
+export type Marca = "contacto" | "abierto" | "burbuja";
 
 function leer(clave: string): string | null {
   try {
@@ -64,12 +65,12 @@ export function guardarMensajes(mensajes: Mensaje[]) {
   guardar(CLAVE_MENSAJES, JSON.stringify(mensajes));
 }
 
-export function leerContactoEnviado(): boolean {
-  return leer(CLAVE_CONTACTO) === "1";
+export function leerMarca(marca: Marca): boolean {
+  return leer(`chat-ivan:${marca}`) === "1";
 }
 
-export function marcarContactoEnviado() {
-  guardar(CLAVE_CONTACTO, "1");
+export function marcar(marca: Marca) {
+  guardar(`chat-ivan:${marca}`, "1");
 }
 
 export function leerVotos():Record<string, Voto> {

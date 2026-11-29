@@ -21,7 +21,7 @@ interface Props {
   onVotar?: (messageId: string, rating: Voto) => void;
   onTerminarEscritura?: () => void;
   onSugerencia?: (pregunta: string) => void;
-  onVerProyecto?: () => void;
+  onVerProyecto?: (slug: string) => void;
 }
 
 export default function MensajeAsistente({
@@ -72,7 +72,7 @@ export default function MensajeAsistente({
           )}
           {proyectos.map((proyecto) => (
             <div key={proyecto.slug} className="chat-mensaje">
-              <TarjetaProyectoChat proyecto={proyecto} onVer={onVerProyecto} />
+              <TarjetaProyectoChat proyecto={proyecto} onVer={() => onVerProyecto(proyecto.slug)} />
             </div>
           ))}
           {ofreceContacto && (

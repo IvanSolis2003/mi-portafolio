@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, KeyboardEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { registrarEvento } from "@/lib/chatbot/analitica";
 import { enviarVoto, pedirRespuesta } from "@/lib/chatbot/cliente";
 import { useTextos } from "@/lib/chatbot/i18n";
 import {
@@ -9,10 +10,10 @@ import {
   crearSesion,
   guardarMensajes,
   guardarVotos,
-  leerContactoEnviado,
+  leerMarca,
   leerMensajes,
   leerVotos,
-  marcarContactoEnviado,
+  marcar,
   obtenerSesion,
 } from "@/lib/chatbot/sesion";
 import { MAX_CARACTERES } from "@/lib/chatbot/validacion";
@@ -37,7 +38,7 @@ export default function ChatPanel({ abierto, onCerrar }: { abierto: boolean; onC
   const [esperando, setEsperando] = useState(false);
   const [animando, setAnimando] = useState<Mensaje | null>(null);
   const [conFormulario, setConFormulario] = useState(false);
-  const [contactoEnviado, setContactoEnviado] = useState(leerContactoEnviado);
+  const [contactoEnviado, setContactoEnviado] = useState(() => leerMarca("contacto"));
   const sesion = useRef<string | null>(null);
   const peticion = useRef<AbortController | null>(null);
   const entrada = useRef<HTMLTextAreaElement>(null);
@@ -80,6 +81,7 @@ export default function ChatPanel({ abierto, onCerrar }: { abierto: boolean; onC
     setMensajes((previos) => [...previos, { rol: "visitante", texto: message }]);
     setTexto("");
     setEsperando(true);
+    registrarEvento("chat_message_sent");
 
     const respuesta = await pedirRespuesta(message, sesion.current, controlador.signal);
 
@@ -97,7 +99,8 @@ export default function ChatPanel({ abierto, onCerrar }: { abierto: boolean; onC
   }
 
   function alEnviarContacto(email: string) {
-    marcarContactoEnviado();
+    marcar("contacto");
+    registrarEvento("chat_contact_submitted");
     setContactoEnviado(true);
     setConFormulario(false);
     seguirFinal();
@@ -114,6 +117,7 @@ export default function ChatPanel({ abierto, onCerrar }: { abierto: boolean; onC
     if (votos[messageId]) return;
     setVotos((previos) => ({ ...previos, [messageId]: rating }));
     enviarVoto(messageId, rating);
+    registrarEvento("chat_feedback", { rating });
   }
 
   function reiniciar() {
@@ -128,7 +132,8 @@ export default function ChatPanel({ abierto, onCerrar }: { abierto: boolean; onC
     entrada.current?.focus();
   }
 
-  function alVerProyecto() {
+  function alVerProyecto(proyecto: string) {
+    registrarEvento("chat_project_card_click", { proyecto });
     if (window.matchMedia(CONSULTA_MOVIL).matches) onCerrar();
   }
 
@@ -149,6 +154,7 @@ export default function ChatPanel({ abierto, onCerrar }: { abierto: boolean; onC
       ref={panel}
       role="dialog"
       aria-label={textos.titulo}
+      lang={textos.idioma}
       tabIndex={-1}
       className={`${abierto ? "flex" : "hidden"} chat-panel fixed inset-x-0 top-[var(--chat-arriba,0px)] z-[70] h-[var(--chat-alto,100dvh)] flex-col font-sans text-slate-800 outline-none dark:text-slate-100 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:top-auto sm:h-[580px] sm:max-h-[calc(100dvh-3rem)] sm:w-[384px] sm:rounded-r-[18px] sm:p-[2px]`}
     >
