@@ -1,5 +1,12 @@
 import { crearLimitador, REGLAS_CHAT } from "@/lib/chatbot/limite";
-import { ERROR_LIMITE, ERROR_NO_DISPONIBLE, ERROR_ORIGEN, ERROR_SOLICITUD } from "@/lib/chatbot/mensajes";
+import {
+  ERROR_LIMITE,
+  ERROR_NO_DISPONIBLE,
+  ERROR_ORIGEN,
+  ERROR_REGION,
+  ERROR_SOLICITUD,
+} from "@/lib/chatbot/mensajes";
+import { regionDisponible } from "@/lib/chatbot/region";
 import { validarSolicitud } from "@/lib/chatbot/validacion";
 
 export const runtime = "nodejs";
@@ -29,6 +36,7 @@ function ipDe(request: Request): string {
 
 export async function POST(request: Request) {
   if (!origenPermitido(request)) return responderError(ERROR_ORIGEN, 403);
+  if (!regionDisponible(request)) return responderError(ERROR_REGION, 451);
 
   const solicitud = validarSolicitud(await request.json().catch(() => null));
   if (!solicitud) return responderError(ERROR_SOLICITUD, 400);

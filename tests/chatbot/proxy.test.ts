@@ -64,6 +64,26 @@ test("en producción exige el origen configurado", async (t) => {
   assert.equal((await POST(solicitud(valido))).status, 403);
 });
 
+test("bloquea el EEE, Suiza y Reino Unido sin llamar a n8n", async (t) => {
+  const espia = preparar(t, async () => Response.json({ reply: "x" }));
+
+  for (const pais of ["DE", "ES", "fr", "NO", "IS", "LI", "CH", "GB", "RE"]) {
+    const res = await POST(solicitud(valido, { "x-vercel-ip-country": pais }));
+    assert.equal(res.status, 451, pais);
+    assert.ok((await res.text()).includes("ivan.solis20.m@gmail.com"));
+  }
+  assert.equal(espia.mock.callCount(), 0);
+});
+
+test("permite el resto de los países y las solicitudes sin país", async (t) => {
+  preparar(t, async () => Response.json({ reply: "x" }));
+
+  for (const pais of ["CL", "AR", "US", "MX", "BR"]) {
+    assert.equal((await POST(solicitud(valido, { "x-vercel-ip-country": pais }))).status, 200, pais);
+  }
+  assert.equal((await POST(solicitud(valido))).status, 200);
+});
+
 test("responde 429 al cuarto mensaje seguido de la misma IP", async (t) => {
   preparar(t, async () => Response.json({ reply: "x" }));
   const estados: number[] = [];
