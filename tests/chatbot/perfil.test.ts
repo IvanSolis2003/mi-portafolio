@@ -12,6 +12,7 @@ test("arma el perfil con el sitio, LinkedIn y la información adicional", async 
     assert.ok(perfil.includes(esperado), esperado);
   }
   for (const proyecto of PROJECTS) assert.ok(perfil.includes(proyecto.title), proyecto.title);
+  assert.ok(perfil.includes("Formulario de contacto: https://dev.iasmtech.com/#contacto"));
   assert.ok(!perfil.includes("TODO"));
   assert.ok(perfil.indexOf("## Portafolio") < perfil.indexOf("# LinkedIn de"));
   assert.ok(perfil.indexOf("# LinkedIn de") < perfil.indexOf("# Información adicional"));

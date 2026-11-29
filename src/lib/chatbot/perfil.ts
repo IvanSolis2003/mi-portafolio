@@ -109,6 +109,7 @@ async function seccionPortafolio(): Promise<string> {
       `- GitHub: ${CONTACTO.github}`,
       `- LinkedIn: ${CONTACTO.linkedin}`,
       `- Sitio: ${SITIO}`,
+      `- Formulario de contacto: ${SITIO}/#contacto`,
     ].join("\n"),
   ].join("\n\n");
 }
