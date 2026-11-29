@@ -4,8 +4,10 @@ import { crearSonido } from "./sonido";
 export const GOLPES_PARA_ROMPER = 3;
 
 const GRIETA_MS = 300;
-const PISTA_INICIAL_MS = 5000;
-const PISTA_TRAS_GOLPE_MS = 2500;
+const BLANCO_APARECE_MS = 700;
+const BLANCO_ONDA_MS = 1800;
+const BLANCO_RADIO = 46;
+const BLANCO_COLOR = "#fb7185";
 const ANCHO_MOVIL = 640;
 
 interface Pieza {
@@ -42,7 +44,8 @@ export function crearVidrio(lienzo: HTMLCanvasElement, { alRomper, alTerminar }:
 
   const sonido = crearSonido();
   const puntero = { x: 0, y: 0, vistoX: 0, vistoY: 0, activo: false };
-  const ultimoGolpe = { x: 0, y: 0, momento: performance.now() };
+  const creado = performance.now();
+  const ultimoGolpe = { x: 0, y: 0, momento: creado };
   const marcas: Punto[][][] = [];
   let ancho = 0;
   let alto = 0;
@@ -220,22 +223,48 @@ export function crearVidrio(lienzo: HTMLCanvasElement, { alRomper, alTerminar }:
     ctx.fillRect(0, 0, ancho, alto);
   }
 
-  function dibujarPista(ahora: number) {
-    const golpeado = marcas.length > 0;
-    const espera = golpeado ? PISTA_TRAS_GOLPE_MS : PISTA_INICIAL_MS;
-    const quieto = ahora - ultimoGolpe.momento - espera;
-    if (quieto < 0) return;
-    const x = golpeado ? ultimoGolpe.x : ancho / 2;
-    const y = golpeado ? ultimoGolpe.y : alto / 2;
-    for (const desfase of [0, 300]) {
-      const onda = ((quieto + desfase) % 2200) / 1000;
-      if (onda >= 1) continue;
-      ctx.strokeStyle = `rgba(186,230,253,${0.65 * (1 - onda)})`;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.arc(x, y, 8 + onda * 52, 0, Math.PI * 2);
-      ctx.stroke();
+  function trazarArco(radio: number, color: string, grosor: number, desde = 0, hasta = Math.PI * 2) {
+    ctx.beginPath();
+    ctx.arc(0, 0, radio, desde, hasta);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = grosor;
+    ctx.stroke();
+  }
+
+  function rellenarDisco(radio: number, color: string) {
+    ctx.beginPath();
+    ctx.arc(0, 0, radio, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function dibujarBlanco(ahora: number) {
+    const golpes = marcas.length;
+    const aparicion = Math.max(0, Math.min(1, (ahora - creado) / BLANCO_APARECE_MS));
+    const latido = 1 + Math.sin(ahora / 260) * 0.06;
+    const radio = BLANCO_RADIO * latido * (golpes ? 0.75 : 1) * (2 - aparicion);
+
+    ctx.save();
+    ctx.translate(golpes ? ultimoGolpe.x : ancho / 2, golpes ? ultimoGolpe.y : alto / 2);
+    ctx.globalAlpha = aparicion;
+    for (const desfase of [0, BLANCO_ONDA_MS / 2]) {
+      const onda = ((ahora + desfase) % BLANCO_ONDA_MS) / BLANCO_ONDA_MS;
+      trazarArco(radio + onda * 62, `rgba(186,230,253,${0.6 * (1 - onda)})`, 2);
     }
+    rellenarDisco(radio + 6, "rgba(6,14,30,0.45)");
+    ctx.shadowColor = BLANCO_COLOR;
+    ctx.shadowBlur = 18;
+    trazarArco(radio, "rgba(255,255,255,0.95)", 3);
+    trazarArco(radio * 0.64, BLANCO_COLOR, radio * 0.16);
+    trazarArco(radio * 0.32, "rgba(255,255,255,0.95)", 3);
+    rellenarDisco(radio * 0.13, BLANCO_COLOR);
+    ctx.shadowBlur = 0;
+    for (let i = 0; golpes && i < GOLPES_PARA_ROMPER; i++) {
+      const tramo = (Math.PI * 2) / GOLPES_PARA_ROMPER;
+      const desde = -Math.PI / 2 + tramo * i + 0.16;
+      trazarArco(radio + 12, i < golpes ? "#67e8f9" : "rgba(255,255,255,0.28)", 4, desde, desde + tramo - 0.32);
+    }
+    ctx.restore();
   }
 
   function sacudir(fuerza: number) {
@@ -299,7 +328,7 @@ export function crearVidrio(lienzo: HTMLCanvasElement, { alRomper, alTerminar }:
       dibujarLuz();
       dibujarDestello(ahora);
       dibujarMarcas();
-      dibujarPista(ahora);
+      dibujarBlanco(ahora);
     } else if (ahora - inicioRotura < GRIETA_MS) {
       const avance = Math.max(0, ahora - inicioRotura) / GRIETA_MS;
       sacudir((1 - avance) * 14);
