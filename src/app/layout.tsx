@@ -5,6 +5,8 @@ import { ThemeProvider } from 'next-themes';
 import Script from 'next/script';
 import ScrollProgress from 'src/components/ScrollProgress';
 import ChatWidget from 'src/components/chatbot/ChatWidget';
+import PantallaVidrio from 'src/components/vidrio/PantallaVidrio';
+import { SCRIPT_ACTIVACION } from 'src/lib/vidrio/activacion';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://dev.iasmtech.com'),
@@ -61,6 +63,8 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personaJsonLd) }}
         />
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_ACTIVACION }} />
+        <PantallaVidrio />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <ScrollProgress />
           {children}
