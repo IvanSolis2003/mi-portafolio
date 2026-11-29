@@ -16,7 +16,7 @@ function Fragmento({ segmento }: { segmento: Segmento }) {
         href={segmento.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="break-all font-semibold text-blue-700 underline dark:text-blue-300"
+        className="font-bold text-cyan-800 underline [overflow-wrap:anywhere] dark:text-cyan-300"
       >
         {segmento.valor}
       </a>
