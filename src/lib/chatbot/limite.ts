@@ -8,6 +8,10 @@ export const REGLAS_CHAT: Regla[] = [
   { maximo: 20, ventanaMs: 3_600_000 },
 ];
 
+export const REGLAS_CONTACTO: Regla[] = [{ maximo: 3, ventanaMs: 3_600_000 }];
+
+export const REGLAS_VOTO: Regla[] = [{ maximo: 30, ventanaMs: 3_600_000 }];
+
 const CLAVES_ANTES_DE_LIMPIAR = 500;
 
 export function crearLimitador(reglas: Regla[]) {

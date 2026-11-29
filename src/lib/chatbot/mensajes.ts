@@ -7,5 +7,6 @@ export const ERROR_REGION =
 
 export const ERROR_LIMITE = "Has enviado muchos mensajes. Intenta de nuevo en un rato.";
 
-export const ERROR_NO_DISPONIBLE =
-  "El asistente no está disponible en este momento. Puedes escribirle a Iván a ivan.solis20.m@gmail.com";
+export const ERROR_NO_DISPONIBLE = "unavailable";
+
+export const ERROR_CONTACTO = "Datos de contacto inválidos";
