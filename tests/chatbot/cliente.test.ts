@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { pedirRespuesta } from "@/lib/chatbot/cliente";
+import { enviarContacto, pedirRespuesta } from "@/lib/chatbot/cliente";
 
 const senal = new AbortController().signal;
 
@@ -33,7 +33,25 @@ test("convierte la respuesta del proxy en un mensaje", async (t) => {
   });
 });
 
-test("un fallo de red o una respuesta vacía quedan como no disponible", async (t) => {
+test("el contacto informa si el envío funcionó e incluye la trampa", async (t) => {
+  const datos = { nombre: "Ana", email: "ana@ejemplo.cl", motivo: "Necesito un sitio", sessionId: "", website: "" };
+  const espia = t.mock.method(globalThis, "fetch", async () => Response.json({ ok: true }));
+
+  assert.equal(await enviarContacto(datos), true);
+  const [ruta, opciones] = espia.mock.calls[0].arguments as unknown as [string, RequestInit];
+  assert.equal(ruta, "/api/chat/contact");
+  assert.deepEqual(JSON.parse(opciones.body as string), datos);
+  t.mock.restoreAll();
+
+  t.mock.method(globalThis, "fetch", async () => new Response("{}", { status: 503 }));
+  assert.equal(await enviarContacto(datos), false);
+  t.mock.restoreAll();
+
+  t.mock.method(globalThis, "fetch", async () => Promise.reject(new TypeError("sin red")));
+  assert.equal(await enviarContacto(datos), false);
+});
+
+test("un fallo de red o una respuesta vacía quedan como no disponible",async (t) => {
   t.mock.method(globalThis, "fetch", async () => Promise.reject(new TypeError("sin red")));
   assert.equal((await pedirRespuesta("hola", "test-12345678", senal)).error, "noDisponible");
   t.mock.restoreAll();

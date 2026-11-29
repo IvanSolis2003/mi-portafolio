@@ -10,4 +10,7 @@ export const BOTON_WHATSAPP = `${BOTON} border-emerald-600 text-emerald-800 shad
 export const SUGERENCIA =
   "group flex items-center justify-between gap-2 border border-indigo-300 bg-indigo-50/70 text-left font-bold text-indigo-900 outline-offset-2 transition-[border-color,background-color,translate] duration-200 hover:border-cyan-600 hover:bg-cyan-50 active:translate-x-px active:translate-y-px dark:border-cyan-300/35 dark:bg-white/5 dark:text-sky-100 dark:hover:border-cyan-300 dark:hover:bg-cyan-300/10";
 
-export const BURBUJA = "chat-mensaje break-words px-3.5 py-2.5 text-[15px] leading-relaxed sm:text-sm";
+export const CAMPO =
+  "w-full resize-none rounded-none border border-slate-400 bg-white px-3 py-2.5 text-base text-slate-900 focus:border-cyan-600 focus:outline-none focus:ring-[3px] focus:ring-cyan-500/30 disabled:opacity-60 aria-[invalid=true]:border-red-600 dark:border-white/30 dark:bg-slate-900/70 dark:text-white dark:focus:border-cyan-300 dark:aria-[invalid=true]:border-red-400 sm:text-sm";
+
+export const BURBUJA ="chat-mensaje break-words px-3.5 py-2.5 text-[15px] leading-relaxed sm:text-sm";

@@ -13,10 +13,11 @@ import { useEscritura } from "./useEscritura";
 
 interface Props {
   mensaje: Mensaje;
-  indice?: number;
   animar?: boolean;
   esUltimo?: boolean;
   voto?: Voto;
+  contactoEnviado?: boolean;
+  onDejarDatos?: () => void;
   onVotar?: (messageId: string, rating: Voto) => void;
   onTerminarEscritura?: () => void;
   onSugerencia?: (pregunta: string) => void;
@@ -25,17 +26,22 @@ interface Props {
 
 export default function MensajeAsistente({
   mensaje,
-  indice,
   animar = false,
   esUltimo = false,
   voto,
+  contactoEnviado,
+  onDejarDatos,
   onVotar = () => {},
   onTerminarEscritura = () => {},
   onSugerencia = () => {},
   onVerProyecto = () => {},
 }: Props) {
   const textos = useTextos();
-  const completo = mensaje.error ? textos.errores[mensaje.error] : mensaje.texto;
+  const completo = mensaje.enviadoA
+    ? textos.contactoListo(mensaje.enviadoA)
+    : mensaje.error
+      ? textos.errores[mensaje.error]
+      : mensaje.texto;
   const visible = useEscritura(completo, animar, onTerminarEscritura);
   const proyectos = PROJECTS.filter((proyecto) => mensaje.proyectos?.includes(proyecto.slug));
   const ofreceContacto = mensaje.accion === "contact" || Boolean(mensaje.error);
@@ -43,7 +49,7 @@ export default function MensajeAsistente({
   const { messageId } = mensaje;
 
   return (
-    <div data-indice={indice} className="group mr-6 flex flex-col gap-2.5">
+    <div data-respuesta={messageId || mensaje.error ? "" : undefined} className="group mr-6 flex flex-col gap-2.5">
       <div
         onClick={animar ? onTerminarEscritura : undefined}
         className={`${BURBUJA} self-start rounded-r-[14px] border-l-[3px] ${
@@ -71,7 +77,10 @@ export default function MensajeAsistente({
           ))}
           {ofreceContacto && (
             <div className="chat-mensaje flex flex-wrap gap-2.5">
-              <BotonesContacto />
+              <BotonesContacto
+                enviado={contactoEnviado}
+                onDejarDatos={mensaje.accion === "contact" ? onDejarDatos : undefined}
+              />
             </div>
           )}
           {mensaje.accion === "cv" && (

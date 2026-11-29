@@ -10,6 +10,7 @@ export interface Mensaje {
   proyectos?: string[];
   sugerencias?: string[];
   accion?: Accion;
+  enviadoA?: string;
 }
 
 export type Voto = 1 | -1;
@@ -17,6 +18,7 @@ export type Voto = 1 | -1;
 const CLAVE_SESION = "chat-ivan:sesion";
 const CLAVE_MENSAJES = "chat-ivan:mensajes";
 const CLAVE_VOTOS = "chat-ivan:votos";
+const CLAVE_CONTACTO = "chat-ivan:contacto";
 
 function leer(clave: string): string | null {
   try {
@@ -62,7 +64,15 @@ export function guardarMensajes(mensajes: Mensaje[]) {
   guardar(CLAVE_MENSAJES, JSON.stringify(mensajes));
 }
 
-export function leerVotos(): Record<string, Voto> {
+export function leerContactoEnviado(): boolean {
+  return leer(CLAVE_CONTACTO) === "1";
+}
+
+export function marcarContactoEnviado() {
+  guardar(CLAVE_CONTACTO, "1");
+}
+
+export function leerVotos():Record<string, Voto> {
   try {
     const datos: unknown = JSON.parse(leer(CLAVE_VOTOS) ?? "{}");
     return datos && typeof datos === "object" ? (datos as Record<string, Voto>) : {};

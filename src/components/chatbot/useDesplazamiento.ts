@@ -1,31 +1,33 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-type Modo = { tipo: "final" } | { tipo: "inicio"; indice: number } | { tipo: "libre" };
+type Modo = "final" | "respuesta" | "libre";
 
 const MARGEN_FINAL = 48;
 const MARGEN_SUPERIOR = 12;
 const ASOMO_VISIBLE = 40;
 
-function buscarMensaje(lista: HTMLElement, indice: number) {
-  return lista.querySelector<HTMLElement>(`[data-indice="${indice}"]`);
+function ultimaRespuesta(lista: HTMLElement) {
+  return Array.from(lista.querySelectorAll<HTMLElement>("[data-respuesta]")).at(-1);
 }
 
 export function useDesplazamiento() {
   const lista = useRef<HTMLDivElement>(null);
   const contenido = useRef<HTMLDivElement>(null);
-  const modo = useRef<Modo>({ tipo: "final" });
+  const modo = useRef<Modo>("final");
   const esperado = useRef(0);
-  const [pendiente, setPendiente] = useState<number | null>(null);
+  const [pendiente, setPendiente] = useState(false);
 
   const ajustar = useCallback(() => {
     const elemento = lista.current;
-    const actual = modo.current;
-    if (!elemento || actual.tipo === "libre") return;
-    if (actual.tipo === "final") {
+    if (!elemento || modo.current === "libre") return;
+    const enfocado = document.activeElement;
+    if (enfocado && elemento.contains(enfocado) && enfocado.matches("input, textarea")) {
+      enfocado.scrollIntoView({ block: "nearest" });
+    } else if (modo.current === "final") {
       elemento.scrollTop = elemento.scrollHeight;
     } else {
-      const mensaje = buscarMensaje(elemento, actual.indice);
-      if (mensaje) elemento.scrollTop = mensaje.offsetTop - MARGEN_SUPERIOR;
+      const respuesta = ultimaRespuesta(elemento);
+      if (respuesta) elemento.scrollTop = respuesta.offsetTop - MARGEN_SUPERIOR;
     }
     esperado.current = elemento.scrollTop;
   }, []);
@@ -42,29 +44,29 @@ export function useDesplazamiento() {
     if (!elemento || Math.abs(elemento.scrollTop - esperado.current) <= 2) return;
     esperado.current = elemento.scrollTop;
     const alFinal = elemento.scrollHeight - elemento.scrollTop - elemento.clientHeight <= MARGEN_FINAL;
-    modo.current = alFinal ? { tipo: "final" } : { tipo: "libre" };
-    if (pendiente === null) return;
-    const mensaje = buscarMensaje(elemento, pendiente);
-    if (alFinal || (mensaje && elemento.scrollTop + elemento.clientHeight > mensaje.offsetTop + ASOMO_VISIBLE)) {
-      setPendiente(null);
+    modo.current = alFinal ? "final" : "libre";
+    if (!pendiente) return;
+    const respuesta = ultimaRespuesta(elemento);
+    if (alFinal || (respuesta && elemento.scrollTop + elemento.clientHeight > respuesta.offsetTop + ASOMO_VISIBLE)) {
+      setPendiente(false);
     }
   }
 
   function seguirFinal() {
-    modo.current = { tipo: "final" };
-    setPendiente(null);
+    modo.current = "final";
+    setPendiente(false);
   }
 
-  function anclar(indice: number) {
-    if (modo.current.tipo === "libre") setPendiente(indice);
-    else modo.current = { tipo: "inicio", indice };
+  function anclar() {
+    if (modo.current === "libre") setPendiente(true);
+    else modo.current = "respuesta";
   }
 
-  function irA(indice: number) {
-    modo.current = { tipo: "inicio", indice };
-    setPendiente(null);
+  function irARespuesta() {
+    modo.current = "respuesta";
+    setPendiente(false);
     ajustar();
   }
 
-  return { lista, contenido, pendiente, ajustar, alDesplazar, seguirFinal, anclar, irA };
+  return { lista, contenido, pendiente, ajustar, alDesplazar, seguirFinal, anclar, irARespuesta };
 }

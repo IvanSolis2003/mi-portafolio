@@ -9,13 +9,16 @@ import {
   crearSesion,
   guardarMensajes,
   guardarVotos,
+  leerContactoEnviado,
   leerMensajes,
   leerVotos,
+  marcarContactoEnviado,
   obtenerSesion,
 } from "@/lib/chatbot/sesion";
 import { MAX_CARACTERES } from "@/lib/chatbot/validacion";
 import AvatarAsistente from "./AvatarAsistente";
 import { BURBUJA, SUGERENCIA } from "./estilos";
+import FormularioContacto from "./FormularioContacto";
 import IconoChat from "./IconoChat";
 import MensajeAsistente from "./MensajeAsistente";
 import { useDesplazamiento } from "./useDesplazamiento";
@@ -32,12 +35,14 @@ export default function ChatPanel({ abierto, onCerrar }: { abierto: boolean; onC
   const [votos, setVotos] = useState(leerVotos);
   const [texto, setTexto] = useState("");
   const [esperando, setEsperando] = useState(false);
-  const [animando, setAnimando] = useState<number | null>(null);
+  const [animando, setAnimando] = useState<Mensaje | null>(null);
+  const [conFormulario, setConFormulario] = useState(false);
+  const [contactoEnviado, setContactoEnviado] = useState(leerContactoEnviado);
   const sesion = useRef<string | null>(null);
   const peticion = useRef<AbortController | null>(null);
   const entrada = useRef<HTMLTextAreaElement>(null);
   const panel = useRef<HTMLDivElement>(null);
-  const { lista, contenido, pendiente, ajustar, alDesplazar, seguirFinal, anclar, irA } = useDesplazamiento();
+  const { lista, contenido, pendiente, ajustar, alDesplazar, seguirFinal, anclar, irARespuesta } = useDesplazamiento();
 
   useEffect(() => guardarMensajes(mensajes), [mensajes]);
 
@@ -67,11 +72,11 @@ export default function ChatPanel({ abierto, onCerrar }: { abierto: boolean; onC
     if (!message || esperando) return;
 
     const controlador = new AbortController();
-    const indiceRespuesta = mensajes.length + 1;
     peticion.current = controlador;
     sesion.current ??= obtenerSesion();
     seguirFinal();
     setAnimando(null);
+    setConFormulario(false);
     setMensajes((previos) => [...previos, { rol: "visitante", texto: message }]);
     setTexto("");
     setEsperando(true);
@@ -79,11 +84,30 @@ export default function ChatPanel({ abierto, onCerrar }: { abierto: boolean; onC
     const respuesta = await pedirRespuesta(message, sesion.current, controlador.signal);
 
     if (controlador.signal.aborted) return;
-    anclar(indiceRespuesta);
+    anclar();
     const sinAnimacion = respuesta.error || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setAnimando(sinAnimacion ? null : indiceRespuesta);
+    setAnimando(sinAnimacion ? null : respuesta);
     setMensajes((previos) => [...previos, respuesta]);
     setEsperando(false);
+  }
+
+  function abrirFormulario() {
+    if (esperando) return;
+    setConFormulario(true);
+  }
+
+  function alEnviarContacto(email: string) {
+    marcarContactoEnviado();
+    setContactoEnviado(true);
+    setConFormulario(false);
+    seguirFinal();
+    setMensajes((previos) => [...previos, { rol: "asistente", texto: "", enviadoA: email }]);
+  }
+
+  function cancelarFormulario() {
+    setConFormulario(false);
+    seguirFinal();
+    entrada.current?.focus();
   }
 
   function votar(messageId: string, rating: Voto) {
@@ -100,6 +124,7 @@ export default function ChatPanel({ abierto, onCerrar }: { abierto: boolean; onC
     setTexto("");
     setEsperando(false);
     setAnimando(null);
+    setConFormulario(false);
     entrada.current?.focus();
   }
 
@@ -159,7 +184,6 @@ export default function ChatPanel({ abierto, onCerrar }: { abierto: boolean; onC
                 mensaje.rol === "visitante" ? (
                   <div
                     key={indice}
-                    data-indice={indice}
                     className={`${BURBUJA} ml-8 self-end whitespace-pre-wrap rounded-l-[14px] bg-gradient-to-r from-blue-600 to-violet-600 font-semibold text-white [overflow-wrap:anywhere]`}
                   >
                     <span className="sr-only">{textos.prefijoVisitante}</span>
@@ -169,10 +193,11 @@ export default function ChatPanel({ abierto, onCerrar }: { abierto: boolean; onC
                   <MensajeAsistente
                     key={indice}
                     mensaje={mensaje}
-                    indice={indice}
-                    animar={animando === indice}
-                    esUltimo={indice === mensajes.length - 1}
+                    animar={animando === mensaje}
+                    esUltimo={indice === mensajes.length - 1 && !conFormulario}
                     voto={mensaje.messageId ? votos[mensaje.messageId] : undefined}
+                    contactoEnviado={contactoEnviado}
+                    onDejarDatos={abrirFormulario}
                     onVotar={votar}
                     onTerminarEscritura={() => setAnimando(null)}
                     onSugerencia={enviar}
@@ -180,6 +205,7 @@ export default function ChatPanel({ abierto, onCerrar }: { abierto: boolean; onC
                   />
                 )
               )}
+              {conFormulario && <FormularioContacto onEnviado={alEnviarContacto} onCancelar={cancelarFormulario} />}
               {esperando && (
                 <p className="chat-mensaje flex items-center gap-1.5 self-start rounded-r-[14px] border-l-[3px] border-cyan-600 bg-slate-100 px-3.5 py-3.5 dark:border-cyan-400 dark:bg-white/[0.07]">
                   <span className="sr-only">{textos.escribiendo}</span>
@@ -210,10 +236,10 @@ export default function ChatPanel({ abierto, onCerrar }: { abierto: boolean; onC
               )}
             </div>
           </div>
-          {pendiente !== null && (
+          {pendiente && (
             <button
               type="button"
-              onClick={() => irA(pendiente)}
+              onClick={irARespuesta}
               className="chat-mensaje absolute bottom-3 left-1/2 flex min-h-10 -translate-x-1/2 items-center gap-1.5 whitespace-nowrap bg-gradient-to-br from-cyan-700 to-indigo-600 px-4 text-xs font-bold text-white shadow-lg"
             >
               <IconoChat nombre="abajo" className="h-4 w-4" />

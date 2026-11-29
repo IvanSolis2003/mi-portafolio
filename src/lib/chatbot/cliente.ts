@@ -1,5 +1,6 @@
 import { normalizarRespuesta } from "./respuesta";
 import type { CodigoError, Mensaje, Voto } from "./sesion";
+import type { Contacto } from "./validacion";
 
 const ERRORES_POR_ESTADO: Record<number, CodigoError> = { 429: "limite", 451: "region" };
 
@@ -33,6 +34,14 @@ export async function pedirRespuesta(message: string, sessionId: string, signal:
     };
   } catch {
     return fallo("noDisponible");
+  }
+}
+
+export async function enviarContacto(contacto: Contacto & { website: string }): Promise<boolean> {
+  try {
+    return (await enviarJson("/api/chat/contact", contacto)).ok;
+  } catch {
+    return false;
   }
 }
 
