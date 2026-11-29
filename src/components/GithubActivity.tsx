@@ -78,15 +78,17 @@ export default function GithubActivity({ username = "IvanSolis2003" }: { usernam
       </div>
 
       <div className="text-slate-700 dark:text-slate-300 min-h-[140px]">
-        <GitHubCalendar
-          username={username}
-          colorScheme={colorScheme}
-          theme={calendarTheme}
-          fontSize={12}
-          blockSize={11}
-          blockMargin={4}
-          errorMessage="No se pudo cargar la actividad de GitHub. Revisa el perfil directamente."
-        />
+        {mounted && (
+          <GitHubCalendar
+            username={username}
+            colorScheme={colorScheme}
+            theme={calendarTheme}
+            fontSize={12}
+            blockSize={11}
+            blockMargin={4}
+            errorMessage="No se pudo cargar la actividad de GitHub. Revisa el perfil directamente."
+          />
+        )}
       </div>
     </div>
     </>
