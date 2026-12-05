@@ -27,7 +27,9 @@ function habilidad(item: SkillItem): string {
   return contexto ? `${nombreDe(item)} (${contexto})` : nombreDe(item);
 }
 
-async function leerContenido(archivo: "linkedin.md" | "extra.md"): Promise<string> {
+const CONTENIDOS = ["linkedin.md", "asistente.md", "n8n.md", "trayectoria.md", "extra.md"] as const;
+
+async function leerContenido(archivo: (typeof CONTENIDOS)[number]): Promise<string> {
   const texto = await readFile(path.join(process.cwd(), "content", "chatbot", archivo), "utf8");
   return texto.replace(/\r\n/g, "\n").trim();
 }
@@ -114,21 +116,14 @@ async function seccionPortafolio(): Promise<string> {
 }
 
 export async function buildPerfil(fecha: Date = new Date()): Promise<string> {
-  const [portafolio, linkedin, extra] = await Promise.all([
-    seccionPortafolio(),
-    leerContenido("linkedin.md"),
-    leerContenido("extra.md"),
-  ]);
+  const [portafolio, ...contenidos] = await Promise.all([seccionPortafolio(), ...CONTENIDOS.map(leerContenido)]);
 
-  const extraSinPendientes = extra
-    .split("\n")
-    .filter((linea) => !linea.includes("TODO"))
-    .join("\n");
+  const sinPendientes = contenidos.map((contenido) =>
+    contenido
+      .split("\n")
+      .filter((linea) => !linea.includes("TODO"))
+      .join("\n")
+  );
 
-  return [
-    `Perfil de Iván Solís Manqueo — actualizado ${fecha.toISOString()}`,
-    portafolio,
-    linkedin,
-    extraSinPendientes,
-  ].join("\n\n");
+  return [`Perfil de Iván Solís Manqueo — actualizado ${fecha.toISOString()}`, portafolio, ...sinPendientes].join("\n\n");
 }

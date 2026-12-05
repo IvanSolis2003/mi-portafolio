@@ -22,6 +22,26 @@ test("arma el perfil con el sitio, LinkedIn y la información adicional", async 
   assert.ok(perfil.length > 8000 && perfil.length < 25000, `largo ${perfil.length}`);
 });
 
+test("explica cómo está construido el asistente y la experiencia con n8n", async (t) => {
+  t.mock.method(globalThis, "fetch", async () => Response.json({ contributions: [] }));
+  const perfil = await buildPerfil();
+
+  for (const titulo of ["# Cómo está construido este asistente", "# Experiencia de Iván con n8n", "# Más sobre Iván"]) {
+    assert.ok(perfil.includes(titulo), titulo);
+  }
+  assert.ok(perfil.includes("gemini-3.5-flash-lite"));
+});
+
+test("no publica secretos, direcciones internas ni datos de clientes", async (t) => {
+  t.mock.method(globalThis, "fetch", async () => Response.json({ contributions: [] }));
+  const perfil = await buildPerfil();
+
+  for (const prohibido of ["/webhook/", "n8n.iasmtech.com", "X-Chat-Secret", "La Victoria", "Kyocera", "+56 9"]) {
+    assert.ok(!perfil.includes(prohibido), prohibido);
+  }
+  assert.ok(!/\b\d{1,3}(\.\d{1,3}){3}\b/.test(perfil));
+});
+
 test("no publica las credenciales de prueba", async (t) => {
   t.mock.method(globalThis, "fetch", async () => Response.json({ contributions: [] }));
   const perfil = await buildPerfil();
