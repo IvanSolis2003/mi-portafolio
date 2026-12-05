@@ -18,7 +18,7 @@ const ES = {
   bienvenida: "¡Hola! Pregúntame sobre la experiencia, proyectos o stack de Iván.",
   preguntasIniciales: [
     "¿Qué stack usa?",
-    "¿Dónde trabaja actualmente?",
+    "¿Cómo está hecho este bot?",
     "Cuéntame de IAsocial",
     "Quiero contactarlo para un proyecto",
   ],
@@ -77,7 +77,7 @@ const EN: Textos = {
   prefijoVisitante: "You: ",
   prefijoAsistente: "Assistant: ",
   bienvenida: "Hi! Ask me about Iván's experience, projects or stack.",
-  preguntasIniciales: ["What's his stack?", "Where does he work?", "Tell me about IAsocial", "I want to hire him"],
+  preguntasIniciales: ["What's his stack?", "How is this bot built?", "Tell me about IAsocial", "I want to hire him"],
   preguntasSugeridas: "Suggested questions",
   escribiendo: "Typing…",
   nuevoMensaje: "New message",
