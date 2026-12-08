@@ -2,6 +2,8 @@
 
 Portafolio profesional de **Iván Solís**, Analista Programador Full Stack radicado en Talca, Región del Maule. Construido con Next.js, TypeScript y Tailwind CSS, con un sistema de diseño propio y soporte para modo claro/oscuro.
 
+**En vivo:** [dev.iasmtech.com](https://dev.iasmtech.com)
+
 ## ✨ Características
 
 - **Perfil profesional** — hero con efecto de tipeo, partículas animadas y enlaces sociales.
