@@ -40,6 +40,10 @@ export default function ContactForm() {
           Estoy disponible para nuevas oportunidades como Analista Programador o proyectos de automatización.
         </p>
 
+        <p className="sr-only" role="status">
+          {status === "sending" ? "Enviando mensaje" : status === "success" ? "Mensaje enviado con éxito" : status === "error" ? "Hubo un error al enviar el mensaje" : ""}
+        </p>
+
         {status === "success" && (
           <div className="mb-8 bg-transparent border border-emerald-400/30 rounded-none p-4 text-center animate-fade-in">
             <p className="text-emerald-600 dark:text-emerald-300 font-semibold">✅ ¡Mensaje enviado con éxito!</p>
@@ -57,33 +61,38 @@ export default function ContactForm() {
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-semibold mb-2 text-slate-600 dark:text-slate-300">Nombre</label>
+              <label htmlFor="contacto-nombre" className="block text-sm font-semibold mb-2 text-slate-600 dark:text-slate-300">Nombre</label>
               <input
+                id="contacto-nombre"
                 type="text"
                 name="name"
+                autoComplete="name"
                 required
-                className="w-full bg-transparent border border-slate-300 dark:border-white/10 rounded-none px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors duration-150 text-slate-900 dark:text-white placeholder:opacity-30"
+                className="w-full bg-transparent border border-slate-500 dark:border-slate-500 rounded-none px-4 py-3 focus:border-blue-600 dark:focus:border-blue-400 transition-colors duration-150 text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400"
                 placeholder="Tu nombre"
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold mb-2 text-slate-600 dark:text-slate-300">Email</label>
+              <label htmlFor="contacto-correo" className="block text-sm font-semibold mb-2 text-slate-600 dark:text-slate-300">Correo electrónico</label>
               <input
+                id="contacto-correo"
                 type="email"
                 name="email"
+                autoComplete="email"
                 required
-                className="w-full bg-transparent border border-slate-300 dark:border-white/10 rounded-none px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors duration-150 text-slate-900 dark:text-white placeholder:opacity-30"
+                className="w-full bg-transparent border border-slate-500 dark:border-slate-500 rounded-none px-4 py-3 focus:border-blue-600 dark:focus:border-blue-400 transition-colors duration-150 text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400"
                 placeholder="tu@email.com"
               />
             </div>
           </div>
           <div>
-            <label className="block text-sm font-semibold mb-2 text-slate-600 dark:text-slate-300">Mensaje</label>
+            <label htmlFor="contacto-mensaje" className="block text-sm font-semibold mb-2 text-slate-600 dark:text-slate-300">Mensaje</label>
             <textarea
+              id="contacto-mensaje"
               name="message"
               required
               rows={4}
-              className="w-full bg-transparent border border-slate-300 dark:border-white/10 rounded-none px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors duration-150 text-slate-900 dark:text-white resize-none placeholder:opacity-30"
+              className="w-full bg-transparent border border-slate-500 dark:border-slate-500 rounded-none px-4 py-3 focus:border-blue-600 dark:focus:border-blue-400 transition-colors duration-150 text-slate-900 dark:text-white resize-none placeholder:text-slate-600 dark:placeholder:text-slate-400"
               placeholder="Cuéntame sobre tu proyecto o consulta..."
             ></textarea>
           </div>
@@ -93,7 +102,7 @@ export default function ContactForm() {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="w-full bg-transparent text-blue-500 font-bold py-4 rounded-none border border-blue-500 shadow-[3px_3px_0px_rgb(59,130,246)] hover:shadow-[4px_4px_0px_rgb(59,130,246)] hover:drop-shadow-[0_0_12px_rgba(59,130,246,0.5)] active:shadow-[1px_1px_0px_rgb(59,130,246)] active:translate-x-px active:translate-y-px transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full bg-transparent text-blue-700 dark:text-blue-400 font-bold py-4 rounded-none border border-blue-500 shadow-[3px_3px_0px_rgb(59,130,246)] hover:shadow-[4px_4px_0px_rgb(59,130,246)] hover:drop-shadow-[0_0_12px_rgba(59,130,246,0.5)] active:shadow-[1px_1px_0px_rgb(59,130,246)] active:translate-x-px active:translate-y-px transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {status === "sending" ? "Enviando..." : "Enviar Mensaje"}
           </button>

@@ -21,7 +21,7 @@ function ThemeToggle() {
     return (
         <button
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            className="w-10 h-10 inline-flex items-center justify-center rounded-none text-slate-300 dark:text-slate-300 hover:text-white dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-all"
+            className="w-10 h-10 inline-flex items-center justify-center rounded-none text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-all"
             aria-label="Cambiar tema"
         >
             {theme === "dark" ? (
@@ -49,13 +49,17 @@ export default function Navbar() {
 
     return (
         <nav
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
+            aria-label="Navegación principal"
+            className={`navegacion-portafolio fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
                     ? "bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-b border-slate-200 dark:border-white/10"
                     : "bg-transparent"
                 }`}
         >
+            <a href="#contenido-principal" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-4 focus:z-10 focus:bg-white dark:focus:bg-slate-900 focus:text-slate-900 dark:focus:text-white focus:px-4 focus:py-3">
+                Saltar al contenido principal
+            </a>
             <div className="max-w-6xl mx-auto px-8 flex items-center justify-between h-16">
-                <Link href="/" className="inline-flex items-center min-h-10 text-slate-900 dark:text-white font-extrabold text-lg tracking-tight hover:text-blue-500 dark:hover:text-blue-400 transition-colors">
+                <Link href="/" className="inline-flex items-center min-h-10 text-slate-900 dark:text-white font-extrabold text-lg tracking-tight hover:text-blue-700 dark:hover:text-blue-400 transition-colors">
                     Iván Solís
                 </Link>
 

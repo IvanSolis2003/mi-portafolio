@@ -25,15 +25,17 @@ export default function ProjectsSection() {
           return (
             <button
               key={filter}
+              type="button"
+              aria-pressed={isActive}
               onClick={() => setActive(filter)}
               className={`inline-flex items-center gap-1.5 min-h-10 px-4 py-2 rounded-none text-sm font-bold border transition-all duration-200 ${
                 isActive
-                  ? "bg-blue-500 text-white border-blue-500 shadow-[2px_2px_0px_rgb(29,78,216)]"
-                  : "bg-transparent text-slate-600 dark:text-slate-300 border-slate-300 dark:border-white/20 hover:border-blue-500 hover:text-blue-500 dark:hover:text-blue-400"
+                  ? "bg-blue-600 text-white border-blue-500 shadow-[2px_2px_0px_rgb(29,78,216)]"
+                  : "bg-transparent text-slate-600 dark:text-slate-300 border-slate-300 dark:border-white/20 hover:border-blue-500 hover:text-blue-700 dark:hover:text-blue-400"
               }`}
             >
               {filter}
-              <span className={`text-[10px] ${isActive ? "text-blue-100" : "text-slate-400 dark:text-slate-500"}`}>{count}</span>
+              <span className={`text-[10px] ${isActive ? "text-white" : "text-slate-600 dark:text-slate-400"}`}>{count}</span>
             </button>
           );
         })}

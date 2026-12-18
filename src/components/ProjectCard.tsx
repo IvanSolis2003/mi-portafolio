@@ -59,7 +59,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         <div className="flex flex-wrap gap-3">
           <Link
             href={`/proyectos/${project.slug}`}
-            className="inline-flex items-center gap-1.5 min-h-10 text-xs bg-blue-500 text-white px-4 py-1.5 rounded-none font-bold border border-blue-500 shadow-[2px_2px_0px_rgb(29,78,216)] hover:bg-blue-600 hover:shadow-[3px_3px_0px_rgb(29,78,216)] active:shadow-[1px_1px_0px_rgb(29,78,216)] active:translate-x-px active:translate-y-px transition-all duration-200"
+            className="inline-flex items-center gap-1.5 min-h-10 text-xs bg-blue-600 text-white px-4 py-1.5 rounded-none font-bold border border-blue-500 shadow-[2px_2px_0px_rgb(29,78,216)] hover:bg-blue-700 hover:shadow-[3px_3px_0px_rgb(29,78,216)] active:shadow-[1px_1px_0px_rgb(29,78,216)] active:translate-x-px active:translate-y-px transition-all duration-200"
           >
             Ver detalle
           </Link>
@@ -68,7 +68,7 @@ export default function ProjectCard({ project }: { project: Project }) {
               href={project.demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 min-h-10 text-xs bg-transparent text-blue-500 px-4 py-1.5 rounded-none font-bold border border-blue-500 shadow-[2px_2px_0px_rgb(59,130,246)] hover:shadow-[3px_3px_0px_rgb(59,130,246)] hover:drop-shadow-[0_0_6px_rgba(59,130,246,0.5)] active:shadow-[1px_1px_0px_rgb(59,130,246)] active:translate-x-px active:translate-y-px transition-all duration-200"
+              className="inline-flex items-center gap-1.5 min-h-10 text-xs bg-transparent text-blue-700 dark:text-blue-400 px-4 py-1.5 rounded-none font-bold border border-blue-500 shadow-[2px_2px_0px_rgb(59,130,246)] hover:shadow-[3px_3px_0px_rgb(59,130,246)] hover:drop-shadow-[0_0_6px_rgba(59,130,246,0.5)] active:shadow-[1px_1px_0px_rgb(59,130,246)] active:translate-x-px active:translate-y-px transition-all duration-200"
             >
               Ver Proyecto
             </a>

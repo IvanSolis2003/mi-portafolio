@@ -14,7 +14,7 @@ export default function ProjectsList() {
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">
               <Link
                 href={`/proyectos/${project.slug}`}
-                className="hover:text-blue-500 dark:hover:text-blue-400 transition-colors"
+                className="hover:text-blue-700 dark:hover:text-blue-400 transition-colors"
               >
                 {project.title}
               </Link>
@@ -27,7 +27,7 @@ export default function ProjectsList() {
       <div className="mt-10">
         <Link
           href="/proyectos"
-          className="inline-flex items-center gap-2 min-h-10 bg-blue-500 text-white px-7 py-3 rounded-none font-bold border border-blue-500 shadow-[3px_3px_0px_rgb(29,78,216)] hover:bg-blue-600 hover:shadow-[4px_4px_0px_rgb(29,78,216)] active:shadow-[1px_1px_0px_rgb(29,78,216)] active:translate-x-px active:translate-y-px transition-all duration-200"
+          className="inline-flex items-center gap-2 min-h-10 bg-blue-600 text-white px-7 py-3 rounded-none font-bold border border-blue-500 shadow-[3px_3px_0px_rgb(29,78,216)] hover:bg-blue-700 hover:shadow-[4px_4px_0px_rgb(29,78,216)] active:shadow-[1px_1px_0px_rgb(29,78,216)] active:translate-x-px active:translate-y-px transition-all duration-200"
         >
           Ver todos los proyectos
           <span aria-hidden="true">→</span>
