@@ -2,6 +2,7 @@
 
 import { useState, FormEvent } from "react";
 import { CONTACTO } from "@/constants/contacto";
+import EmailCopy from "./EmailCopy";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
@@ -57,6 +58,8 @@ export default function ContactForm() {
             <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Por favor, intenta nuevamente.</p>
           </div>
         )}
+
+        <EmailCopy />
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

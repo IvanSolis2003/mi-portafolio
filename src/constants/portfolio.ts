@@ -13,6 +13,10 @@ export const TITULARES = ["Analista Programador", "Full Stack Developer", "Backe
 export const PRESENTACION =
   "Desarrollo aplicaciones web de punta a punta con **TypeScript, Node.js, GraphQL y Next.js** sobre **AWS serverless**, y automatizo procesos de PYMEs con **n8n**. Vengo de más de una década liderando equipos en retail tecnológico, por eso diseño pensando en el negocio.";
 
+export const TITULO_PORTADA = "Desarrollador Full Stack · Automatización e IA";
+export const PRESENTACION_PORTADA =
+  "Desarrollo aplicaciones web y automatizo procesos empresariales con **TypeScript, Next.js, AWS y n8n**. Combino experiencia tecnológica con más de una década liderando equipos.";
+
 export const ANIOS_LIDERANDO_EQUIPOS = 12;
 
 export const TECNOLOGIAS_DESTACADAS = Math.floor((TOTAL_TECNOLOGIAS - 1) / 5) * 5;

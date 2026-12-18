@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useSyncExternalStore } from "react";
+import { useState, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "next-themes";
@@ -17,12 +17,13 @@ const NAV_LINKS = [
 function ThemeToggle() {
     const { theme, setTheme } = useTheme();
     const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
-    if (!mounted) return <div className="w-10 h-10" />;
+    if (!mounted) return <div className="w-11 h-11" />;
     return (
         <button
+            type="button"
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            className="w-10 h-10 inline-flex items-center justify-center rounded-none text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-all"
-            aria-label="Cambiar tema"
+            className="w-11 h-11 inline-flex items-center justify-center rounded-none text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-all"
+            aria-label={theme === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
         >
             {theme === "dark" ? (
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
@@ -38,33 +39,30 @@ function ThemeToggle() {
 }
 
 export default function Navbar() {
-    const [scrolled, setScrolled] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
-
-    useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 50);
-        window.addEventListener("scroll", onScroll);
-        return () => window.removeEventListener("scroll", onScroll);
-    }, []);
+    const botonMenu = useRef<HTMLButtonElement>(null);
 
     return (
         <nav
             aria-label="Navegación principal"
-            className={`navegacion-portafolio fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-                    ? "bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-b border-slate-200 dark:border-white/10"
-                    : "bg-transparent"
-                }`}
+            className="navegacion-portafolio fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-b border-slate-200 dark:border-white/10"
+            onKeyDown={(e) => {
+                if (e.key === "Escape" && menuOpen) {
+                    setMenuOpen(false);
+                    botonMenu.current?.focus();
+                }
+            }}
         >
             <a href="#contenido-principal" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-4 focus:z-10 focus:bg-white dark:focus:bg-slate-900 focus:text-slate-900 dark:focus:text-white focus:px-4 focus:py-3">
                 Saltar al contenido principal
             </a>
-            <div className="max-w-6xl mx-auto px-8 flex items-center justify-between h-16">
+            <div className="max-w-6xl mx-auto px-5 sm:px-8 flex items-center justify-between h-16">
                 <Link href="/" className="inline-flex items-center min-h-10 text-slate-900 dark:text-white font-extrabold text-lg tracking-tight hover:text-blue-700 dark:hover:text-blue-400 transition-colors">
                     Iván Solís
                 </Link>
 
                 {/* Desktop Links */}
-                <div className="hidden md:flex items-center gap-1">
+                <div className="hidden lg:flex items-center gap-1">
                     {NAV_LINKS.map((link) => (
                         <a
                             key={link.href}
@@ -77,13 +75,17 @@ export default function Navbar() {
                     <ThemeToggle />
                 </div>
 
-                <div className="md:hidden flex items-center gap-2">
+                <div className="lg:hidden flex items-center gap-2">
                     <ThemeToggle />
                     {/* Mobile Menu Button */}
                     <button
+                        type="button"
+                        ref={botonMenu}
+                        aria-expanded={menuOpen}
+                        aria-controls="menu-movil"
                         onClick={() => setMenuOpen(!menuOpen)}
-                        className="min-w-10 min-h-10 inline-flex items-center justify-center text-slate-700 dark:text-white p-2 rounded-none hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
-                        aria-label="Menu"
+                        className="min-w-11 min-h-11 inline-flex items-center justify-center text-slate-700 dark:text-white p-2 rounded-none hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+                        aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
                     >
                         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
                             {menuOpen ? (
@@ -97,29 +99,31 @@ export default function Navbar() {
             </div>
 
             {/* Mobile Menu */}
-            <AnimatePresence>
-                {menuOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="md:hidden bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-b border-slate-200 dark:border-white/10 overflow-hidden"
-                    >
-                        <div className="px-8 py-4 space-y-1">
-                            {NAV_LINKS.map((link) => (
-                                <a
-                                    key={link.href}
-                                    href={link.href}
-                                    onClick={() => setMenuOpen(false)}
-                                    className="block text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-4 py-3 rounded-lg text-sm font-medium transition-all hover:bg-slate-100 dark:hover:bg-white/10"
-                                >
-                                    {link.label}
-                                </a>
-                            ))}
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+            <div id="menu-movil" className="lg:hidden">
+                <AnimatePresence>
+                    {menuOpen && (
+                        <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: "auto" }}
+                            exit={{ opacity: 0, height: 0 }}
+                            className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-b border-slate-200 dark:border-white/10 overflow-hidden"
+                        >
+                            <div className="px-5 sm:px-8 py-4 space-y-1 max-h-[calc(100dvh-4rem)] overflow-y-auto">
+                                {NAV_LINKS.map((link) => (
+                                    <a
+                                        key={link.href}
+                                        href={link.href}
+                                        onClick={() => setMenuOpen(false)}
+                                        className="block text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-4 py-3 rounded-lg text-sm font-medium transition-all hover:bg-slate-100 dark:hover:bg-white/10"
+                                    >
+                                        {link.label}
+                                    </a>
+                                ))}
+                            </div>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+            </div>
         </nav>
     );
 }

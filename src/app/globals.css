@@ -232,7 +232,7 @@ html.dark .franja-portafolio:nth-child(odd) {
 }
 
 main section[id] {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 7.5rem;
 }
 
 main :is(a, button, input, textarea, summary, [tabindex="0"]):focus-visible,
