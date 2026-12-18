@@ -19,7 +19,7 @@ export default function HomePage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen font-sans text-slate-100 relative z-10">
+      <main id="contenido-principal" tabIndex={-1} className="min-h-screen font-sans text-slate-900 dark:text-slate-100 relative z-10">
 
         {/* SECCIÓN HERO / PERFIL PROFESIONAL */}
         <header className="border-b border-slate-200 dark:border-white/10 relative overflow-hidden pt-16">
@@ -92,7 +92,7 @@ export default function HomePage() {
                 <div className="flex flex-wrap gap-4">
                   <Link
                     href="/proyectos"
-                    className="inline-flex items-center gap-2 bg-blue-500 text-white px-7 py-3.5 rounded-none font-bold border border-blue-500 shadow-[3px_3px_0px_rgb(29,78,216)] hover:bg-blue-600 hover:shadow-[4px_4px_0px_rgb(29,78,216)] active:shadow-[1px_1px_0px_rgb(29,78,216)] active:translate-x-px active:translate-y-px transition-all duration-200"
+                    className="inline-flex items-center gap-2 bg-blue-600 text-white px-7 py-3.5 rounded-none font-bold border border-blue-500 shadow-[3px_3px_0px_rgb(29,78,216)] hover:bg-blue-700 hover:shadow-[4px_4px_0px_rgb(29,78,216)] active:shadow-[1px_1px_0px_rgb(29,78,216)] active:translate-x-px active:translate-y-px transition-all duration-200"
                   >
                     Ver proyectos
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
@@ -100,7 +100,7 @@ export default function HomePage() {
                   <a
                     href={CONTACTO.cv}
                     download
-                    className="inline-flex items-center gap-2 bg-transparent text-blue-500 px-7 py-3.5 rounded-none font-bold border border-blue-500 shadow-[3px_3px_0px_rgb(59,130,246)] hover:shadow-[4px_4px_0px_rgb(59,130,246)] hover:drop-shadow-[0_0_12px_rgba(59,130,246,0.5)] active:shadow-[1px_1px_0px_rgb(59,130,246)] active:translate-x-px active:translate-y-px transition-all duration-200"
+                    className="inline-flex items-center gap-2 bg-transparent text-blue-700 dark:text-blue-400 px-7 py-3.5 rounded-none font-bold border border-blue-500 shadow-[3px_3px_0px_rgb(59,130,246)] hover:shadow-[4px_4px_0px_rgb(59,130,246)] hover:drop-shadow-[0_0_12px_rgba(59,130,246,0.5)] active:shadow-[1px_1px_0px_rgb(59,130,246)] active:translate-x-px active:translate-y-px transition-all duration-200"
                   >
                     Descargar CV
                   </a>
@@ -150,7 +150,7 @@ export default function HomePage() {
                       <dt className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Trayectoria</dt>
                       <dd className="mt-2 space-y-2 text-slate-800 dark:text-slate-100">
                         {DATOS_RAPIDOS.trayectoria.map((hito) => (
-                          <p key={hito.periodo}><span className="font-semibold text-blue-600 dark:text-blue-400">{hito.periodo}</span> · {hito.detalle}</p>
+                          <p key={hito.periodo}><span className="font-semibold text-blue-700 dark:text-blue-400">{hito.periodo}</span> · {hito.detalle}</p>
                         ))}
                       </dd>
                     </div>
@@ -164,8 +164,8 @@ export default function HomePage() {
           <AnimatedSection>
             <section id="proyectos">
               <div className="flex items-center gap-4 mb-12">
-                <h2 className="text-3xl font-bold tracking-tight text-white ">Proyectos Destacados</h2>
-                <div className="h-px flex-1 bg-white/20"></div>
+                <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Proyectos Destacados</h2>
+                <div className="h-px flex-1 bg-slate-200 dark:bg-white/20"></div>
               </div>
               <ProjectsList />
             </section>
@@ -175,8 +175,8 @@ export default function HomePage() {
           <AnimatedSection>
             <section id="habilidades">
               <div className="flex items-center gap-4 mb-12">
-                <h2 className="text-3xl font-bold tracking-tight text-white ">Habilidades Técnicas</h2>
-                <div className="h-px flex-1 bg-white/20"></div>
+                <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Habilidades Técnicas</h2>
+                <div className="h-px flex-1 bg-slate-200 dark:bg-white/20"></div>
               </div>
               <SkillSection />
             </section>

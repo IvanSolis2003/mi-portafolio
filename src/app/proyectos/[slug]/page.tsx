@@ -62,20 +62,20 @@ export default async function ProyectoPage({ params }: { params: Promise<{ slug:
   return (
     <>
       <Navbar />
-      <main className="min-h-screen font-sans text-slate-100 relative z-10">
+      <main id="contenido-principal" tabIndex={-1} className="min-h-screen font-sans text-slate-900 dark:text-slate-100 relative z-10">
         <header className="border-b border-slate-200 dark:border-white/10 relative overflow-hidden pt-16">
           <div className="absolute inset-0 bg-slate-100/60 dark:bg-slate-900/40 backdrop-blur-sm -z-10"></div>
           <ParticlesBg />
           <div className="max-w-6xl mx-auto px-8 py-16 md:py-24 relative z-10">
             <Link
               href="/proyectos"
-              className="inline-flex items-center gap-2 min-h-10 mb-6 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+              className="inline-flex items-center gap-2 min-h-10 mb-6 text-sm font-semibold text-blue-700 dark:text-blue-400 hover:underline"
             >
               <span aria-hidden="true">←</span> Volver a proyectos
             </Link>
 
             <div className="mb-6">
-              <span className="inline-flex items-center bg-transparent border border-blue-500/30 text-blue-600 dark:text-blue-400 px-4 py-1.5 rounded-none text-sm font-semibold">
+              <span className="inline-flex items-center bg-transparent border border-blue-500/30 text-blue-700 dark:text-blue-400 px-4 py-1.5 rounded-none text-sm font-semibold">
                 {project.category}
               </span>
             </div>
@@ -92,7 +92,7 @@ export default async function ProyectoPage({ params }: { params: Promise<{ slug:
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-blue-500 text-white px-7 py-3.5 rounded-none font-bold border border-blue-500 shadow-[3px_3px_0px_rgb(29,78,216)] hover:bg-blue-600 hover:shadow-[4px_4px_0px_rgb(29,78,216)] active:shadow-[1px_1px_0px_rgb(29,78,216)] active:translate-x-px active:translate-y-px transition-all duration-200"
+                className="inline-flex items-center gap-2 bg-blue-600 text-white px-7 py-3.5 rounded-none font-bold border border-blue-500 shadow-[3px_3px_0px_rgb(29,78,216)] hover:bg-blue-700 hover:shadow-[4px_4px_0px_rgb(29,78,216)] active:shadow-[1px_1px_0px_rgb(29,78,216)] active:translate-x-px active:translate-y-px transition-all duration-200"
               >
                 Ver Proyecto
                 <span aria-hidden="true">↗</span>

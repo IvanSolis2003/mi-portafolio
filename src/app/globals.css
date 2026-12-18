@@ -230,3 +230,18 @@ html.dark body::before {
 html.dark .franja-portafolio:nth-child(odd) {
   background-color: color-mix(in srgb, var(--color-slate-700) 58%, transparent);
 }
+
+main section[id] {
+  scroll-margin-top: 5rem;
+}
+
+main :is(a, button, input, textarea, summary, [tabindex="0"]):focus-visible,
+.navegacion-portafolio :is(a, button):focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 3px;
+}
+
+html.dark main :is(a, button, input, textarea, summary, [tabindex="0"]):focus-visible,
+html.dark .navegacion-portafolio :is(a, button):focus-visible {
+  outline-color: #93c5fd;
+}

@@ -27,7 +27,7 @@ export default function EmailCopy() {
       <button
         type="button"
         onClick={copiar}
-        className="min-h-10 px-4 text-sm font-bold bg-transparent text-blue-500 border border-blue-500 transition-all duration-200 hover:drop-shadow-[0_0_6px_rgba(59,130,246,0.5)] active:translate-x-px active:translate-y-px"
+        className="min-h-10 px-4 text-sm font-bold bg-transparent text-blue-700 dark:text-blue-400 border border-blue-500 transition-all duration-200 hover:drop-shadow-[0_0_6px_rgba(59,130,246,0.5)] active:translate-x-px active:translate-y-px"
       >
         {estado === "copiado" ? "¡Copiado!" : estado === "error" ? "No se pudo copiar" : "Copiar"}
       </button>
