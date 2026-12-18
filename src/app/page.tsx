@@ -97,6 +97,17 @@ export default function HomePage() {
 
         <SeccionesPortafolio>
 
+          {/* SECCIÓN DE PROYECTOS */}
+          <AnimatedSection>
+            <section id="proyectos">
+              <div className="flex items-center gap-4 mb-12">
+                <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Proyectos Destacados</h2>
+                <div className="h-px flex-1 bg-slate-200 dark:bg-white/20"></div>
+              </div>
+              <ProjectsList />
+            </section>
+          </AnimatedSection>
+
           {/* SECCIÓN SOBRE MÍ */}
           <AnimatedSection>
             <section id="sobre-mi">
@@ -139,17 +150,6 @@ export default function HomePage() {
                   </dl>
                 </aside>
               </div>
-            </section>
-          </AnimatedSection>
-
-          {/* SECCIÓN DE PROYECTOS */}
-          <AnimatedSection>
-            <section id="proyectos">
-              <div className="flex items-center gap-4 mb-12">
-                <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Proyectos Destacados</h2>
-                <div className="h-px flex-1 bg-slate-200 dark:bg-white/20"></div>
-              </div>
-              <ProjectsList />
             </section>
           </AnimatedSection>
 
