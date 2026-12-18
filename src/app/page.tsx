@@ -11,7 +11,7 @@ import HeroStats from 'src/components/HeroStats';
 import HeroOrbit from 'src/components/HeroOrbit';
 import Footer from 'src/components/Footer';
 import TextoConNegritas from 'src/components/TextoConNegritas';
-import { CONTACTO, DATOS_RAPIDOS, EDUCACION, EXPERIENCIA, NOMBRE, PRESENTACION_PORTADA, SOBRE_MI, TITULO_PORTADA } from 'src/constants/portfolio';
+import { CONTACTO, DATOS_RAPIDOS, EDUCACION, EXPERIENCIA, FORMACION_PROYECTADA, NOMBRE, PRESENTACION_PORTADA, RUTAS_FORMACION, SOBRE_MI, TITULO_PORTADA } from 'src/constants/portfolio';
 
 export default function HomePage() {
   return (
@@ -153,6 +153,72 @@ export default function HomePage() {
             </section>
           </AnimatedSection>
 
+          {/* TRAYECTORIA Y LIDERAZGO */}
+          <AnimatedSection>
+            <section id="experiencia">
+              <div className="flex items-center gap-4 mb-12">
+                <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Experiencia Profesional</h2>
+                <div className="h-px flex-1 bg-slate-200 dark:bg-white/20"></div>
+              </div>
+              <ol className="space-y-5">
+                {EXPERIENCIA.map((item) => (
+                  <li key={item.cargo} className="border border-slate-200 dark:border-white/15 border-l-[3px] border-l-blue-500 rounded-none rounded-r-xl bg-white/90 dark:bg-slate-800/80 backdrop-blur-xl p-6 md:p-8 grid grid-cols-1 md:grid-cols-[190px_1fr] gap-4 md:gap-8">
+                    <div>
+                      <p className={item.actual ? "text-sm font-semibold text-emerald-700 dark:text-emerald-400" : "text-sm font-semibold text-slate-600 dark:text-slate-300"}>{item.periodo}</p>
+                      {item.modalidad && <p className="text-sm text-slate-500 dark:text-slate-400 mt-2">{item.modalidad}</p>}
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4">{item.cargo}</h3>
+                      <ul className="list-disc pl-5 space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed marker:text-blue-500">
+                        {item.logros.map((logro) => (
+                          <li key={logro}><TextoConNegritas texto={logro} className="text-slate-900 dark:text-white" /></li>
+                        ))}
+                      </ul>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          </AnimatedSection>
+
+          {/* SECCIÓN DE EDUCACIÓN */}
+          <AnimatedSection>
+            <section id="educacion">
+              <div className="flex items-center gap-4 mb-12">
+                <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Educación y formación</h2>
+                <div className="h-px flex-1 bg-slate-200 dark:bg-white/20"></div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {EDUCACION.map((estudio) => (
+                  <div key={estudio.titulo} className="border border-slate-200 dark:border-white/15 border-l-[3px] border-l-emerald-500 rounded-none rounded-r-xl bg-white/90 dark:bg-slate-800/80 backdrop-blur-xl p-6 md:p-8">
+                    <p className="text-sm font-semibold text-slate-600 dark:text-slate-400 mb-2">{estudio.periodo}</p>
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3">{estudio.titulo}</h3>
+                    <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                      <TextoConNegritas texto={estudio.detalle} className="text-emerald-700 dark:text-emerald-400" />
+                    </p>
+                  </div>
+                ))}
+                <div className="md:col-span-2 border border-slate-200 dark:border-white/15 border-l-[3px] border-l-blue-500 rounded-none rounded-r-xl bg-white/90 dark:bg-slate-800/80 backdrop-blur-xl p-6 md:p-8">
+                  <p className="text-sm font-semibold text-blue-700 dark:text-blue-400 mb-2">{FORMACION_PROYECTADA.periodo}</p>
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3">{FORMACION_PROYECTADA.titulo}</h3>
+                  <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{FORMACION_PROYECTADA.detalle}</p>
+                </div>
+              </div>
+              <div className="mt-8">
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Formación complementaria</h3>
+                <p className="text-sm text-slate-600 dark:text-slate-300 mb-5">Rutas de estudio y evaluación.</p>
+                <dl className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {RUTAS_FORMACION.map((ruta) => (
+                    <div key={ruta.area} className="border border-slate-200 dark:border-white/15 border-l-[3px] border-l-blue-500 rounded-none rounded-r-xl bg-white/90 dark:bg-slate-800/80 backdrop-blur-xl p-5">
+                      <dt className="font-bold text-slate-900 dark:text-white mb-2">{ruta.area}</dt>
+                      <dd className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">{ruta.detalle}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </section>
+          </AnimatedSection>
+
           {/* SECCIÓN DE HABILIDADES */}
           <AnimatedSection>
             <section id="habilidades">
@@ -173,58 +239,6 @@ export default function HomePage() {
               </div>
               <div className="space-y-6">
                 <GithubActivity />
-              </div>
-            </section>
-          </AnimatedSection>
-
-          {/* TRAYECTORIA Y LIDERAZGO */}
-          <AnimatedSection>
-            <section id="experiencia" className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl border border-slate-200 dark:border-white/15 border-l-[3px] border-l-blue-500 rounded-none rounded-r-xl p-8 md:p-12 hover:border-slate-300 dark:hover:border-white/25 hover:border-l-blue-500 transition-all duration-300">
-              <h2 className="text-3xl font-bold mb-8 text-slate-900 dark:text-white">Experiencia Profesional</h2>
-              <div className="space-y-8">
-
-                {EXPERIENCIA.map((item) => (
-                  <div key={item.cargo} className="border-l-4 border-blue-500 pl-6 space-y-2">
-                    <div className="flex flex-wrap justify-between items-center gap-2">
-                      <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100">{item.cargo}</h3>
-                      {item.actual ? (
-                        <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium italic">
-                          <span className="relative flex h-2 w-2"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span></span>
-                          {item.periodo}
-                        </span>
-                      ) : (
-                        <span className="text-slate-500 dark:text-slate-400 font-medium italic">{item.periodo}</span>
-                      )}
-                    </div>
-                    {item.modalidad && <p className="text-sm text-slate-500 dark:text-slate-400 italic">{item.modalidad}</p>}
-                    <ul className="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-300 leading-relaxed text-lg marker:text-blue-500">
-                      {item.logros.map((logro) => (
-                        <li key={logro}><TextoConNegritas texto={logro} className="text-slate-900 dark:text-white" /></li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-
-              </div>
-            </section>
-          </AnimatedSection>
-
-          {/* SECCIÓN DE EDUCACIÓN */}
-          <AnimatedSection>
-            <section id="educacion" className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl border border-slate-200 dark:border-white/15 border-l-[3px] border-l-emerald-500 rounded-none rounded-r-xl p-8 md:p-12 hover:border-slate-300 dark:hover:border-white/25 hover:border-l-emerald-500 transition-all duration-300">
-              <h2 className="text-3xl font-bold mb-8 text-slate-900 dark:text-white">Educación</h2>
-              <div className="space-y-6">
-                {EDUCACION.map((estudio) => (
-                  <div key={estudio.titulo} className="border-l-4 border-blue-500 pl-6">
-                    <div className="flex flex-wrap justify-between items-center gap-2">
-                      <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100">{estudio.titulo}</h3>
-                      <span className="text-slate-500 dark:text-slate-400 font-medium italic">{estudio.periodo}</span>
-                    </div>
-                    <p className="text-slate-600 dark:text-slate-300 text-lg mt-1">
-                      <TextoConNegritas texto={estudio.detalle} className="text-emerald-600 dark:text-emerald-400" />
-                    </p>
-                  </div>
-                ))}
               </div>
             </section>
           </AnimatedSection>

@@ -90,3 +90,15 @@ export const EDUCACION = [
     detalle: "UTEM, Santiago • 5 Semestres",
   },
 ];
+
+export const FORMACION_PROYECTADA = {
+  titulo: "Ingeniería de Ejecución en Computación e Informática",
+  periodo: "Ingreso proyectado · 2027",
+  detalle: "Universidad Católica del Maule, Talca · Admisión especial, prematrícula confirmada.",
+};
+
+export const RUTAS_FORMACION = [
+  { area: "Cloud e inteligencia artificial", detalle: "AWS Certified AI Practitioner (AIF-C01)." },
+  { area: "Desarrollo con IA", detalle: "Anthropic Academy: MCP, agentes, habilidades y Claude API." },
+  { area: "Calidad de software", detalle: "Ruta ISTQB CTFL y CT-GenAI." },
+];

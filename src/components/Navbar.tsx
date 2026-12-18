@@ -6,11 +6,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "next-themes";
 
 const NAV_LINKS = [
-    { label: "Sobre mí", href: "/#sobre-mi" },
     { label: "Proyectos", href: "/proyectos" },
+    { label: "Sobre mí", href: "/#sobre-mi" },
+    { label: "Experiencia", href: "/#experiencia" },
     { label: "Habilidades", href: "/#habilidades" },
     { label: "GitHub", href: "/#github" },
-    { label: "Experiencia", href: "/#experiencia" },
     { label: "Contacto", href: "/#contacto" },
 ];
 
