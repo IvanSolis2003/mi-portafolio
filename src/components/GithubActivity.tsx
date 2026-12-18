@@ -1,10 +1,15 @@
 "use client";
 
-import { cloneElement, useSyncExternalStore } from "react";
-import { GitHubCalendar } from "react-github-calendar";
+import { cloneElement, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
 import { useTheme } from "next-themes";
 import { useContribucionesUltimoAno } from "@/lib/githubContributions";
 import { DESTACADOS } from "@/constants/destacados";
+
+const GitHubCalendar = dynamic(
+  () => import("react-github-calendar").then((modulo) => modulo.GitHubCalendar),
+  { ssr: false }
+);
 
 const calendarTheme = {
   light: ["#e2e8f0", "#bfdbfe", "#60a5fa", "#3b82f6", "#1d4ed8"],
@@ -27,11 +32,26 @@ export default function GithubActivity({ username = "IvanSolis2003" }: { usernam
 
   const colorScheme = mounted && resolvedTheme === "light" ? "light" : "dark";
 
-  const contribuciones = useContribucionesUltimoAno(username);
+  const seccion = useRef<HTMLDivElement>(null);
+  const [cerca, setCerca] = useState(false);
+  useEffect(() => {
+    const elemento = seccion.current;
+    if (!elemento) return;
+    const observer = new IntersectionObserver(([entrada]) => {
+      if (entrada.isIntersecting) {
+        setCerca(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "400px" });
+    observer.observe(elemento);
+    return () => observer.disconnect();
+  }, []);
+
+  const contribuciones = useContribucionesUltimoAno(username, cerca);
   const total = contribuciones === null ? "—" : formatoNumero.format(contribuciones);
 
   return (
-    <div className="border border-slate-200 dark:border-white/15 border-l-[3px] border-l-blue-500 rounded-none rounded-r-xl bg-white/90 dark:bg-slate-800/80 backdrop-blur-xl p-5 md:p-8">
+    <div ref={seccion} className="border border-slate-200 dark:border-white/15 border-l-[3px] border-l-blue-500 rounded-none rounded-r-xl bg-white/90 dark:bg-slate-800/80 backdrop-blur-xl p-5 md:p-8">
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] gap-6 items-center">
         <div className="flex flex-col gap-4">
           <div aria-live="polite">
@@ -50,7 +70,7 @@ export default function GithubActivity({ username = "IvanSolis2003" }: { usernam
         <div className="min-w-0">
           <div role="region" aria-label="Calendario de contribuciones desplazable" tabIndex={0} className="overflow-x-auto text-slate-700 dark:text-slate-300 min-h-[120px] pb-2">
             <div>
-              {mounted && (
+              {mounted && cerca && (
                 <GitHubCalendar
                   username={username}
                   className="max-w-none!"

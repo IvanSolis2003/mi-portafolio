@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ReactNode } from "react";
 
 interface CardAnimatedProps {
@@ -9,19 +9,21 @@ interface CardAnimatedProps {
 }
 
 export default function CardAnimated({ children, index = 0 }: CardAnimatedProps) {
+  const movimientoReducido = useReducedMotion();
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 60, rotateX: 8, scale: 0.95 }}
+      initial={movimientoReducido ? false : { opacity: 0, y: 60, rotateX: 8, scale: 0.95 }}
       whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-      whileHover={{ y: -6, scale: 1.01 }}
+      whileHover={movimientoReducido ? undefined : { y: -6, scale: 1.01 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{
+      transition={movimientoReducido ? { duration: 0 } : {
         duration: 0.55,
         delay: index * 0.12,
         ease: [0.22, 1, 0.36, 1],
       }}
       style={{ transformPerspective: 1000 }}
-      className="h-full"
+      className="h-full tarjeta-animada"
     >
       {children}
     </motion.div>

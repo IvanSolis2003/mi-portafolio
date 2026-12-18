@@ -218,9 +218,9 @@ export default async function ProyectoPage({ params }: { params: Promise<{ slug:
                 <TituloSeccion>Credenciales de prueba</TituloSeccion>
                 <div className="bg-transparent border border-emerald-400/20 rounded-none p-6 md:p-8">
                   <div className="space-y-1.5 text-base">
-                    <p className="text-slate-600 dark:text-slate-300"><span className="text-slate-500 dark:text-slate-400 font-medium">Usuario:</span> <code className="bg-slate-100 dark:bg-white/10 px-2 py-0.5 rounded text-emerald-600 dark:text-emerald-300 break-all">{project.testCredentials.user}</code></p>
-                    <p className="text-slate-600 dark:text-slate-300"><span className="text-slate-500 dark:text-slate-400 font-medium">Clave:</span> <code className="bg-slate-100 dark:bg-white/10 px-2 py-0.5 rounded text-emerald-600 dark:text-emerald-300 break-all">{project.testCredentials.password}</code></p>
-                    <p className="text-slate-600 dark:text-slate-300"><span className="text-slate-500 dark:text-slate-400 font-medium">Rol:</span> <span className="text-emerald-600 dark:text-emerald-300 font-medium">{project.testCredentials.role}</span></p>
+                    <p className="text-slate-600 dark:text-slate-300"><span className="text-slate-500 dark:text-slate-400 font-medium">Usuario:</span> <code className="bg-slate-100 dark:bg-white/10 px-2 py-0.5 rounded text-emerald-700 dark:text-emerald-300 break-all">{project.testCredentials.user}</code></p>
+                    <p className="text-slate-600 dark:text-slate-300"><span className="text-slate-500 dark:text-slate-400 font-medium">Clave:</span> <code className="bg-slate-100 dark:bg-white/10 px-2 py-0.5 rounded text-emerald-700 dark:text-emerald-300 break-all">{project.testCredentials.password}</code></p>
+                    <p className="text-slate-600 dark:text-slate-300"><span className="text-slate-500 dark:text-slate-400 font-medium">Rol:</span> <span className="text-emerald-700 dark:text-emerald-300 font-medium">{project.testCredentials.role}</span></p>
                   </div>
                 </div>
               </section>

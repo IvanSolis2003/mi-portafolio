@@ -68,7 +68,9 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <ScrollProgress />
           {children}
-          <ChatWidget />
+          <div role="region" aria-label="Contacto rápido">
+            <ChatWidget />
+          </div>
         </ThemeProvider>
         <Script
           src="https://iasm-pulse.vercel.app/track.js"

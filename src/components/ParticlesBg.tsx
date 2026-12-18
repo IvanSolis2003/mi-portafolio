@@ -28,13 +28,18 @@ export default function ParticlesBg() {
     const COUNT = 55;
     const MAX_DIST = 130;
 
-    let animId: number;
+    const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let animId: number | null = null;
+    let visible = false;
     const particles: Particle[] = [];
 
     function resize() {
       if (!canvas) return;
+      if (canvas.width === canvas.offsetWidth && canvas.height === canvas.offsetHeight && particles.length) return;
       canvas.width = canvas.offsetWidth;
       canvas.height = canvas.offsetHeight;
+      init();
+      draw(false);
     }
 
     function init() {
@@ -51,15 +56,17 @@ export default function ParticlesBg() {
       }
     }
 
-    function draw() {
+    function draw(mover: boolean) {
       if (!canvas || !ctx) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+        if (mover) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+        }
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
@@ -83,26 +90,47 @@ export default function ParticlesBg() {
           }
         }
       }
+    }
 
-      animId = requestAnimationFrame(draw);
+    function animar() {
+      draw(true);
+      animId = requestAnimationFrame(animar);
+    }
+
+    function actualizarAnimacion() {
+      const activa = visible && !document.hidden && !reducirMovimiento.matches;
+      if (activa && animId === null) {
+        animar();
+      } else if (!activa && animId !== null) {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
     }
 
     resize();
-    init();
-    draw();
-
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
+    const observadorVisibilidad = new IntersectionObserver(([entrada]) => {
+      visible = entrada.isIntersecting;
+      actualizarAnimacion();
+    });
+    observadorVisibilidad.observe(canvas);
+    document.addEventListener("visibilitychange", actualizarAnimacion);
+    reducirMovimiento.addEventListener("change", actualizarAnimacion);
 
     return () => {
-      cancelAnimationFrame(animId);
+      if (animId !== null) cancelAnimationFrame(animId);
       observer.disconnect();
+      observadorVisibilidad.disconnect();
+      document.removeEventListener("visibilitychange", actualizarAnimacion);
+      reducirMovimiento.removeEventListener("change", actualizarAnimacion);
     };
   }, [theme]);
 
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden="true"
       className="absolute inset-0 w-full h-full pointer-events-none"
       style={{ zIndex: 0 }}
     />
