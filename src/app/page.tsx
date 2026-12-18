@@ -4,6 +4,7 @@ import SkillSection from 'src/components/SkillSection';
 import GithubActivity from 'src/components/GithubActivity';
 import ContactForm from 'src/components/ContactForm';
 import AnimatedSection from 'src/components/AnimatedSection';
+import SeccionesPortafolio from 'src/components/SeccionesPortafolio';
 import Navbar from 'src/components/Navbar';
 import TypingEffect from 'src/components/TypingEffect';
 import ParticlesBg from 'src/components/ParticlesBg';
@@ -112,7 +113,7 @@ export default function HomePage() {
           </div>
         </header>
 
-        <div className="max-w-6xl mx-auto px-8 py-20 space-y-32">
+        <SeccionesPortafolio>
 
           {/* SECCIÓN SOBRE MÍ */}
           <AnimatedSection>
@@ -253,7 +254,7 @@ export default function HomePage() {
             </section>
           </AnimatedSection>
 
-        </div>
+        </SeccionesPortafolio>
 
         {/* FOOTER */}
         <Footer />

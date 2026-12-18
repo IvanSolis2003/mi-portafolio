@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ParticlesBg from "@/components/ParticlesBg";
 import AnimatedSection from "@/components/AnimatedSection";
+import SeccionesPortafolio from "@/components/SeccionesPortafolio";
 import ProjectsSection from "@/components/ProjectsSection";
 
 export const metadata: Metadata = {
@@ -44,13 +45,13 @@ export default function ProyectosPage() {
           </div>
         </header>
 
-        <div className="max-w-6xl mx-auto px-8 py-20">
+        <SeccionesPortafolio>
           <AnimatedSection>
             <section>
               <ProjectsSection />
             </section>
           </AnimatedSection>
-        </div>
+        </SeccionesPortafolio>
 
         <Footer />
       </main>

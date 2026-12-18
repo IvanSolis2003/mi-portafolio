@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import TechList from "@/components/TechList";
 import ParticlesBg from "@/components/ParticlesBg";
 import AnimatedSection from "@/components/AnimatedSection";
+import SeccionesPortafolio from "@/components/SeccionesPortafolio";
 import { PROJECTS } from "@/constants/projects";
 
 export const dynamicParams = false;
@@ -100,7 +101,7 @@ export default async function ProyectoPage({ params }: { params: Promise<{ slug:
           </div>
         </header>
 
-        <div className="max-w-6xl mx-auto px-8 py-20 space-y-32">
+        <SeccionesPortafolio>
           {project.image && (
             <AnimatedSection>
               <section>
@@ -190,7 +191,7 @@ export default async function ProyectoPage({ params }: { params: Promise<{ slug:
               </div>
             </nav>
           </AnimatedSection>
-        </div>
+        </SeccionesPortafolio>
 
         <Footer />
       </main>

@@ -222,3 +222,11 @@ html.dark body::before {
   z-index: -1;
   pointer-events: none;
 }
+
+.franja-portafolio:nth-child(odd) {
+  background-color: #fff;
+}
+
+html.dark .franja-portafolio:nth-child(odd) {
+  background-color: color-mix(in srgb, var(--color-slate-700) 58%, transparent);
+}
