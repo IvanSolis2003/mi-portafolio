@@ -56,6 +56,8 @@ export default async function ProyectoPage({ params }: { params: Promise<{ slug:
   if (indice === -1) notFound();
 
   const project = PROJECTS[indice];
+  const caso = project.casoEstudio;
+  const capturaAdicional = project.destacado?.imagen !== project.image ? project.destacado?.imagen : undefined;
   const anterior = indice > 0 ? PROJECTS[indice - 1] : null;
   const siguiente = indice < PROJECTS.length - 1 ? PROJECTS[indice + 1] : null;
 
@@ -87,17 +89,29 @@ export default async function ProyectoPage({ params }: { params: Promise<{ slug:
               {project.description}
             </p>
 
-            {project.demo && (
-              <a
-                href={project.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-blue-600 text-white px-7 py-3.5 rounded-none font-bold border border-blue-500 shadow-[3px_3px_0px_rgb(29,78,216)] hover:bg-blue-700 hover:shadow-[4px_4px_0px_rgb(29,78,216)] active:shadow-[1px_1px_0px_rgb(29,78,216)] active:translate-x-px active:translate-y-px transition-all duration-200"
-              >
-                Ver Proyecto
-                <span aria-hidden="true">↗</span>
-              </a>
+            {caso && (
+              <dl className="mb-8 max-w-3xl border-l-[3px] border-blue-500 pl-4">
+                <dt className="text-xs uppercase tracking-wider font-semibold text-slate-600 dark:text-slate-400">Mi rol</dt>
+                <dd className="mt-1 text-base font-semibold text-slate-900 dark:text-white">{caso.rol}</dd>
+              </dl>
             )}
+
+            <div className="flex flex-wrap items-center gap-4">
+              {project.demo && (
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-blue-600 text-white px-7 py-3.5 rounded-none font-bold border border-blue-500 shadow-[3px_3px_0px_rgb(29,78,216)] hover:bg-blue-700 hover:shadow-[4px_4px_0px_rgb(29,78,216)] active:shadow-[1px_1px_0px_rgb(29,78,216)] active:translate-x-px active:translate-y-px transition-all duration-200"
+                >
+                  Ver demo
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {project.testCredentials && (
+                <a href="#acceso-prueba" className="inline-flex items-center min-h-11 text-sm font-semibold text-blue-700 dark:text-blue-400 hover:underline">Acceso de prueba ↓</a>
+              )}
+            </div>
           </div>
         </header>
 
@@ -106,17 +120,36 @@ export default async function ProyectoPage({ params }: { params: Promise<{ slug:
             <AnimatedSection>
               <section>
                 <TituloSeccion>Vista del proyecto</TituloSeccion>
-                <div className={`${estiloTarjeta} overflow-hidden`}>
-                  <div className="relative w-full aspect-[2/1] bg-slate-100 dark:bg-slate-900">
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      fill
-                      priority
-                      sizes="(max-width: 1152px) 100vw, 1152px"
-                      className="object-cover"
-                    />
-                  </div>
+                <div className="space-y-6">
+                  <figure className={`${estiloTarjeta} overflow-hidden`}>
+                    <div className="relative w-full aspect-[2/1] bg-slate-100 dark:bg-slate-900">
+                      <Image
+                        src={capturaAdicional ?? project.image}
+                        alt={capturaAdicional ? "Interfaz pública de " + project.title : project.title}
+                        fill
+                        priority
+                        sizes="(max-width: 1152px) 100vw, 1152px"
+                        className="object-contain"
+                      />
+                    </div>
+                    <figcaption className="p-4 text-sm text-slate-600 dark:text-slate-300">
+                      {capturaAdicional ? "Interfaz pública del proyecto" : "Captura de la aplicación"}
+                    </figcaption>
+                  </figure>
+                  {capturaAdicional && (
+                    <figure className={`${estiloTarjeta} overflow-hidden`}>
+                      <div className="relative w-full aspect-[16/9] bg-slate-100 dark:bg-slate-900">
+                        <Image
+                          src={project.image}
+                          alt={"Flujos de automatización de " + project.title}
+                          fill
+                          sizes="(max-width: 1152px) 100vw, 1152px"
+                          className="object-contain"
+                        />
+                      </div>
+                      <figcaption className="p-4 text-sm text-slate-600 dark:text-slate-300">Flujos de automatización</figcaption>
+                    </figure>
+                  )}
                 </div>
               </section>
             </AnimatedSection>
@@ -146,9 +179,42 @@ export default async function ProyectoPage({ params }: { params: Promise<{ slug:
             </AnimatedSection>
           )}
 
-          {project.testCredentials && (
+          {caso && (
             <AnimatedSection>
               <section>
+                <TituloSeccion>Arquitectura y decisiones técnicas</TituloSeccion>
+                <dl className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                  {caso.arquitectura.map(([capa, tecnologia]) => (
+                    <div key={capa} className={`${estiloTarjeta} p-5`}>
+                      <dt className="text-sm font-bold text-slate-900 dark:text-white mb-2">{capa}</dt>
+                      <dd className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">{tecnologia}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className={`${estiloTarjeta} p-6 md:p-8`}>
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4">Decisiones de implementación</h3>
+                  <ul className="list-disc pl-5 space-y-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+                    {caso.decisiones.map((decision) => <li key={decision}>{decision}</li>)}
+                  </ul>
+                </div>
+              </section>
+            </AnimatedSection>
+          )}
+
+          {caso && (
+            <AnimatedSection>
+              <section>
+                <TituloSeccion>Resultado del proyecto</TituloSeccion>
+                <div className={`${estiloTarjeta} p-6 md:p-8`}>
+                  <p className="text-base leading-relaxed text-slate-600 dark:text-slate-300">{caso.resultado}</p>
+                </div>
+              </section>
+            </AnimatedSection>
+          )}
+
+          {project.testCredentials && (
+            <AnimatedSection>
+              <section id="acceso-prueba">
                 <TituloSeccion>Credenciales de prueba</TituloSeccion>
                 <div className="bg-transparent border border-emerald-400/20 rounded-none p-6 md:p-8">
                   <div className="space-y-1.5 text-base">
@@ -165,7 +231,7 @@ export default async function ProyectoPage({ params }: { params: Promise<{ slug:
             <section>
               <TituloSeccion>Tecnologías</TituloSeccion>
               <div className={`${estiloTarjeta} p-8 md:p-12`}>
-                <TechList tags={project.tags} />
+                <TechList tags={project.tags} mostrarEtiquetas />
               </div>
             </section>
           </AnimatedSection>
