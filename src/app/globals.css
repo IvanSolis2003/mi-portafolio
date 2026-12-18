@@ -66,6 +66,11 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .orbit-tile { animation: none; }
+  .seccion-animada,
+  .tarjeta-animada {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 .chat-lanzador {

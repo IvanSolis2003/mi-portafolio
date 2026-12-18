@@ -18,10 +18,11 @@ function cargarTotal(username: string): Promise<number> {
   return promesa;
 }
 
-export function useContribucionesUltimoAno(username: string): number | null {
+export function useContribucionesUltimoAno(username: string, habilitado = true): number | null {
   const [total, setTotal] = useState<number | null>(null);
 
   useEffect(() => {
+    if (!habilitado) return;
     let activo = true;
     cargarTotal(username)
       .then((n) => {
@@ -31,7 +32,7 @@ export function useContribucionesUltimoAno(username: string): number | null {
     return () => {
       activo = false;
     };
-  }, [username]);
+  }, [username, habilitado]);
 
   return total;
 }

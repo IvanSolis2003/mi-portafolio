@@ -124,7 +124,7 @@ export default function HomePage() {
                   ))}
                 </div>
 
-                <aside className="border border-slate-200 dark:border-white/15 border-l-[3px] border-l-blue-500 rounded-none rounded-r-xl bg-white/90 dark:bg-slate-800/80 backdrop-blur-xl p-6 md:p-8">
+                <div className="border border-slate-200 dark:border-white/15 border-l-[3px] border-l-blue-500 rounded-none rounded-r-xl bg-white/90 dark:bg-slate-800/80 backdrop-blur-xl p-6 md:p-8">
                   <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-6">Datos rápidos</h3>
                   <dl className="space-y-5">
                     <div>
@@ -148,7 +148,7 @@ export default function HomePage() {
                       </dd>
                     </div>
                   </dl>
-                </aside>
+                </div>
               </div>
             </section>
           </AnimatedSection>

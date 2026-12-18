@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ReactNode } from "react";
 
 interface AnimatedSectionProps {
@@ -14,17 +14,19 @@ export default function AnimatedSection({
     className = "",
     delay = 0,
 }: AnimatedSectionProps) {
+    const movimientoReducido = useReducedMotion();
+
     return (
         <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            initial={movimientoReducido ? false : { opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{
+            transition={movimientoReducido ? { duration: 0 } : {
                 duration: 0.6,
                 delay,
                 ease: [0.25, 0.46, 0.45, 0.94],
             }}
-            className={className}
+            className={"seccion-animada " + className}
         >
             {children}
         </motion.div>
