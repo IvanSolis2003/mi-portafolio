@@ -9,6 +9,13 @@ export interface Project {
   solution?: string;
   image?: string;
   tags: string[];
+  destacado?: {
+    orden: number;
+    titulo: string;
+    descripcion: string;
+    tecnologias: string[];
+    imagen?: string;
+  };
   repo?: string;
   demo?: string;
   testCredentials?: {
@@ -35,6 +42,12 @@ export const PROJECTS: Project[] = [
   {
     slug: "gestion-activos-prestamos",
     title: "Gestión de Activos y Préstamos Tecnológicos",
+    destacado: {
+      orden: 2,
+      titulo: "Gestión de Activos",
+      descripcion: "Inventario tecnológico con trazabilidad, préstamos y códigos QR.",
+      tecnologias: ["PHP", "Laravel 12", "PostgreSQL", "AWS Lambda"],
+    },
     category: "Sistemas",
     description: "Aplicación Full-Stack empresarial que automatiza el control de inventario y la trazabilidad de activos tecnológicos, reemplazando procesos manuales basados en papel y Excel por una plataforma centralizada bajo arquitectura MVC.",
     problem: "La gestión manual del inventario en la Fundación Educacional José Torres generaba pérdida de trazabilidad, inconsistencias en el estado de los equipos y riesgo de pérdida de activos debido a la dependencia de hojas de cálculo.",
@@ -51,6 +64,12 @@ export const PROJECTS: Project[] = [
   {
     slug: "rutinia",
     title: "RutinIA — App de Entrenamiento Inteligente",
+    destacado: {
+      orden: 3,
+      titulo: "RutinIA",
+      descripcion: "Rutinas personalizadas, asistente de IA y seguimiento del progreso.",
+      tecnologias: ["Next.js 16", "Gemini API", "PWA", "PostgreSQL"],
+    },
     category: "Sistemas",
     description: "App mobile-first de entrenamiento que genera rutinas personalizadas según objetivo y equipamiento, con asistente conversacional IA y registro fotográfico de postura y progreso.",
     problem: "Las personas que entrenan en casa o con equipamiento limitado suelen abandonar por falta de orientación o por el alto costo de un entrenador personalizado. Las apps comerciales imponen suscripciones costosas, no se adaptan al contexto real del usuario y no ofrecen herramientas visuales para contrastar la postura o la evolución física.",
@@ -79,6 +98,13 @@ export const PROJECTS: Project[] = [
   {
     slug: "iasocial",
     title: "IAsocial — Contenido para Redes Sociales con IA y n8n",
+    destacado: {
+      orden: 1,
+      titulo: "IAsocial",
+      descripcion: "Generación, aprobación y publicación de carruseles con IA y n8n.",
+      tecnologias: ["n8n", "Gemini API", "Next.js 15", "PostgreSQL"],
+      imagen: "/iasocial-portada.webp",
+    },
     category: "Automatización",
     description: "Plataforma que genera y publica carruseles para redes sociales de forma automática, con n8n como motor de generación y publicación. Incluye una demo pública para prospectos, un portal donde el cliente revisa y aprueba cada publicación y un panel de administración.",
     problem: "Las PYMEs necesitan publicar contenido de forma constante en redes sociales, pero no tienen tiempo ni un diseñador, y una agencia les resulta costosa. Terminan publicando de forma irregular y gestionan ideas, aprobaciones y fechas por WhatsApp o planillas, sin trazabilidad ni control de lo que se publica.",
@@ -128,6 +154,12 @@ export const PROJECTS: Project[] = [
   {
     slug: "plantfolio",
     title: "Plantfolio — Identifica y Colecciona la Flora Chilena",
+    destacado: {
+      orden: 4,
+      titulo: "Plantfolio",
+      descripcion: "Identifica plantas con IA y colecciona la flora chilena.",
+      tecnologias: ["Next.js 16", "TypeScript", "PostgreSQL", "PWA"],
+    },
     category: "Web",
     description: "Plataforma web para identificar plantas con IA a partir de una foto y armar un álbum personal de plantas encontradas, con galería pública de la comunidad y catálogo de flora chilena.",
     problem: "Identificar la flora local exige conocimientos botánicos o guías dispersas, y hay pocos recursos centrados en las especies de Chile.",
