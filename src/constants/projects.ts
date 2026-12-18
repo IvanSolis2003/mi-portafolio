@@ -16,6 +16,13 @@ export interface Project {
     tecnologias: string[];
     imagen?: string;
   };
+  casoEstudio?: {
+    resumen?: string;
+    rol: string;
+    arquitectura: [string, string][];
+    decisiones: string[];
+    resultado: string;
+  };
   repo?: string;
   demo?: string;
   testCredentials?: {
@@ -31,6 +38,20 @@ export const PROJECTS: Project[] = [
   {
     slug: "e-shop-multivendedor",
     title: "E-Shop Multivendedor",
+    casoEstudio: {
+      resumen: "Marketplace con múltiples tiendas, catálogo y carrito de compras.",
+      rol: "Desarrollo full stack e infraestructura de despliegue.",
+      arquitectura: [
+        ["Interfaz", "Next.js en Vercel"],
+        ["API y despliegue", "Strapi en Docker sobre AWS EC2"],
+        ["Datos e imágenes", "PostgreSQL serverless y Cloudinary"],
+      ],
+      decisiones: [
+        "Separar la interfaz del backend y utilizar almacenamiento externo para que la instancia pueda recrearse.",
+        "Construir las imágenes Docker en GitHub Actions y distribuirlas mediante GHCR.",
+      ],
+      resultado: "Plataforma que reúne varias tiendas con un catálogo centralizado. El backend puede actualizarse descargando una imagen construida en CI.",
+    },
     category: "E-commerce",
     description: "Plataforma de e-commerce de alto rendimiento con arquitectura moderna. Permite la gestión de múltiples tiendas, productos destacados y carrito de compras.",
     problem: "Los pequeños y medianos emprendedores enfrentan altas barreras de entrada para vender en línea: crear una tienda propia requiere inversión en desarrollo, hosting, pasarelas de pago y marketing. Al mismo tiempo, los consumidores deben navegar múltiples sitios para comparar productos y precios, sin garantías de confianza ni un proceso de compra unificado.",
@@ -42,6 +63,19 @@ export const PROJECTS: Project[] = [
   {
     slug: "gestion-activos-prestamos",
     title: "Gestión de Activos y Préstamos Tecnológicos",
+    casoEstudio: {
+      rol: "Desarrollo full stack, modelado del inventario y despliegue serverless.",
+      arquitectura: [
+        ["Interfaz", "Blade y Tailwind CSS"],
+        ["Lógica de negocio", "PHP y Laravel, arquitectura MVC"],
+        ["Datos y ejecución", "PostgreSQL serverless y AWS Lambda"],
+      ],
+      decisiones: [
+        "Representar el estado de los activos y sus movimientos con reglas de transición y auditoría por rol.",
+        "Usar códigos QR para identificar equipos y migrar la ejecución a AWS Lambda mediante Bref.",
+      ],
+      resultado: "Inventario centralizado con registro de préstamos, trazabilidad por equipo y notificaciones de vencimiento.",
+    },
     destacado: {
       orden: 2,
       titulo: "Gestión de Activos",
@@ -64,6 +98,19 @@ export const PROJECTS: Project[] = [
   {
     slug: "rutinia",
     title: "RutinIA — App de Entrenamiento Inteligente",
+    casoEstudio: {
+      rol: "Desarrollo full stack, integración de IA y diseño mobile-first.",
+      arquitectura: [
+        ["Aplicación", "Next.js y PWA"],
+        ["IA y postura", "Gemini API y MediaPipe Pose en el cliente"],
+        ["Datos y fotos", "PostgreSQL, Prisma y Cloudinary"],
+      ],
+      decisiones: [
+        "Personalizar las rutinas con un motor de sobrecarga progresiva según equipamiento y objetivo.",
+        "Realizar la comparación de postura en el dispositivo y utilizar subidas de fotos firmadas.",
+      ],
+      resultado: "Aplicación instalable con generación de rutinas, asistente conversacional y registro visual del progreso. Desplegada con cuentas de demostración.",
+    },
     destacado: {
       orden: 3,
       titulo: "RutinIA",
@@ -87,6 +134,20 @@ export const PROJECTS: Project[] = [
   {
     slug: "salonapp",
     title: "SalónApp — Gestión de Citas para Peluquerías",
+    casoEstudio: {
+      resumen: "Reservas en línea, agenda administrativa y recordatorios para centros de estética.",
+      rol: "Desarrollo full stack y automatización de la agenda.",
+      arquitectura: [
+        ["Interfaz", "Next.js y Material UI"],
+        ["Datos y acceso", "PostgreSQL, Prisma y NextAuth.js"],
+        ["Automatización", "Flujos de n8n para recordatorios"],
+      ],
+      decisiones: [
+        "Separar la reserva pública de la agenda del administrador.",
+        "Programar confirmaciones y recordatorios antes de la cita para que el salón gestione las reservas desde un panel.",
+      ],
+      resultado: "Flujo de reserva en línea con catálogo de servicios, confirmación, recordatorios y seguimiento del estado de las citas.",
+    },
     category: "Automatización",
     description: "Sistema de gestión de citas para peluquerías y centros de estética chilenos. Incluye landing page pública con catálogo de servicios, reserva online 24/7, confirmación automática por correo y recordatorios automáticos por WhatsApp antes de cada cita.",
     problem: "Las peluquerías y centros de estética pequeños de la Región del Maule gestionan sus citas a través de WhatsApp y llamadas telefónicas, lo que genera pérdida de tiempo para la dueña, clientes que olvidan sus citas sin previo aviso, y cero registro del historial de cada clienta. No existe una solución tecnológica accesible, en español y con soporte local para este segmento.",
@@ -98,6 +159,19 @@ export const PROJECTS: Project[] = [
   {
     slug: "iasocial",
     title: "IAsocial — Contenido para Redes Sociales con IA y n8n",
+    casoEstudio: {
+      rol: "Desarrollo full stack, integración de IA y orquestación de automatizaciones.",
+      arquitectura: [
+        ["Aplicación", "Next.js, Drizzle ORM y PostgreSQL"],
+        ["Generación", "n8n, Gemini API y Gotenberg"],
+        ["Publicación y despliegue", "Flujos por red social y Cloud Run"],
+      ],
+      decisiones: [
+        "Centralizar los estados y cuotas en la aplicación y orquestar la generación y publicación mediante n8n.",
+        "Incluir la revisión del cliente y diferenciar la publicación automática, el borrador y las tareas manuales según la red.",
+      ],
+      resultado: "Cinco flujos de automatización validados en n8n real. La versión 2 superó 36 de 36 casos de prueba en noviembre de 2026.",
+    },
     destacado: {
       orden: 1,
       titulo: "IAsocial",
@@ -116,6 +190,20 @@ export const PROJECTS: Project[] = [
   {
     slug: "vidrieria-demo",
     title: "Vidriería Demo — Sitio con Cotizador y Panel Autogestionable",
+    casoEstudio: {
+      resumen: "Catálogo, cotizador con fotografías y panel de administración autogestionable.",
+      rol: "Desarrollo full stack y diseño del flujo de cotización.",
+      arquitectura: [
+        ["Interfaz", "Next.js y Material UI"],
+        ["Datos y acceso", "PostgreSQL, Prisma y Auth.js"],
+        ["Archivos y despliegue", "Vercel Blob y Vercel"],
+      ],
+      decisiones: [
+        "Dividir la cotización en cinco pasos e incorporar una carga de fotografías.",
+        "Permitir editar productos, proyectos y contenido desde un panel de administración.",
+      ],
+      resultado: "Demo funcional con registro de cotizaciones, seguimiento por estados y administración del catálogo sin editar código.",
+    },
     category: "Web",
     description: "Sitio web funcional para una vidriería (aluminio, PVC y vidrios) con catálogo de productos y proyectos, cotizador multi-paso con carga de fotos y un panel de administración totalmente autogestionable.",
     problem: "Las vidrierías y talleres de aluminio pequeños no tienen presencia digital y gestionan sus cotizaciones por teléfono o WhatsApp, sin registro ni seguimiento de cada solicitud. Además, dependen de un desarrollador cada vez que necesitan cambiar un precio, subir un proyecto o actualizar su información, lo que hace inviable mantener el sitio al día.",
@@ -132,6 +220,20 @@ export const PROJECTS: Project[] = [
   {
     slug: "davielle-orfebres",
     title: "Davielle Orfebres — E-commerce de Joyería Artesanal",
+    casoEstudio: {
+      resumen: "Catálogo de joyería artesanal, blog y gestión de productos desde un panel.",
+      rol: "Desarrollo integral del sitio, catálogo y administración de contenido.",
+      arquitectura: [
+        ["Interfaz", "Next.js y Material UI"],
+        ["Datos y acceso", "PostgreSQL, Prisma y NextAuth.js"],
+        ["Imágenes y despliegue", "Cloudinary y Vercel"],
+      ],
+      decisiones: [
+        "Separar las páginas públicas del panel protegido para administrar el catálogo y el blog.",
+        "Integrar WhatsApp como canal de venta mediante mensajes por producto.",
+      ],
+      resultado: "Sitio desplegado con catálogo filtrable, blog y administración de productos, categorías y artículos.",
+    },
     category: "E-commerce",
     description: "Sitio de e-commerce para una marca de joyería artesanal, con catálogo filtrable, blog editorial, formulario de contacto y un panel de administración con CRUD completo de productos, categorías y artículos.",
     problem: "Los emprendimientos de joyería artesanal venden a través de Instagram y WhatsApp de forma manual, sin un catálogo ordenado ni un espacio propio que transmita la identidad de la marca. Esto limita la confianza del cliente, dificulta mostrar el stock actualizado y deja toda la gestión atada a mensajería informal.",
@@ -143,6 +245,20 @@ export const PROJECTS: Project[] = [
   {
     slug: "boveda-personal",
     title: "Bóveda Personal — Gestor Seguro de Credenciales",
+    casoEstudio: {
+      resumen: "Gestor personal de credenciales y documentos con cifrado, 2FA e integración MCP.",
+      rol: "Desarrollo full stack y diseño de los controles de acceso.",
+      arquitectura: [
+        ["Aplicación", "Next.js y Material UI"],
+        ["Datos y acceso", "PostgreSQL, Prisma y Auth.js con TOTP"],
+        ["Documentos e integración", "Vercel Blob privado y MCP por usuario"],
+      ],
+      decisiones: [
+        "Aplicar cifrado a nivel de campo y exigir autenticación de segundo factor.",
+        "Mantener los documentos privados y aislar el acceso MCP por usuario.",
+      ],
+      resultado: "Aplicación desplegada con categorías, gestión de datos y documentos, recordatorios e integración con asistentes mediante MCP.",
+    },
     category: "Sistemas",
     description: "Aplicación web para guardar de forma segura credenciales, enlaces y documentos, con cifrado en base de datos, segundo factor obligatorio (TOTP) y un servidor MCP por usuario para conectar el propio asistente de IA a sus datos.",
     problem: "La mayoría de las personas reutiliza contraseñas o las guarda en notas y hojas de cálculo sin cifrar, exponiéndose a filtraciones. Las alternativas comerciales son cajas negras: no se sabe cómo se almacena la información ni se puede integrar con las herramientas propias de forma controlada.",
@@ -154,6 +270,19 @@ export const PROJECTS: Project[] = [
   {
     slug: "plantfolio",
     title: "Plantfolio — Identifica y Colecciona la Flora Chilena",
+    casoEstudio: {
+      rol: "Desarrollo full stack, integración de identificación de especies y PWA.",
+      arquitectura: [
+        ["Aplicación", "Next.js y PWA"],
+        ["Identificación", "API de PlantNet y catálogo curado"],
+        ["Datos e imágenes", "PostgreSQL, Prisma y Cloudinary"],
+      ],
+      decisiones: [
+        "Unificar el frontend y la API en Next.js para mantener una aplicación instalable.",
+        "Controlar la privacidad de los hallazgos y permitir la exportación del álbum en formato Darwin Core.",
+      ],
+      resultado: "Aplicación con álbum, identificación de especies y catálogo de flora chilena. En octubre de 2026 se incorporaron 29 pruebas automatizadas y CI para lint, tests y build.",
+    },
     destacado: {
       orden: 4,
       titulo: "Plantfolio",
