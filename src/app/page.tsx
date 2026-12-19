@@ -245,7 +245,7 @@ export default function HomePage() {
 
           {/* FORMULARIO DE CONTACTO */}
           <AnimatedSection>
-            <section id="contacto" className="pb-20">
+            <section id="contacto">
               <ContactForm />
             </section>
           </AnimatedSection>
