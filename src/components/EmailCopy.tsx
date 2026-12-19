@@ -19,15 +19,14 @@ export default function EmailCopy() {
   }
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-3 mb-8">
-      <span className="text-sm font-semibold text-slate-600 dark:text-slate-300">Escríbeme:</span>
-      <a href={`mailto:${CORREO}`} className="font-mono text-sm px-3 py-2 border border-slate-300 dark:border-white/20 bg-slate-100 dark:bg-white/5 text-slate-800 dark:text-slate-100 break-all hover:underline">
+    <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+      <a href={`mailto:${CORREO}`} className="min-w-0 text-sm font-semibold text-slate-900 dark:text-slate-100 [overflow-wrap:anywhere] hover:underline">
         {CORREO}
       </a>
       <button
         type="button"
         onClick={copiar}
-        className="min-h-10 px-4 text-sm font-bold bg-transparent text-blue-700 dark:text-blue-400 border border-blue-500 transition-all duration-200 hover:drop-shadow-[0_0_6px_rgba(59,130,246,0.5)] active:translate-x-px active:translate-y-px"
+        className="min-h-11 shrink-0 px-3 text-sm font-semibold rounded-md bg-transparent text-blue-700 dark:text-blue-400 border border-slate-400 dark:border-slate-500 transition-colors hover:border-blue-500 hover:bg-slate-100 dark:hover:bg-slate-800"
       >
         {estado === "copiado" ? "¡Copiado!" : estado === "error" ? "No se pudo copiar" : "Copiar"}
       </button>

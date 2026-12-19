@@ -4,8 +4,19 @@ import { useState, FormEvent } from "react";
 import { CONTACTO } from "@/constants/contacto";
 import EmailCopy from "./EmailCopy";
 
+const MOTIVOS_CONTACTO = [
+  { etiqueta: "Oportunidad laboral", ayuda: "Cuéntame sobre el cargo, el equipo o la oportunidad..." },
+  { etiqueta: "Proyecto o automatización", ayuda: "Cuéntame qué quieres desarrollar o automatizar..." },
+  { etiqueta: "Otra consulta", ayuda: "Cuéntame cómo puedo ayudarte..." },
+];
+
+const ESTILO_CAMPO = "w-full min-w-0 min-h-11 bg-slate-50 dark:bg-slate-950/40 border border-slate-400 dark:border-slate-500 rounded-md px-3 py-2.5 text-base text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400 focus:border-blue-600 dark:focus:border-blue-400 transition-colors duration-150";
+const ESTILO_ETIQUETA = "block mb-1.5 text-sm font-semibold text-slate-800 dark:text-slate-100";
+
 export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [motivo, setMotivo] = useState("");
+  const motivoSeleccionado = MOTIVOS_CONTACTO.find((opcion) => opcion.etiqueta === motivo);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -24,6 +35,7 @@ export default function ContactForm() {
       if (res.ok) {
         setStatus("success");
         form.reset();
+        setMotivo("");
         setTimeout(() => setStatus("idle"), 5000);
       } else {
         setStatus("error");
@@ -34,120 +46,131 @@ export default function ContactForm() {
   }
 
   return (
-    <section className="bg-white/80 dark:bg-slate-900/60 backdrop-blur-lg border border-slate-200 dark:border-white/10 border-l-[3px] border-l-blue-500 rounded-none rounded-r-xl p-8 md:p-12 transition-all hover:border-slate-300 dark:hover:border-white/20 hover:border-l-blue-500">
-      <div className="max-w-2xl mx-auto">
-        <h2 className="text-3xl font-bold mb-4 text-center text-slate-900 dark:text-white">¿Tienes un proyecto en mente?</h2>
-        <p className="text-slate-600 dark:text-slate-300 text-center mb-10 text-lg">
-          Estoy disponible para nuevas oportunidades como Analista Programador o proyectos de automatización.
+    <section aria-labelledby="titulo-contacto" className="mx-auto max-w-[1010px] grid grid-cols-1 gap-y-4 md:grid-cols-[minmax(0,0.83fr)_minmax(0,1.17fr)] md:gap-x-6 lg:gap-x-11 md:items-start max-md:-ml-4 max-md:mr-10 max-[359px]:-ml-5 max-[359px]:mr-[34px]">
+      <div className="min-w-0 md:col-start-1 md:row-start-1 md:pt-2">
+        <h2 id="titulo-contacto" className="text-[28px] md:text-3xl lg:text-[38px] font-extrabold leading-tight tracking-tight text-slate-900 dark:text-white mb-4">Hablemos de tu proyecto.</h2>
+        <p className="max-w-[36ch] text-[15px] md:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+          Estoy disponible para oportunidades laborales y proyectos de desarrollo web o automatización.
         </p>
+      </div>
+
+      <section aria-labelledby="titulo-formulario" className="min-w-0 md:col-start-2 md:row-start-1 md:row-span-3 bg-white/90 dark:bg-slate-900/60 backdrop-blur-lg border border-slate-200 dark:border-white/10 border-l-[3px] border-l-blue-500 rounded-none rounded-r-xl p-4 md:p-5 lg:p-6 self-start">
+        <h3 id="titulo-formulario" className="text-xl font-bold mb-4 text-slate-900 dark:text-white">Envíame un mensaje</h3>
 
         <p className="sr-only" role="status">
           {status === "sending" ? "Enviando mensaje" : status === "success" ? "Mensaje enviado con éxito" : status === "error" ? "Hubo un error al enviar el mensaje" : ""}
         </p>
 
         {status === "success" && (
-          <div className="mb-8 bg-transparent border border-emerald-400/30 rounded-none p-4 text-center animate-fade-in">
-            <p className="text-emerald-600 dark:text-emerald-300 font-semibold">✅ ¡Mensaje enviado con éxito!</p>
-            <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Gracias por contactarme, te responderé pronto.</p>
+          <div className="mb-4 border border-emerald-400/40 rounded-md p-3">
+            <p className="text-emerald-700 dark:text-emerald-300 font-semibold">¡Mensaje enviado con éxito!</p>
+            <p className="text-slate-600 dark:text-slate-300 text-sm mt-1">Gracias por contactarme, te responderé pronto.</p>
           </div>
         )}
 
         {status === "error" && (
-          <div className="mb-8 bg-transparent border border-red-400/30 rounded-none p-4 text-center">
-            <p className="text-red-600 dark:text-red-300 font-semibold">❌ Hubo un error al enviar el mensaje.</p>
-            <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Por favor, intenta nuevamente.</p>
+          <div className="mb-4 border border-red-400/40 rounded-md p-3">
+            <p className="text-red-700 dark:text-red-300 font-semibold">Hubo un error al enviar el mensaje.</p>
+            <p className="text-slate-600 dark:text-slate-300 text-sm mt-1">Por favor, intenta nuevamente.</p>
           </div>
         )}
 
-        <EmailCopy />
-
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <label htmlFor="contacto-nombre" className="block text-sm font-semibold mb-2 text-slate-600 dark:text-slate-300">Nombre</label>
+        <form onSubmit={handleSubmit} aria-labelledby="titulo-formulario" className="space-y-3.5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div className="min-w-0">
+              <label htmlFor="contacto-nombre" className={ESTILO_ETIQUETA}>Nombre</label>
               <input
                 id="contacto-nombre"
                 type="text"
                 name="name"
                 autoComplete="name"
                 required
-                className="w-full bg-transparent border border-slate-500 dark:border-slate-500 rounded-none px-4 py-3 focus:border-blue-600 dark:focus:border-blue-400 transition-colors duration-150 text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400"
+                className={ESTILO_CAMPO}
                 placeholder="Tu nombre"
               />
             </div>
-            <div>
-              <label htmlFor="contacto-correo" className="block text-sm font-semibold mb-2 text-slate-600 dark:text-slate-300">Correo electrónico</label>
+            <div className="min-w-0">
+              <label htmlFor="contacto-correo" className={ESTILO_ETIQUETA}>Correo electrónico</label>
               <input
                 id="contacto-correo"
                 type="email"
                 name="email"
                 autoComplete="email"
                 required
-                className="w-full bg-transparent border border-slate-500 dark:border-slate-500 rounded-none px-4 py-3 focus:border-blue-600 dark:focus:border-blue-400 transition-colors duration-150 text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400"
+                className={ESTILO_CAMPO}
                 placeholder="tu@email.com"
               />
             </div>
           </div>
+
           <div>
-            <label htmlFor="contacto-mensaje" className="block text-sm font-semibold mb-2 text-slate-600 dark:text-slate-300">Mensaje</label>
+            <label htmlFor="contacto-motivo" className={ESTILO_ETIQUETA}>
+              Motivo de contacto <span className="font-normal text-slate-600 dark:text-slate-400">(opcional)</span>
+            </label>
+            <select
+              id="contacto-motivo"
+              name="motivo"
+              value={motivo}
+              onChange={(evento) => setMotivo(evento.target.value)}
+              className={ESTILO_CAMPO}
+            >
+              <option value="">Selecciona un motivo</option>
+              {MOTIVOS_CONTACTO.map((opcion) => <option key={opcion.etiqueta} value={opcion.etiqueta}>{opcion.etiqueta}</option>)}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="contacto-mensaje" className={ESTILO_ETIQUETA}>Mensaje</label>
             <textarea
               id="contacto-mensaje"
               name="message"
               required
-              rows={4}
-              className="w-full bg-transparent border border-slate-500 dark:border-slate-500 rounded-none px-4 py-3 focus:border-blue-600 dark:focus:border-blue-400 transition-colors duration-150 text-slate-900 dark:text-white resize-none placeholder:text-slate-600 dark:placeholder:text-slate-400"
-              placeholder="Cuéntame sobre tu proyecto o consulta..."
-            ></textarea>
+              rows={3}
+              className={ESTILO_CAMPO + " min-h-24 resize-y"}
+              placeholder={motivoSeleccionado?.ayuda ?? "Cuéntame sobre tu proyecto o consulta..."}
+            />
           </div>
 
-          <input type="hidden" name="_subject" value="Nuevo contacto desde Portafolio Web" />
+          <input type="hidden" name="_subject" value={motivoSeleccionado ? "Nuevo contacto desde Portafolio Web - " + motivoSeleccionado.etiqueta : "Nuevo contacto desde Portafolio Web"} />
 
-          <button
-            type="submit"
-            disabled={status === "sending"}
-            className="w-full bg-transparent text-blue-700 dark:text-blue-400 font-bold py-4 rounded-none border border-blue-500 shadow-[3px_3px_0px_rgb(59,130,246)] hover:shadow-[4px_4px_0px_rgb(59,130,246)] hover:drop-shadow-[0_0_12px_rgba(59,130,246,0.5)] active:shadow-[1px_1px_0px_rgb(59,130,246)] active:translate-x-px active:translate-y-px transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
-          >
-            {status === "sending" ? "Enviando..." : "Enviar Mensaje"}
-          </button>
+          <div className="flex justify-end">
+            <button
+              type="submit"
+              disabled={status === "sending"}
+              className="inline-flex items-center justify-center gap-3 w-full md:w-auto min-h-11 px-5 py-2.5 bg-blue-600 text-white text-sm font-bold rounded-none rounded-r-md border border-blue-500 shadow-[3px_3px_0px_rgb(29,78,216)] hover:bg-blue-700 active:shadow-[1px_1px_0px_rgb(29,78,216)] active:translate-x-px active:translate-y-px transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              {status === "sending" ? "Enviando..." : "Enviar mensaje"}
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
         </form>
+      </section>
 
-        {/* Separador */}
-        <div className="flex items-center gap-4 my-10" aria-hidden="true">
-          <div className="h-px flex-1 bg-slate-200 dark:bg-white/10"></div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">o</span>
-          <div className="h-px flex-1 bg-slate-200 dark:bg-white/10"></div>
-        </div>
-
-        {/* Invitación a iasmtech.com */}
+      <div className="min-w-0 md:col-start-1 md:row-start-2">
+        <h3 className="text-sm font-semibold text-slate-600 dark:text-slate-300 mb-2">Contacto directo</h3>
+        <EmailCopy />
         <a
-          href="https://iasmtech.com"
+          href={CONTACTO.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          className="group block relative overflow-hidden border border-slate-200 dark:border-white/10 border-l-[3px] border-l-emerald-500 rounded-none rounded-r-xl bg-gradient-to-br from-emerald-50/60 to-white dark:from-emerald-500/10 dark:to-slate-900/40 backdrop-blur-lg p-8 transition-all duration-300 hover:border-emerald-400/50 hover:border-l-emerald-500 hover:drop-shadow-[0_0_16px_rgba(16,185,129,0.15)]"
+          className="inline-flex items-center gap-2 min-h-11 mt-2 text-sm font-semibold text-blue-700 dark:text-blue-400 hover:underline"
         >
-          <div className="flex flex-col md:flex-row md:items-center gap-6 md:justify-between">
-            <div className="flex-1">
-              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-3">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
-                Mis Servicios
-              </span>
-              <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
-                ¿Buscas una solución digital para tu negocio?
-              </h3>
-              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                En <strong className="text-slate-900 dark:text-white">iasmtech</strong> desarrollo sitios web, tiendas online, aplicaciones y automatizaciones a medida para PYMES y emprendedores del Maule.
-              </p>
-            </div>
-            <span className="flex-shrink-0 inline-flex items-center gap-2 self-start md:self-center bg-transparent text-emerald-600 dark:text-emerald-400 font-bold px-6 py-3.5 rounded-none border border-emerald-500 shadow-[3px_3px_0px_rgb(16,185,129)] group-hover:shadow-[4px_4px_0px_rgb(16,185,129)] group-active:shadow-[1px_1px_0px_rgb(16,185,129)] transition-all duration-200 whitespace-nowrap">
-              Visitar iasmtech.com
-              <svg className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-            </span>
-          </div>
+          LinkedIn · Perfil profesional <span aria-hidden="true">↗</span>
         </a>
       </div>
+
+      <a
+        href="https://iasmtech.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group min-w-0 md:col-start-1 md:row-start-3 block border border-emerald-200 dark:border-emerald-500/30 border-l-[3px] border-l-emerald-500 rounded-none rounded-r-xl bg-emerald-50 dark:bg-emerald-950/40 p-4 transition-colors hover:border-emerald-500"
+      >
+        <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1">¿Buscas una solución digital para tu negocio?</h3>
+        <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">En <strong className="text-slate-900 dark:text-white">iasmtech</strong> desarrollo sitios web, aplicaciones y automatizaciones para PYMEs y emprendedores del Maule.</p>
+        <span className="inline-flex items-center gap-2 min-h-11 mt-2 text-sm font-bold text-emerald-700 dark:text-emerald-300 group-hover:underline">
+          Visitar iasmtech.com <span aria-hidden="true">↗</span>
+        </span>
+      </a>
     </section>
   );
 }
