@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ATRIBUTO_VIDRIO, CLAVE_VIDRIO_VISTO, MARCA_VIDRIO_LISTO, MARCA_VIDRIO_PENDIENTE, PARAMETRO_REPETIR } from "@/lib/vidrio/activacion";
 import type { crearVidrio } from "@/lib/vidrio/motor";
 
@@ -14,6 +14,8 @@ const PISTAS = [
   "Abriendo el portafolio…",
 ];
 
+const sinSuscripcion = () => () => {};
+
 export default function PantallaVidrio() {
   const ruta = usePathname();
   const pantalla = useRef<HTMLDialogElement>(null);
@@ -21,8 +23,13 @@ export default function PantallaVidrio() {
   const nucleo = useRef<HTMLButtonElement>(null);
   const motor = useRef<ReturnType<typeof crearVidrio> | null>(null);
   const cerrar = useRef<() => void>(() => {});
-  const preferenciaSonido = useRef(false);
-  const [sonidoActivo, setSonidoActivo] = useState(false);
+  const preferenciaVibracion = useRef(false);
+  const [vibracionActiva, setVibracionActiva] = useState(false);
+  const admiteVibracion = useSyncExternalStore(
+    sinSuscripcion,
+    () => typeof navigator.vibrate === "function",
+    () => false
+  );
   const [golpes, setGolpes] = useState(0);
 
   useEffect(() => {
@@ -78,7 +85,7 @@ export default function PantallaVidrio() {
           alGolpear: setGolpes,
           alRomper: () => contenedor.setAttribute("data-rompiendo", ""),
           alTerminar: quitar,
-          sonidoHabilitado: () => preferenciaSonido.current,
+          vibracionHabilitada: () => preferenciaVibracion.current,
         });
         contenedor.setAttribute("data-listo", "");
         contenedor.showModal();
@@ -102,9 +109,9 @@ export default function PantallaVidrio() {
     if (rectangulo) motor.current?.presionar(rectangulo.x + rectangulo.width / 2, rectangulo.y + rectangulo.height / 2);
   }
 
-  function alternarSonido() {
-    preferenciaSonido.current = !preferenciaSonido.current;
-    setSonidoActivo(preferenciaSonido.current);
+  function alternarVibracion() {
+    preferenciaVibracion.current = !preferenciaVibracion.current;
+    setVibracionActiva(preferenciaVibracion.current);
   }
 
   return (
@@ -148,9 +155,11 @@ export default function PantallaVidrio() {
         </div>
         <footer className="vidrio-pie">
           <span>Experiencia interactiva</span>
-          <button type="button" className="vidrio-enlace" aria-pressed={sonidoActivo} onClick={alternarSonido}>
-            <span aria-hidden="true">♪</span> Sonido {sonidoActivo ? "activado" : "desactivado"}
-          </button>
+          {admiteVibracion && (
+            <button type="button" className="vidrio-enlace" aria-pressed={vibracionActiva} onClick={alternarVibracion}>
+              Vibración <span aria-hidden="true">{vibracionActiva ? "activada" : "desactivada"}</span>
+            </button>
+          )}
           <span className="vidrio-atajo"><kbd>Esc</kbd> para entrar directamente</span>
         </footer>
       </div>

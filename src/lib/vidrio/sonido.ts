@@ -6,7 +6,7 @@ export function crearSonido() {
   function sonar(duracion: number, volumen: number, tintineos: number) {
     try {
       contexto ??= new AudioContext();
-      contexto.resume();
+      void contexto.resume().catch(() => {});
       const ahora = contexto.currentTime;
       const muestras = Math.floor(contexto.sampleRate * duracion);
       const bufer = contexto.createBuffer(1, muestras, contexto.sampleRate);

@@ -33,10 +33,10 @@ interface Opciones {
   alGolpear: (golpe: number) => void;
   alRomper: () => void;
   alTerminar: () => void;
-  sonidoHabilitado: () => boolean;
+  vibracionHabilitada: () => boolean;
 }
 
-export function crearVidrio(lienzo: HTMLCanvasElement, { alGolpear, alRomper, alTerminar, sonidoHabilitado }: Opciones) {
+export function crearVidrio(lienzo: HTMLCanvasElement, { alGolpear, alRomper, alTerminar, vibracionHabilitada }: Opciones) {
   const contexto = lienzo.getContext("2d");
   if (!contexto) throw new Error("El navegador no permite dibujar el vidrio");
   const ctx: CanvasRenderingContext2D = contexto;
@@ -318,10 +318,8 @@ export function crearVidrio(lienzo: HTMLCanvasElement, { alGolpear, alRomper, al
 
     if (golpe < GOLPES_PARA_ROMPER) {
       marcas.push(grietaLocal(x, y, Math.hypot(ancho, alto) * (golpe === 1 ? 0.25 : 0.46)));
-      if (sonidoHabilitado()) {
-        sonido.sonar(0.12 + golpe * 0.08, 0.18 + golpe * 0.09, golpe * 4);
-        navigator.vibrate?.(20 + golpe * 20);
-      }
+      sonido.sonar(0.12 + golpe * 0.08, 0.18 + golpe * 0.09, golpe * 4);
+      if (vibracionHabilitada()) navigator.vibrate?.(20 + golpe * 20);
       return;
     }
 
@@ -339,15 +337,13 @@ export function crearVidrio(lienzo: HTMLCanvasElement, { alGolpear, alRomper, al
         vida: 0.5 + Math.random(),
       };
     });
-    if (sonidoHabilitado()) {
-      sonido.sonar(1.1, 0.45, 28);
-      navigator.vibrate?.([50, 30, 90]);
-    }
+    sonido.sonar(1.1, 0.45, 28);
+    if (vibracionHabilitada()) navigator.vibrate?.([50, 30, 90]);
     inicioRotura = performance.now();
   }
 
   function alPresionar(evento: PointerEvent) {
-    if (!evento.isPrimary) return;
+    if (!evento.isPrimary || evento.button !== 0) return;
     evento.preventDefault();
     presionar(evento.clientX, evento.clientY);
   }
@@ -373,7 +369,7 @@ export function crearVidrio(lienzo: HTMLCanvasElement, { alGolpear, alRomper, al
   function destruir() {
     terminado = true;
     cancelAnimationFrame(cuadroId);
-    lienzo.removeEventListener("pointerdown", alPresionar);
+    lienzo.removeEventListener("pointerup", alPresionar);
     lienzo.removeEventListener("pointermove", alMover);
     lienzo.removeEventListener("pointerleave", alSalir);
     window.removeEventListener("resize", alRedimensionar);
@@ -381,7 +377,7 @@ export function crearVidrio(lienzo: HTMLCanvasElement, { alGolpear, alRomper, al
   }
 
   medir();
-  lienzo.addEventListener("pointerdown", alPresionar);
+  lienzo.addEventListener("pointerup", alPresionar);
   lienzo.addEventListener("pointermove", alMover);
   lienzo.addEventListener("pointerleave", alSalir);
   window.addEventListener("resize", alRedimensionar);
