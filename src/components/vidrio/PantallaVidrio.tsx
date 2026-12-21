@@ -1,16 +1,29 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
-import { ATRIBUTO_VIDRIO, MARCA_VIDRIO_LISTO, MARCA_VIDRIO_PENDIENTE } from "@/lib/vidrio/activacion";
+import { useEffect, useRef, useState } from "react";
+import { ATRIBUTO_VIDRIO, CLAVE_VIDRIO_VISTO, MARCA_VIDRIO_LISTO, MARCA_VIDRIO_PENDIENTE, PARAMETRO_REPETIR } from "@/lib/vidrio/activacion";
+import type { crearVidrio } from "@/lib/vidrio/motor";
 
 type ConMarcas = Window & { [MARCA_VIDRIO_LISTO]?: boolean; [MARCA_VIDRIO_PENDIENTE]?: boolean };
 
+const PISTAS = [
+  "Toca el vidrio tres veces para abrirlo",
+  "Un golpe más cerca de descubrirlo",
+  "Un último toque para entrar",
+  "Abriendo el portafolio…",
+];
+
 export default function PantallaVidrio() {
   const ruta = usePathname();
-  const pantalla = useRef<HTMLDivElement>(null);
+  const pantalla = useRef<HTMLDialogElement>(null);
   const lienzo = useRef<HTMLCanvasElement>(null);
+  const nucleo = useRef<HTMLButtonElement>(null);
+  const motor = useRef<ReturnType<typeof crearVidrio> | null>(null);
   const cerrar = useRef<() => void>(() => {});
+  const preferenciaSonido = useRef(false);
+  const [sonidoActivo, setSonidoActivo] = useState(false);
+  const [golpes, setGolpes] = useState(0);
 
   useEffect(() => {
     const raiz = document.documentElement;
@@ -20,48 +33,59 @@ export default function PantallaVidrio() {
     if (!contenedor || !superficie || !marcas[MARCA_VIDRIO_PENDIENTE]) return;
     raiz.setAttribute(ATRIBUTO_VIDRIO, "");
 
-    let vidrio: { presionar: () => void; destruir: () => void } | null = null;
     let cancelado = false;
     const desbordeAnterior = document.body.style.overflow;
+    const observador = new MutationObserver(() => {
+      if (!raiz.hasAttribute(ATRIBUTO_VIDRIO)) quitar(false);
+    });
 
     const liberar = () => {
-      vidrio?.destruir();
-      vidrio = null;
+      observador.disconnect();
+      motor.current?.destruir();
+      motor.current = null;
+      if (contenedor.open) contenedor.close();
       document.body.style.overflow = desbordeAnterior;
-      window.removeEventListener("keydown", alTeclear);
     };
-    const quitar = () => {
+    function quitar(visto = true) {
+      if (cancelado) return;
       cancelado = true;
+      if (visto) {
+        try { sessionStorage.setItem(CLAVE_VIDRIO_VISTO, "1"); } catch {}
+      }
       marcas[MARCA_VIDRIO_PENDIENTE] = false;
       raiz.removeAttribute(ATRIBUTO_VIDRIO);
       liberar();
-    };
-    function alTeclear(evento: KeyboardEvent) {
-      if (evento.key === "Escape") return quitar();
-      if (evento.target instanceof HTMLButtonElement) return;
-      if ((evento.key === "Enter" || evento.key === " ") && !evento.repeat) {
-        evento.preventDefault();
-        vidrio?.presionar();
+      if (location.pathname === "/") {
+        const url = new URL(location.href);
+        if (url.searchParams.has(PARAMETRO_REPETIR)) {
+          url.searchParams.delete(PARAMETRO_REPETIR);
+          history.replaceState(history.state, "", url);
+        }
+        if (visto) document.getElementById("contenido-principal")?.focus({ preventScroll: true });
       }
     }
 
     cerrar.current = quitar;
     document.body.style.overflow = "hidden";
     window.scrollTo(0, 0);
-    window.addEventListener("keydown", alTeclear);
+    observador.observe(raiz, { attributeFilter: [ATRIBUTO_VIDRIO] });
 
     import("@/lib/vidrio/motor")
       .then(({ crearVidrio }) => {
         if (cancelado) return;
-        if (!marcas[MARCA_VIDRIO_PENDIENTE]) return quitar();
-        vidrio = crearVidrio(superficie, {
+        if (!marcas[MARCA_VIDRIO_PENDIENTE]) return quitar(false);
+        motor.current = crearVidrio(superficie, {
+          alGolpear: setGolpes,
           alRomper: () => contenedor.setAttribute("data-rompiendo", ""),
           alTerminar: quitar,
+          sonidoHabilitado: () => preferenciaSonido.current,
         });
         contenedor.setAttribute("data-listo", "");
+        contenedor.showModal();
         marcas[MARCA_VIDRIO_LISTO] = true;
+        nucleo.current?.focus({ preventScroll: true });
       })
-      .catch(quitar);
+      .catch(() => quitar(false));
 
     return () => {
       cancelado = true;
@@ -73,17 +97,63 @@ export default function PantallaVidrio() {
     if (ruta !== "/") cerrar.current();
   }, [ruta]);
 
+  function golpearNucleo() {
+    const rectangulo = nucleo.current?.getBoundingClientRect();
+    if (rectangulo) motor.current?.presionar(rectangulo.x + rectangulo.width / 2, rectangulo.y + rectangulo.height / 2);
+  }
+
+  function alternarSonido() {
+    preferenciaSonido.current = !preferenciaSonido.current;
+    setSonidoActivo(preferenciaSonido.current);
+  }
+
   return (
-    <div ref={pantalla} className="vidrio" role="dialog" aria-label="Portada de vidrio">
+    <dialog
+      ref={pantalla}
+      className="vidrio"
+      aria-labelledby="vidrio-titulo"
+      aria-describedby="vidrio-pista"
+      data-golpes={golpes}
+      onCancel={(evento) => { evento.preventDefault(); cerrar.current(); }}
+    >
       <div className="vidrio-fondo" aria-hidden="true" />
-      <button
-        type="button"
-        onClick={() => cerrar.current()}
-        className="sr-only z-10 border border-cyan-300 bg-slate-950 px-4 py-3 text-sm font-bold text-white focus:not-sr-only focus:absolute focus:right-4 focus:top-4"
-      >
-        Saltar la portada y ver el portafolio
-      </button>
-      <canvas ref={lienzo} tabIndex={0} aria-label="Presiona tres veces para romper el vidrio y ver el portafolio" />
-    </div>
+      <canvas ref={lienzo} aria-hidden="true" />
+      <div className="vidrio-interfaz">
+        <header className="vidrio-barra">
+          <div className="vidrio-identidad"><span aria-hidden="true">IS</span>Iván Solís</div>
+          <button type="button" className="vidrio-enlace" onClick={() => cerrar.current()}>
+            Ir al portafolio <span aria-hidden="true">→</span>
+          </button>
+        </header>
+        <div className="vidrio-centro">
+          <button
+            ref={nucleo}
+            type="button"
+            className="vidrio-nucleo"
+            aria-label={`Toca el vidrio. ${golpes} de 3 golpes`}
+            onClick={golpearNucleo}
+            disabled={golpes === 3}
+          >
+            <span className="vidrio-nucleo-punto" aria-hidden="true" />
+            <span className="vidrio-nucleo-interior" aria-hidden="true" />
+          </button>
+          <div className="vidrio-texto">
+            <h2 id="vidrio-titulo">Descubre mi portafolio</h2>
+            <p id="vidrio-pista" role="status">{PISTAS[golpes]}</p>
+          </div>
+          <div className="vidrio-progreso" aria-hidden="true">
+            {[0, 1, 2].map((paso) => <span key={paso} className={paso < golpes ? "vidrio-paso activo" : "vidrio-paso"} />)}
+            <span>{golpes} / 3</span>
+          </div>
+        </div>
+        <footer className="vidrio-pie">
+          <span>Experiencia interactiva</span>
+          <button type="button" className="vidrio-enlace" aria-pressed={sonidoActivo} onClick={alternarSonido}>
+            <span aria-hidden="true">♪</span> Sonido {sonidoActivo ? "activado" : "desactivado"}
+          </button>
+          <span className="vidrio-atajo"><kbd>Esc</kbd> para entrar directamente</span>
+        </footer>
+      </div>
+    </dialog>
   );
 }

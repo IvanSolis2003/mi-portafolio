@@ -4,11 +4,8 @@ import { crearSonido } from "./sonido";
 export const GOLPES_PARA_ROMPER = 3;
 
 const GRIETA_MS = 300;
-const BLANCO_APARECE_MS = 700;
-const BLANCO_ONDA_MS = 1800;
-const BLANCO_RADIO = 46;
-const BLANCO_COLOR = "#fb7185";
 const ANCHO_MOVIL = 640;
+const OPACIDAD_VIDRIO = [1, 0.62, 0.32];
 
 interface Pieza {
   imagen: HTMLCanvasElement;
@@ -33,19 +30,20 @@ interface Astilla {
 }
 
 interface Opciones {
+  alGolpear: (golpe: number) => void;
   alRomper: () => void;
   alTerminar: () => void;
+  sonidoHabilitado: () => boolean;
 }
 
-export function crearVidrio(lienzo: HTMLCanvasElement, { alRomper, alTerminar }: Opciones) {
+export function crearVidrio(lienzo: HTMLCanvasElement, { alGolpear, alRomper, alTerminar, sonidoHabilitado }: Opciones) {
   const contexto = lienzo.getContext("2d");
   if (!contexto) throw new Error("El navegador no permite dibujar el vidrio");
   const ctx: CanvasRenderingContext2D = contexto;
 
   const sonido = crearSonido();
   const puntero = { x: 0, y: 0, vistoX: 0, vistoY: 0, activo: false };
-  const creado = performance.now();
-  const ultimoGolpe = { x: 0, y: 0, momento: creado };
+  const ultimoGolpe = { x: 0, y: 0, momento: performance.now() };
   const marcas: Punto[][][] = [];
   let ancho = 0;
   let alto = 0;
@@ -68,9 +66,9 @@ export function crearVidrio(lienzo: HTMLCanvasElement, { alRomper, alTerminar }:
     const largo = Math.hypot(ancho, alto);
 
     const tinte = g.createLinearGradient(0, 0, ancho, alto);
-    tinte.addColorStop(0, "rgba(6,14,30,0.86)");
-    tinte.addColorStop(0.45, "rgba(10,28,48,0.72)");
-    tinte.addColorStop(1, "rgba(16,10,38,0.88)");
+    tinte.addColorStop(0, "rgba(6,14,30,0.74)");
+    tinte.addColorStop(0.45, "rgba(10,28,48,0.60)");
+    tinte.addColorStop(1, "rgba(12,20,38,0.78)");
     g.fillStyle = tinte;
     g.fillRect(0, 0, ancho, alto);
 
@@ -97,9 +95,9 @@ export function crearVidrio(lienzo: HTMLCanvasElement, { alRomper, alTerminar }:
       g.fillStyle = `rgba(255,255,255,${Math.random() * 0.07})`;
       g.fillRect(Math.random() * ancho, Math.random() * alto, 1, 1);
     }
-    g.strokeStyle = "rgba(125,211,252,0.28)";
-    g.lineWidth = 2;
-    g.strokeRect(1, 1, ancho - 2, alto - 2);
+    g.strokeStyle = "rgba(186,230,253,0.15)";
+    g.lineWidth = 1;
+    g.strokeRect(10, 10, ancho - 20, alto - 20);
     return imagen;
   }
 
@@ -125,6 +123,13 @@ export function crearVidrio(lienzo: HTMLCanvasElement, { alRomper, alTerminar }:
 
   function dibujarMarcas() {
     for (const marca of marcas) for (const linea of marca) trazarGrieta(linea, 0.9);
+  }
+
+  function dibujarTextura() {
+    ctx.save();
+    ctx.globalAlpha = OPACIDAD_VIDRIO[marcas.length];
+    ctx.drawImage(textura, 0, 0, ancho, alto);
+    ctx.restore();
   }
 
   function dibujarRed(avance: number, origen: Punto) {
@@ -163,7 +168,9 @@ export function crearVidrio(lienzo: HTMLCanvasElement, { alRomper, alTerminar }:
     g.closePath();
     g.save();
     g.clip();
+    g.globalAlpha = OPACIDAD_VIDRIO[marcas.length];
     g.drawImage(textura, 0, 0, ancho, alto);
+    g.globalAlpha = 1;
     const mezcla = Math.random();
     const reflejo = g.createLinearGradient(x0, y0, x1, y1);
     reflejo.addColorStop(0, `rgba(186,230,253,${mezcla * 0.22})`);
@@ -223,50 +230,6 @@ export function crearVidrio(lienzo: HTMLCanvasElement, { alRomper, alTerminar }:
     ctx.fillRect(0, 0, ancho, alto);
   }
 
-  function trazarArco(radio: number, color: string, grosor: number, desde = 0, hasta = Math.PI * 2) {
-    ctx.beginPath();
-    ctx.arc(0, 0, radio, desde, hasta);
-    ctx.strokeStyle = color;
-    ctx.lineWidth = grosor;
-    ctx.stroke();
-  }
-
-  function rellenarDisco(radio: number, color: string) {
-    ctx.beginPath();
-    ctx.arc(0, 0, radio, 0, Math.PI * 2);
-    ctx.fillStyle = color;
-    ctx.fill();
-  }
-
-  function dibujarBlanco(ahora: number) {
-    const golpes = marcas.length;
-    const aparicion = Math.max(0, Math.min(1, (ahora - creado) / BLANCO_APARECE_MS));
-    const latido = 1 + Math.sin(ahora / 260) * 0.06;
-    const radio = BLANCO_RADIO * latido * (golpes ? 0.75 : 1) * (2 - aparicion);
-
-    ctx.save();
-    ctx.translate(golpes ? ultimoGolpe.x : ancho / 2, golpes ? ultimoGolpe.y : alto / 2);
-    ctx.globalAlpha = aparicion;
-    for (const desfase of [0, BLANCO_ONDA_MS / 2]) {
-      const onda = ((ahora + desfase) % BLANCO_ONDA_MS) / BLANCO_ONDA_MS;
-      trazarArco(radio + onda * 62, `rgba(186,230,253,${0.6 * (1 - onda)})`, 2);
-    }
-    rellenarDisco(radio + 6, "rgba(6,14,30,0.45)");
-    ctx.shadowColor = BLANCO_COLOR;
-    ctx.shadowBlur = 18;
-    trazarArco(radio, "rgba(255,255,255,0.95)", 3);
-    trazarArco(radio * 0.64, BLANCO_COLOR, radio * 0.16);
-    trazarArco(radio * 0.32, "rgba(255,255,255,0.95)", 3);
-    rellenarDisco(radio * 0.13, BLANCO_COLOR);
-    ctx.shadowBlur = 0;
-    for (let i = 0; golpes && i < GOLPES_PARA_ROMPER; i++) {
-      const tramo = (Math.PI * 2) / GOLPES_PARA_ROMPER;
-      const desde = -Math.PI / 2 + tramo * i + 0.16;
-      trazarArco(radio + 12, i < golpes ? "#67e8f9" : "rgba(255,255,255,0.28)", 4, desde, desde + tramo - 0.32);
-    }
-    ctx.restore();
-  }
-
   function sacudir(fuerza: number) {
     ctx.translate((Math.random() - 0.5) * fuerza, (Math.random() - 0.5) * fuerza);
   }
@@ -324,15 +287,14 @@ export function crearVidrio(lienzo: HTMLCanvasElement, { alRomper, alTerminar }:
     if (!fractura) {
       const golpe = marcas.length ? Math.max(0, 1 - (ahora - ultimoGolpe.momento) / 220) : 0;
       sacudir(golpe * (5 + marcas.length * 3));
-      ctx.drawImage(textura, 0, 0, ancho, alto);
+      dibujarTextura();
       dibujarLuz();
       dibujarDestello(ahora);
       dibujarMarcas();
-      dibujarBlanco(ahora);
     } else if (ahora - inicioRotura < GRIETA_MS) {
       const avance = Math.max(0, ahora - inicioRotura) / GRIETA_MS;
       sacudir((1 - avance) * 14);
-      ctx.drawImage(textura, 0, 0, ancho, alto);
+      dibujarTextura();
       dibujarMarcas();
       dibujarRed(1 - Math.pow(1 - avance, 3), [ultimoGolpe.x, ultimoGolpe.y]);
     } else {
@@ -352,11 +314,14 @@ export function crearVidrio(lienzo: HTMLCanvasElement, { alRomper, alTerminar }:
     ultimoGolpe.y = y;
     ultimoGolpe.momento = performance.now();
     const golpe = marcas.length + 1;
+    alGolpear(golpe);
 
     if (golpe < GOLPES_PARA_ROMPER) {
-      marcas.push(grietaLocal(x, y, 60 + golpe * 80));
-      sonido.sonar(0.12 + golpe * 0.08, 0.18 + golpe * 0.09, golpe * 4);
-      navigator.vibrate?.(20 + golpe * 20);
+      marcas.push(grietaLocal(x, y, Math.hypot(ancho, alto) * (golpe === 1 ? 0.25 : 0.46)));
+      if (sonidoHabilitado()) {
+        sonido.sonar(0.12 + golpe * 0.08, 0.18 + golpe * 0.09, golpe * 4);
+        navigator.vibrate?.(20 + golpe * 20);
+      }
       return;
     }
 
@@ -374,8 +339,10 @@ export function crearVidrio(lienzo: HTMLCanvasElement, { alRomper, alTerminar }:
         vida: 0.5 + Math.random(),
       };
     });
-    sonido.sonar(1.1, 0.45, 28);
-    navigator.vibrate?.([50, 30, 90]);
+    if (sonidoHabilitado()) {
+      sonido.sonar(1.1, 0.45, 28);
+      navigator.vibrate?.([50, 30, 90]);
+    }
     inicioRotura = performance.now();
   }
 
