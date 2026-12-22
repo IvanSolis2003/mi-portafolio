@@ -9,6 +9,7 @@ import Navbar from 'src/components/Navbar';
 import ParticlesBg from 'src/components/ParticlesBg';
 import HeroStats from 'src/components/HeroStats';
 import HeroOrbit from 'src/components/HeroOrbit';
+import FranjaIndicadores from 'src/components/FranjaIndicadores';
 import Footer from 'src/components/Footer';
 import TextoConNegritas from 'src/components/TextoConNegritas';
 import { CONTACTO, DATOS_RAPIDOS, EDUCACION, EXPERIENCIA, FORMACION_PROYECTADA, NOMBRE, PRESENTACION_PORTADA, RUTAS_FORMACION, SOBRE_MI, TITULO_PORTADA } from 'src/constants/portfolio';
@@ -248,6 +249,11 @@ export default function HomePage() {
             <section id="contacto">
               <ContactForm />
             </section>
+          </AnimatedSection>
+
+          {/* INDICADORES DE CHILE Y CLIMA */}
+          <AnimatedSection>
+            <FranjaIndicadores />
           </AnimatedSection>
 
         </SeccionesPortafolio>

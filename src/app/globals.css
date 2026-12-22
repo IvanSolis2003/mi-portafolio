@@ -506,3 +506,36 @@ html.dark main :is(a, button, input, textarea, summary, [tabindex="0"]):focus-vi
 html.dark .navegacion-portafolio :is(a, button):focus-visible {
   outline-color: #93c5fd;
 }
+
+.franja-ventana {
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+.franja-pista {
+  animation: franja-mover 60s linear infinite;
+}
+.franja-indicadores:hover .franja-pista,
+.franja-indicadores:focus-within .franja-pista,
+.franja-indicadores[data-pausado="true"] .franja-pista {
+  animation-play-state: paused;
+}
+@keyframes franja-mover {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .franja-pista {
+    animation: none;
+    width: auto;
+  }
+  .franja-copia:not(:first-child),
+  .franja-boton {
+    display: none;
+  }
+  .franja-copia {
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+  }
+  .franja-ventana {
+    mask-image: none;
+  }
+}
