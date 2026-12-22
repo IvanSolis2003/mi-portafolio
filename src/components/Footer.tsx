@@ -10,6 +10,9 @@ export default function Footer() {
         <p className="text-xs mt-2 text-slate-600 dark:text-slate-400">
           Talca, Región del Maule, Chile.
         </p>
+        <p className="text-xs mt-2 text-slate-600 dark:text-slate-400">
+          Indicadores del <a href="https://www.bcentral.cl" target="_blank" rel="noopener noreferrer" className="underline hover:text-blue-700 dark:hover:text-blue-400">Banco Central de Chile</a>, consultados con <a href="https://github.com/IvanSolis2003/chile-mcp" target="_blank" rel="noopener noreferrer" className="underline hover:text-blue-700 dark:hover:text-blue-400">chile-mcp</a>. Clima según tu conexión, de <a href="https://open-meteo.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-blue-700 dark:hover:text-blue-400">Open-Meteo</a>.
+        </p>
         <a
           href={`/?${PARAMETRO_REPETIR}=1`}
           className="inline-flex items-center min-h-11 text-xs mt-2 text-blue-700 dark:text-blue-400 hover:underline motion-reduce:hidden"

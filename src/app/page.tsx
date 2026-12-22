@@ -24,6 +24,7 @@ export default function HomePage() {
         <header className="border-b border-slate-200 dark:border-white/10 relative overflow-hidden pt-16">
           <div className="absolute inset-0 bg-slate-100/60 dark:bg-slate-900/40 backdrop-blur-sm -z-10"></div>
           <ParticlesBg />
+          <FranjaIndicadores />
           <div className="max-w-6xl mx-auto px-5 sm:px-8 py-9 md:py-16 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,0.85fr)] gap-6 lg:gap-16 items-center">
               <div className="min-w-0">
@@ -249,11 +250,6 @@ export default function HomePage() {
             <section id="contacto">
               <ContactForm />
             </section>
-          </AnimatedSection>
-
-          {/* INDICADORES DE CHILE Y CLIMA */}
-          <AnimatedSection>
-            <FranjaIndicadores />
           </AnimatedSection>
 
         </SeccionesPortafolio>
