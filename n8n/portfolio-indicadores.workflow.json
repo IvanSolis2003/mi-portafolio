@@ -1,0 +1,155 @@
+{
+  "name": "Portafolio - Indicadores de Chile",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "portfolio-indicadores",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "c3d4e5f6-0100-4000-8000-000000000001",
+      "name": "Webhook indicadores",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "5d2a8b1c-3e4f-4a6b-9c7d-8e9f0a1b2c3d",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REEMPLAZAR",
+          "name": "Portafolio chat - header secreto"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return ['uf', 'dolar', 'euro', 'utm', 'ipc'].map((codigo) => ({ json: { codigo } }));"
+      },
+      "id": "c3d4e5f6-0200-4000-8000-000000000002",
+      "name": "Lista de indicadores",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=http://chile-mcp:8080/v1/indicadores/{{ $json.codigo }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 8000
+        }
+      },
+      "id": "c3d4e5f6-0300-4000-8000-000000000003",
+      "name": "Consultar chile-mcp",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REEMPLAZAR",
+          "name": "chile-mcp - Bearer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const indicadores = $input.all()\n  .map((item) => item.json)\n  .filter((dato) => dato.indicador && dato.valor && dato.fecha_vigencia)\n  .map(({ indicador, valor, unidad, fecha_vigencia, dato_en_cache }) => ({ indicador, valor, unidad, fecha_vigencia, dato_en_cache: dato_en_cache === true }));\n\nreturn [{ json: { ok: indicadores.length > 0, indicadores } }];"
+      },
+      "id": "c3d4e5f6-0400-4000-8000-000000000004",
+      "name": "Armar respuesta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { indicadores: $json.indicadores } }}",
+        "options": {
+          "responseCode": "={{ $json.ok ? 200 : 503 }}"
+        }
+      },
+      "id": "c3d4e5f6-0500-4000-8000-000000000005",
+      "name": "Responder",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook indicadores": {
+      "main": [
+        [
+          {
+            "node": "Lista de indicadores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lista de indicadores": {
+      "main": [
+        [
+          {
+            "node": "Consultar chile-mcp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar chile-mcp": {
+      "main": [
+        [
+          {
+            "node": "Armar respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Armar respuesta": {
+      "main": [
+        [
+          {
+            "node": "Responder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Santiago",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "executionTimeout": 28
+  },
+  "pinData": {},
+  "active": false
+}
