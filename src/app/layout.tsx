@@ -11,7 +11,7 @@ import { SCRIPT_ACTIVACION } from 'src/lib/vidrio/activacion';
 export const metadata: Metadata = {
   metadataBase: new URL('https://dev.iasmtech.com'),
   title: 'Iván Solís | Desarrollador Full Stack',
-  description: 'Iván Solís — Desarrollador Full Stack en Hazlo Ágil. Especializado en TypeScript, Node.js, Next.js, React, GraphQL y AWS. Desarrollo de aplicaciones web escalables y modernas.',
+  description: 'Iván Solís — Desarrollador Full Stack en HazloÁgil. Especializado en TypeScript, Node.js, Next.js, React, GraphQL y AWS. Desarrollo de aplicaciones web escalables y modernas.',
   keywords: ['Desarrollador Full Stack', 'Full Stack Developer', 'Analista Programador', 'TypeScript', 'Node.js', 'Next.js', 'React', 'GraphQL', 'AWS', 'Portafolio', 'Iván Solís', 'Talca', 'Chile'],
   authors: [{ name: 'Iván Solís' }],
   openGraph: {

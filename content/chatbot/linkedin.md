@@ -6,7 +6,7 @@ Email de contacto: ivan.solis20.m@gmail.com
 Sitio personal: dev.iasmtech.com
 
 ## Extracto
-Desarrollador de software Full Stack. Construye interfaces con Next.js, React y TypeScript; servicios y APIs en Node.js; bases de datos PostgreSQL; e infraestructura y despliegue en AWS. También se mueve en stacks heredados como WordPress y Laravel. Viene de más de 12 años en retail, lo que le dejó algo que no se aprende en un curso: entender al cliente, priorizar lo que realmente importa y comunicarse con áreas no técnicas sin fricción. Hoy desarrolla software en Hazlo Ágil. Fuera del trabajo mantiene proyectos personales para seguir aprendiendo y probar tecnologías nuevas. Le interesan los proyectos donde el código tenga impacto medible en el negocio.
+Desarrollador de software Full Stack. Construye interfaces con Next.js, React y TypeScript; servicios y APIs en Node.js; bases de datos PostgreSQL; e infraestructura y despliegue en AWS. También se mueve en stacks heredados como WordPress y Laravel. Viene de más de 12 años en retail, lo que le dejó algo que no se aprende en un curso: entender al cliente, priorizar lo que realmente importa y comunicarse con áreas no técnicas sin fricción. Hoy desarrolla software en HazloÁgil. Fuera del trabajo mantiene proyectos personales para seguir aprendiendo y probar tecnologías nuevas. Le interesan los proyectos donde el código tenga impacto medible en el negocio.
 
 ## Aptitudes principales
 TypeScript, Node.js, Next.js
@@ -19,7 +19,7 @@ TypeScript, Node.js, Next.js
 - WordPress: Catálogo con WooCommerce
 
 ## Experiencia
-### Hazlo Ágil (9 meses en total)
+### HazloÁgil (9 meses en total)
 **Desarrollador de software** — mayo 2026 a la actualidad. Remoto (la empresa figura en Gran Santiago).
 Desarrollo Full Stack en proyectos de clientes con TypeScript, Node.js, Apollo Federation (GraphQL), Serverless Framework y PostgreSQL sobre infraestructura AWS. Desarrollo y mantención de sitios WordPress en plataforma SaaS multisite (TVV). Metodología Scrum.
 

@@ -3,7 +3,7 @@
 ## Formación
 - Titulado en julio de 2026 como Técnico de Nivel Superior Analista Programador en el CFT San Agustín de Talca, con distinción máxima (nota final 6,2).
 - La carrera incluyó programación orientada a objetos, diseño y administración de bases de datos, aplicaciones web y móviles, testing, ingeniería de software, seguridad, gestión de requerimientos y redes.
-- En su práctica profesional en Hazlo Ágil (marzo a mayo de 2026) resolvió más de 20 tickets y luego fue contratado.
+- En su práctica profesional en HazloÁgil (marzo a mayo de 2026) resolvió más de 20 tickets y luego fue contratado.
 - Tiene previsto estudiar desde 2027 Ingeniería de Ejecución en Computación e Informática en la Universidad Católica del Maule, en horario vespertino.
 - Se está preparando para la certificación AWS Certified AI Practitioner y sigue cursos de Anthropic Academy sobre MCP, agentes y la API de Claude. También tiene en su ruta la certificación de testing ISTQB.
 
