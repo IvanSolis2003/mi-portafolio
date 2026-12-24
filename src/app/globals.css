@@ -525,6 +525,7 @@ html.dark .navegacion-portafolio :is(a, button):focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .franja-pista {
     animation: none;
+    display: block;
     width: auto;
   }
   .franja-copia:not(:first-child),
