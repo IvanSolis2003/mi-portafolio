@@ -23,7 +23,7 @@ export const TECNOLOGIAS_DESTACADAS = Math.floor((TOTAL_TECNOLOGIAS - 1) / 5) * 
 
 export const SOBRE_MI = [
   "Mi camino hacia el desarrollo de software no fue el tradicional. Pasé más de una década liderando equipos en una tienda Apple Premium Reseller en Santiago, donde aprendí que la tecnología solo tiene valor cuando resuelve problemas reales para personas reales.",
-  "Hoy vivo en **Talca, Región del Maule**, titulado como **Técnico de Nivel Superior en Programación y Análisis de Sistemas** (con distinción máxima) y trabajando como **Desarrollador Full Stack en Hazlo Ágil**. Combino esa experiencia en gestión con el desarrollo de aplicaciones web completas — desde el backend hasta la interfaz — con énfasis en código limpio, escalable y orientado al negocio.",
+  "Hoy vivo en **Talca, Región del Maule**, titulado como **Técnico de Nivel Superior en Programación y Análisis de Sistemas** (con distinción máxima) y trabajando como **Desarrollador Full Stack en HazloÁgil**. Combino esa experiencia en gestión con el desarrollo de aplicaciones web completas — desde el backend hasta la interfaz — con énfasis en código limpio, escalable y orientado al negocio.",
   "Me apasionan los proyectos con impacto local: automatizaciones para PYMEs, sistemas que reemplazan procesos manuales, y soluciones que funcionan para el Chile real, no solo para Santiago.",
 ];
 
@@ -48,7 +48,7 @@ export interface Experiencia {
 
 export const EXPERIENCIA: Experiencia[] = [
   {
-    cargo: "Desarrollador de Software — Hazlo Ágil",
+    cargo: "Desarrollador de Software — HazloÁgil",
     periodo: "may. 2026 — Actualidad",
     actual: true,
     modalidad: "Jornada completa · Remoto",
@@ -59,7 +59,7 @@ export const EXPERIENCIA: Experiencia[] = [
     ],
   },
   {
-    cargo: "Practicante Analista Programador Full Stack — Hazlo Ágil",
+    cargo: "Practicante Analista Programador Full Stack — HazloÁgil",
     periodo: "mar. 2026 — may. 2026",
     modalidad: "Contrato de formación · Remoto",
     logros: [

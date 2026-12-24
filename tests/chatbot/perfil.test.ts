@@ -8,7 +8,7 @@ test("arma el perfil con el sitio, LinkedIn y la información adicional", async 
   const perfil = await buildPerfil(new Date("2026-11-29T00:00:00Z"));
 
   assert.ok(perfil.startsWith("Perfil de Iván Solís Manqueo — actualizado 2026-11-29"));
-  for (const esperado of ["Hazlo Ágil", "Reifschneider", "Contribuciones en GitHub en el último año: 1234"]) {
+  for (const esperado of ["HazloÁgil", "Reifschneider", "Contribuciones en GitHub en el último año: 1234"]) {
     assert.ok(perfil.includes(esperado), esperado);
   }
   for (const proyecto of PROJECTS) assert.ok(perfil.includes(proyecto.title), proyecto.title);
@@ -59,5 +59,5 @@ test("omite las contribuciones si GitHub no responde", async (t) => {
   const perfil = await buildPerfil();
 
   assert.ok(!perfil.includes("Contribuciones en GitHub"));
-  assert.ok(perfil.includes("Hazlo Ágil"));
+  assert.ok(perfil.includes("HazloÁgil"));
 });

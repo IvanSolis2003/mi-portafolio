@@ -5,6 +5,7 @@ import { TbCloud, TbCloudFog, TbCloudRain, TbCloudStorm, TbMapPin, TbPlayerPause
 import type { IconType } from "react-icons";
 import type { Clima, IconoClima } from "@/lib/clima";
 import type { DatosIndicadores } from "@/lib/indicadores";
+import { describirVigencias } from "@/lib/vigenciaIndicadores";
 
 const ICONOS: Record<IconoClima, IconType> = {
   sol: TbSun,
@@ -16,7 +17,6 @@ const ICONOS: Record<IconoClima, IconType> = {
 };
 
 const REPETICIONES = 6;
-const formatoFecha = new Intl.DateTimeFormat("es-CL", { day: "numeric", month: "short", timeZone: "UTC" });
 
 interface Estado {
   indicadores: DatosIndicadores | null;
@@ -62,6 +62,7 @@ export default function FranjaIndicadores() {
 
   const { indicadores, clima, listo } = estado;
   if (listo && !indicadores && !clima) return null;
+  const vigencias = indicadores ? describirVigencias(indicadores.indicadores) : null;
 
   return (
     <section
@@ -71,11 +72,14 @@ export default function FranjaIndicadores() {
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         {clima && <FilaClima clima={clima} />}
-        {indicadores && (
+        {indicadores && vigencias && (
           <div className="flex min-h-10 items-center gap-3 pb-1">
-            <span className="hidden shrink-0 text-xs text-slate-500 dark:text-slate-400 sm:block">
-              Valores al {formatoFecha.format(new Date(indicadores.vigencia))}
-            </span>
+            {vigencias.rotulo && (
+              <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
+                <span className="sm:hidden">Al {vigencias.rotulo}</span>
+                <span className="hidden sm:inline">Valores al {vigencias.rotulo}</span>
+              </span>
+            )}
             <div className="franja-ventana min-w-0 flex-1 overflow-hidden text-sm">
               <div className="franja-pista flex w-max items-center">
                 {Array.from({ length: REPETICIONES }, (_, copia) => (
@@ -83,6 +87,9 @@ export default function FranjaIndicadores() {
                     {indicadores.indicadores.map((indicador) => (
                       <li key={indicador.codigo} className="flex shrink-0 items-baseline gap-2 whitespace-nowrap">
                         <span className="font-semibold text-blue-700 dark:text-blue-400">{indicador.etiqueta}</span>
+                        {vigencias.fechas[indicador.codigo] && (
+                          <span className="text-xs text-slate-500 dark:text-slate-400">{vigencias.fechas[indicador.codigo]}</span>
+                        )}
                         <strong className="text-slate-900 dark:text-white">{indicador.valor}</strong>
                       </li>
                     ))}

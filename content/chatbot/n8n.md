@@ -7,7 +7,7 @@
 - SalónApp: usa n8n en la automatización de recordatorios.
 - Infraestructura: administra su propia instancia de n8n en Oracle Cloud (plan Always Free) con Terraform, SQLite y Caddy, incluida su actualización de versión. Gotenberg corre aparte en Google Cloud Run.
 
-## En su trabajo en Hazlo Ágil
+## En su trabajo en HazloÁgil
 - Ha participado en un bot de pedidos por WhatsApp para un mayorista, con validación contra su sistema ERP.
 - Ha trabajado en un flujo de generación de artículos con IA, desde una planilla hasta el gestor de contenidos, con agentes que planifican, redactan, auditan y corrigen.
 - Creó un manejador de errores para n8n que avisa en Discord, evita alertas repetidas y se asigna automáticamente a los flujos que no lo tienen.
