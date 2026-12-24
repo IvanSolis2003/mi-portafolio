@@ -27,7 +27,7 @@ function habilidad(item: SkillItem): string {
   return contexto ? `${nombreDe(item)} (${contexto})` : nombreDe(item);
 }
 
-const CONTENIDOS = ["linkedin.md", "asistente.md", "n8n.md", "trayectoria.md", "extra.md"] as const;
+const CONTENIDOS = ["linkedin.md", "asistente.md", "n8n.md", "chile-mcp.md", "trayectoria.md", "extra.md"] as const;
 
 async function leerContenido(archivo: (typeof CONTENIDOS)[number]): Promise<string> {
   const texto = await readFile(path.join(process.cwd(), "content", "chatbot", archivo), "utf8");

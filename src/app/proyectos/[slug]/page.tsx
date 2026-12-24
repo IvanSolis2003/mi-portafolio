@@ -108,6 +108,17 @@ export default async function ProyectoPage({ params }: { params: Promise<{ slug:
                   <span aria-hidden="true">↗</span>
                 </a>
               )}
+              {!project.demo && project.repo && (
+                <a
+                  href={project.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-blue-600 text-white px-7 py-3.5 rounded-none font-bold border border-blue-500 shadow-[3px_3px_0px_rgb(29,78,216)] hover:bg-blue-700 hover:shadow-[4px_4px_0px_rgb(29,78,216)] active:shadow-[1px_1px_0px_rgb(29,78,216)] active:translate-x-px active:translate-y-px transition-all duration-200"
+                >
+                  Ver código
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
               {project.testCredentials && (
                 <a href="#acceso-prueba" className="inline-flex items-center min-h-11 text-sm font-semibold text-blue-700 dark:text-blue-400 hover:underline">Acceso de prueba ↓</a>
               )}
@@ -125,7 +136,7 @@ export default async function ProyectoPage({ params }: { params: Promise<{ slug:
                     <div className="relative w-full aspect-[2/1] bg-slate-100 dark:bg-slate-900">
                       <Image
                         src={capturaAdicional ?? project.image}
-                        alt={capturaAdicional ? "Interfaz pública de " + project.title : project.title}
+                        alt={capturaAdicional ? "Interfaz pública de " + project.title : (project.altImagen ?? project.title)}
                         fill
                         priority
                         sizes="(max-width: 1152px) 100vw, 1152px"
@@ -133,9 +144,24 @@ export default async function ProyectoPage({ params }: { params: Promise<{ slug:
                       />
                     </div>
                     <figcaption className="p-4 text-sm text-slate-600 dark:text-slate-300">
-                      {capturaAdicional ? "Interfaz pública del proyecto" : "Captura de la aplicación"}
+                      {capturaAdicional ? "Interfaz pública del proyecto" : (project.pieImagen ?? "Captura de la aplicación")}
                     </figcaption>
                   </figure>
+                  {project.capturaExtra && (
+                    <figure className={`${estiloTarjeta} overflow-hidden`}>
+                      <div className="bg-slate-100 dark:bg-slate-900">
+                        <Image
+                          src={project.capturaExtra.src}
+                          alt={project.capturaExtra.alt}
+                          width={project.capturaExtra.ancho}
+                          height={project.capturaExtra.alto}
+                          sizes="(max-width: 1152px) 100vw, 1152px"
+                          className="w-full h-auto"
+                        />
+                      </div>
+                      <figcaption className="p-4 text-sm text-slate-600 dark:text-slate-300">{project.capturaExtra.pie}</figcaption>
+                    </figure>
+                  )}
                   {capturaAdicional && (
                     <figure className={`${estiloTarjeta} overflow-hidden`}>
                       <div className="relative w-full aspect-[16/9] bg-slate-100 dark:bg-slate-900">
@@ -183,7 +209,7 @@ export default async function ProyectoPage({ params }: { params: Promise<{ slug:
             <AnimatedSection>
               <section>
                 <TituloSeccion>Arquitectura y decisiones técnicas</TituloSeccion>
-                <dl className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <dl className={`grid grid-cols-1 ${caso.arquitectura.length === 4 ? "md:grid-cols-2" : "md:grid-cols-3"} gap-4 mb-8`}>
                   {caso.arquitectura.map(([capa, tecnologia]) => (
                     <div key={capa} className={`${estiloTarjeta} p-5`}>
                       <dt className="text-sm font-bold text-slate-900 dark:text-white mb-2">{capa}</dt>

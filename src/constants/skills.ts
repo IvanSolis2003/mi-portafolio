@@ -21,7 +21,7 @@ export const SKILLS: SkillGroup[] = [
       { id: "typescript", contarProyectos: true, nota: "HazloÁgil" },
       { id: "javascript" },
     ],
-    secundario: [{ id: "php" }, { id: "python" }, { id: "java" }],
+    secundario: [{ id: "php" }, { id: "python" }, { id: "java" }, { id: "rust", nota: "chile-mcp · en aprendizaje" }],
   },
   {
     category: "Frontend",
