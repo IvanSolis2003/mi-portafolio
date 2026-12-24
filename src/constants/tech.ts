@@ -37,9 +37,12 @@ import {
   SiClaude,
   SiDrizzle,
   SiGooglecloud,
+  SiRust,
+  SiSqlite,
+  SiOpenapiinitiative,
 } from "react-icons/si";
 import { FaJava, FaAws } from "react-icons/fa";
-import { TbApi, TbShieldLock, TbDatabase } from "react-icons/tb";
+import { TbApi, TbShieldLock, TbDatabase, TbServerBolt, TbCloud } from "react-icons/tb";
 
 export interface Tecnologia {
   label: string;
@@ -52,10 +55,13 @@ const CATALOGO = {
   typescript: { label: "TypeScript", Icon: SiTypescript, color: "#3178C6" },
   php: { label: "PHP", Icon: SiPhp, color: "#777BB4" },
   python: { label: "Python", Icon: SiPython, color: "#3776AB" },
+  rust: { label: "Rust", Icon: SiRust, color: "#DEA584" },
   java: { label: "Java", Icon: FaJava, color: "#E76F00" },
   nodejs: { label: "Node.js", Icon: SiNodedotjs, color: "#339933" },
   laravel: { label: "Laravel", Icon: SiLaravel, color: "#FF2D20" },
   express: { label: "Express", Icon: SiExpress },
+  axum: { label: "Axum", Icon: TbServerBolt },
+  openapi: { label: "OpenAPI", Icon: SiOpenapiinitiative, color: "#6BA539" },
   graphql: { label: "GraphQL", Icon: SiGraphql, color: "#E10098" },
   apollo: { label: "Apollo Federation", Icon: SiApollographql },
   strapi: { label: "Strapi", Icon: SiStrapi, color: "#4945FF" },
@@ -76,9 +82,11 @@ const CATALOGO = {
   drizzle: { label: "Drizzle ORM", Icon: SiDrizzle, color: "#C5F74F" },
   oracle: { label: "Oracle SQL", Icon: TbDatabase, color: "#F80000" },
   neon: { label: "Neon", Icon: TbDatabase, color: "#00E599" },
+  sqlite: { label: "SQLite", Icon: SiSqlite, color: "#0F80CC" },
   aws: { label: "AWS", Icon: FaAws, color: "#FF9900" },
   serverless: { label: "Serverless Framework", Icon: SiServerless, color: "#FD5750" },
   googlecloud: { label: "Google Cloud", Icon: SiGooglecloud, color: "#4285F4" },
+  oraclecloud: { label: "Oracle Cloud", Icon: TbCloud, color: "#F80000" },
   docker: { label: "Docker", Icon: SiDocker, color: "#2496ED" },
   githubactions: { label: "GitHub Actions", Icon: SiGithubactions, color: "#2088FF" },
   vercel: { label: "Vercel", Icon: SiVercel },
@@ -99,6 +107,11 @@ export const TECH: Record<TechId, Tecnologia> = CATALOGO;
 
 const ETIQUETA_A_TECH: Record<string, TechId> = {
   "JavaScript": "javascript",
+  "Rust": "rust",
+  "Axum": "axum",
+  "OpenAPI": "openapi",
+  "SQLite": "sqlite",
+  "Oracle Cloud": "oraclecloud",
   "TypeScript": "typescript",
   "PHP": "php",
   "Laravel 12": "laravel",

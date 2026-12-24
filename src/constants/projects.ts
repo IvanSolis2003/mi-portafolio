@@ -8,6 +8,9 @@ export interface Project {
   problem?: string;
   solution?: string;
   image?: string;
+  altImagen?: string;
+  pieImagen?: string;
+  capturaExtra?: { src: string; alt: string; pie: string; ancho: number; alto: number };
   tags: string[];
   destacado?: {
     orden: number;
@@ -296,5 +299,42 @@ export const PROJECTS: Project[] = [
     image: "/plantfolio.png",
     tags: ["Next.js 16", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "Cloudinary", "PWA", "Vercel"],
     demo: "https://plantfolio-web.vercel.app",
+  },
+  {
+    slug: "chile-mcp",
+    title: "chile-mcp — Datos de Chile para agentes de IA",
+    casoEstudio: {
+      resumen: "Servidor MCP y API REST en Rust con datos y cálculos de Chile.",
+      rol: "Definición del producto, elección de fuentes, decisiones de arquitectura, revisión, despliegue e integración con n8n. Desarrollo asistido con Claude Code, como proyecto para aprender Rust.",
+      arquitectura: [
+        ["Núcleo", "Los cálculos y una capa común de consultas que usan tanto MCP como REST."],
+        ["Datos", "API del Banco Central, caché en memoria y respaldo en SQLite. Los feriados y las comunas son datos propios del repositorio."],
+        ["Acceso", "MCP por HTTP o stdio y REST con OpenAPI. El acceso por HTTP exige token."],
+        ["Integración con este portafolio", "La web consulta un webhook de n8n, n8n consulta chile-mcp y la respuesta se guarda una hora en Vercel."],
+      ],
+      decisiones: [
+        "MCP y REST comparten la misma capa de consultas, de modo que un agente y un flujo reciben el mismo resultado.",
+        "El servicio no tiene puertos públicos y su token no sale del servidor: la web solo conoce el webhook.",
+        "Los registros enmascaran el RUT.",
+        "No incluye búsqueda de personas por RUT ni de dueños por patente, por privacidad.",
+      ],
+      resultado: "Versión 0.2.0 publicada con binarios para x86_64 y ARM64, 97 pruebas automatizadas y uso real en este portafolio. En la medición de la versión 0.1.0, sobre un servidor gratuito de 1 GB, la mediana desde la caché fue de 0,6 ms como mínimo y el percentil 95 de 2,8 ms como máximo, con 5,6 MB de memoria en reposo.",
+    },
+    category: "Automatización",
+    description: "Servicio en Rust que entrega a agentes de IA y flujos de n8n datos y cálculos chilenos: validación de RUT, indicadores económicos, conversión de montos, feriados, días hábiles y comunas. Los indicadores que ves en este portafolio se obtienen con él.",
+    problem: "Un agente de IA puede equivocarse al calcular un dígito verificador, convertir UF a pesos o contar días hábiles con feriados chilenos. Además, las fuentes públicas no siempre responden: al comenzar el proyecto, las tres fuentes previstas fallaron.",
+    solution: "Un solo binario en Rust con nueve herramientas, disponibles por MCP para agentes y por REST para flujos. Los indicadores vienen de la API del Banco Central. Los feriados y comunas van incluidos en el repositorio. Si la fuente de indicadores cae, el servicio entrega el último valor guardado, con aviso y fecha. Cada respuesta correcta incluye un identificador de consulta y sus limitaciones.",
+    image: "/chile-mcp-arquitectura.webp",
+    altImagen: "Diagrama de arquitectura: el portafolio en Vercel consulta un webhook de n8n, n8n consulta chile-mcp, un servicio en Rust con caché en memoria y respaldo en SQLite, y chile-mcp obtiene los indicadores de la API del Banco Central.",
+    pieImagen: "Diagrama de arquitectura de la integración con este portafolio",
+    capturaExtra: {
+      src: "/chile-mcp-franja.webp",
+      alt: "Franja de indicadores de este portafolio con el clima de Talca y los valores de UF, dólar, euro, UTM e IPC al 24 de diciembre.",
+      pie: "Franja de indicadores de este portafolio, alimentada por chile-mcp",
+      ancho: 1700,
+      alto: 146,
+    },
+    tags: ["Rust", "MCP", "Docker", "n8n", "Axum", "SQLite", "OpenAPI", "GitHub Actions", "Oracle Cloud"],
+    repo: "https://github.com/IvanSolis2003/chile-mcp",
   }
 ];

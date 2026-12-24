@@ -16,7 +16,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         <div className="w-full aspect-[16/9] bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-white/10 relative group overflow-hidden">
           <Image
             src={imagen}
-            alt={project.title}
+            alt={project.altImagen ?? project.title}
             fill
             sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1152px) calc(50vw - 48px), 528px"
             className="object-contain group-hover:scale-105 transition-transform duration-500"
